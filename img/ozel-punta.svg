@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="26">
+  <path d="M0 0H800V600H0Z" fill="#F4F4F4"/>
+  <g fill="#FFFFFF" stroke="#0E0E0E" stroke-width="3" stroke-linejoin="round">
+    <path d="M180 170H520L640 290V470H180Z"/>
+    <path d="M180 170H240V470H180ZM240 410H640V470H240Z" fill="#DCDCDE"/>
+    <circle cx="430" cy="310" r="46"/>
+  </g>
+  <g stroke="#85868A" stroke-width="2" fill="none">
+    <path d="M430 244V376M364 310H496" stroke-dasharray="16 6 4 6"/>
+    <path d="M180 154V86M640 274V86M164 170H96M164 470H96"/>
+    <path d="M180 104H640M114 170V470"/>
+  </g>
+  <g fill="#0E0E0E">
+    <path d="M180 104L198 97V111ZM640 104L622 97V111ZM114 170L107 188H121ZM114 470L107 452H121Z"/>
+  </g>
+  <path d="M390 88H430V120H390ZM98 302H130V338H98Z" fill="#F4F4F4"/>
+  <text x="410" y="113" text-anchor="middle" fill="#0E0E0E">A</text>
+  <text x="114" y="329" text-anchor="middle" fill="#0E0E0E">B</text>
+  <g fill="#7A1F2B">
+    <circle cx="210" cy="205" r="10"/><circle cx="210" cy="272" r="10"/><circle cx="210" cy="339" r="10"/><circle cx="210" cy="440" r="10"/>
+    <circle cx="310" cy="440" r="10"/><circle cx="410" cy="440" r="10"/><circle cx="510" cy="440" r="10"/><circle cx="605" cy="440" r="10"/>
+  </g>
+</svg>

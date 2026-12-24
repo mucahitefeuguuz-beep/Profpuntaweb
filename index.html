@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Profcu Punta | Ayaklı Punta Kaynak Makineleri</title>
+  <meta name="description" content="Profcu Punta, sanayi için ayaklı punta kaynak makineleri üretir. Parçanıza uygun makine için teklif alın.">
+  <meta name="theme-color" content="#0E0E0E">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="js/urunler.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="atla" href="#icerik">İçeriğe geç</a>
+
+  <!-- HEADER: dört sayfada da aynıdır -->
+  <header class="header">
+    <div class="kap header-ic">
+      <a class="logo" href="index.html" aria-label="Profcu Punta ana sayfa">
+        <img src="img/logo.webp" width="630" height="128" alt="">
+      </a>
+      <button class="menu-btn" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="menu"><span></span></button>
+      <nav class="menu" id="menu" aria-label="Ana menü">
+        <ul>
+          <li><a href="index.html" aria-current="page">Ana Sayfa</a></li>
+          <li><a href="urunler.html">Ürünler</a></li>
+          <li><a href="hakkimizda.html">Hakkımızda</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+        <a class="btn btn-ana" href="iletisim.html#teklif">Teklif Al</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="icerik">
+    <!-- 1. GİRİŞ. Arkadaki hareketli sahne görsel dosyası değil, bu sayfaya çizilmiş bir SVG'dir.
+         Animasyon css/style.css içindeki "Giriş sahnesi" bölümündedir. Hareketi azaltma ayarı açık
+         ziyaretçiler sahneyi durmuş halde görür; sağ alttaki düğme animasyonu durdurur. -->
+    <section class="koyu giris">
+      <div class="kap giris-ic">
+        <div class="giris-metin">
+          <h1 class="cizgili">Üretiminize Güç Katan Punta Kaynak Makineleri</h1>
+          <p>Parçanıza uygun ayaklı punta kaynak makineleri üretiyoruz.</p>
+          <div class="btn-grup">
+            <a class="btn btn-ana" href="iletisim.html#teklif">Ücretsiz Teklif Al</a>
+            <a class="btn btn-cizgi" href="urunler.html">Ürünleri İncele</a>
+          </div>
+        </div>
+      </div>
+      <div class="sahne">
+        <svg viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="Animasyon: bakır elektrotlar iki sacı sıkıştırıyor, kıvılcımla punta kaynağı yapılıyor ve sac ilerledikçe kaynak noktaları sıralanıyor">
+          <defs>
+            <linearGradient id="s-bakir"><stop offset="0" style="stop-color:var(--sahne-bakir-koyu)"/><stop offset=".3" style="stop-color:var(--sahne-bakir)"/><stop offset=".46" style="stop-color:var(--sahne-bakir-acik)"/><stop offset=".62" style="stop-color:var(--sahne-bakir)"/><stop offset="1" style="stop-color:var(--sahne-bakir-koyu)"/></linearGradient>
+            <linearGradient id="s-kol" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sahne-bakir-koyu)"/><stop offset=".4" style="stop-color:var(--sahne-bakir)"/><stop offset="1" style="stop-color:var(--sahne-bakir-koyu)"/></linearGradient>
+            <linearGradient id="s-govde"><stop offset="0" style="stop-color:var(--sahne-celik-koyu)"/><stop offset="1" style="stop-color:var(--siyah)"/></linearGradient>
+            <linearGradient id="s-sac-ust" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sahne-celik-koyu)"/><stop offset="1" style="stop-color:var(--sahne-celik)"/></linearGradient>
+            <linearGradient id="s-yansima" gradientUnits="userSpaceOnUse" x1="700" x2="1500"><stop offset="0" style="stop-color:var(--beyaz);stop-opacity:0"/><stop offset=".5" style="stop-color:var(--sahne-celik-acik);stop-opacity:0.35"/><stop offset="1" style="stop-color:var(--beyaz);stop-opacity:0"/></linearGradient>
+            <linearGradient id="s-sol" gradientUnits="userSpaceOnUse" x1="0" x2="1050"><stop offset="0" style="stop-color:var(--siyah);stop-opacity:0.96"/><stop offset=".55" style="stop-color:var(--siyah);stop-opacity:0.55"/><stop offset="1" style="stop-color:var(--siyah);stop-opacity:0"/></linearGradient>
+            <radialGradient id="s-zemin" cx="1150" cy="430" r="760" gradientUnits="userSpaceOnUse"><stop offset="0" style="stop-color:var(--gri-koyu)"/><stop offset="1" style="stop-color:var(--siyah)"/></radialGradient>
+            <radialGradient id="s-bordo" cx="1600" cy="0" r="700" gradientUnits="userSpaceOnUse"><stop offset="0" style="stop-color:var(--bordo);stop-opacity:0.3"/><stop offset="1" style="stop-color:var(--bordo);stop-opacity:0"/></radialGradient>
+            <radialGradient id="s-bokeh"><stop offset="0" style="stop-color:var(--sahne-celik-acik);stop-opacity:0.14"/><stop offset="1" style="stop-color:var(--sahne-celik-acik);stop-opacity:0"/></radialGradient>
+            <radialGradient id="s-isik"><stop offset="0" style="stop-color:var(--sahne-kivilcim-beyaz);stop-opacity:0.95"/><stop offset=".18" style="stop-color:var(--sahne-kivilcim);stop-opacity:0.45"/><stop offset="1" style="stop-color:var(--sahne-kivilcim);stop-opacity:0"/></radialGradient>
+            <radialGradient id="s-cekirdek"><stop offset="0" style="stop-color:var(--sahne-kivilcim-beyaz)"/><stop offset=".45" style="stop-color:var(--sahne-kivilcim)"/><stop offset="1" style="stop-color:var(--sahne-kivilcim);stop-opacity:0"/></radialGradient>
+            <radialGradient id="s-isi"><stop offset="0" style="stop-color:var(--sahne-celik-koyu)"/><stop offset=".38" style="stop-color:var(--sahne-celik)"/><stop offset=".58" style="stop-color:var(--sahne-isi-altin);stop-opacity:0.9"/><stop offset=".78" style="stop-color:var(--sahne-isi-mavi);stop-opacity:0.8"/><stop offset="1" style="stop-color:var(--sahne-isi-mavi);stop-opacity:0"/></radialGradient>
+            <filter id="s-parilti" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.6"/><feFlood style="flood-color:var(--sahne-kivilcim)"/><feComposite operator="in" in2="SourceAlpha" result="p0"/><feGaussianBlur in="SourceAlpha" stdDeviation="2.6" result="b"/><feFlood style="flood-color:var(--sahne-kivilcim)"/><feComposite operator="in" in2="b"/><feMerge><feMergeNode/><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <pattern id="s-firca" width="9" height="3" patternUnits="userSpaceOnUse"><path d="M0 .5h9" stroke="var(--beyaz)" stroke-opacity=".045"/></pattern>
+            <g id="iz"><ellipse rx="26" ry="10" fill="url(#s-isi)"/><ellipse rx="10" ry="3.6" fill="var(--sahne-celik-koyu)" opacity=".85"/><path d="M-7 3.2q7 2 14 0" fill="none" stroke="var(--sahne-celik-acik)" stroke-opacity=".6"/></g>
+          </defs>
+
+          <rect width="1600" height="900" fill="url(#s-zemin)"/>
+          <circle cx="330" cy="170" r="90" fill="url(#s-bokeh)"/><circle cx="610" cy="96" r="54" fill="url(#s-bokeh)"/><circle cx="820" cy="230" r="120" fill="url(#s-bokeh)"/><circle cx="1290" cy="90" r="70" fill="url(#s-bokeh)"/>
+          <rect x="1390" width="210" height="900" fill="url(#s-govde)" opacity=".7"/><path d="M1390.5 0v900" stroke="var(--sahne-celik-acik)" stroke-opacity=".08"/>
+          <rect width="1600" height="900" fill="url(#s-bordo)"/>
+
+          <!-- Alt elektrot: sacın altından yukarı gelir -->
+          <g class="s-alt">
+            <path d="M1083 498 Q1100 488 1117 498 L1130 630 H1070 Z" fill="url(#s-bakir)"/>
+            <rect x="1068" y="628" width="64" height="150" fill="url(#s-bakir)"/>
+            <rect x="1052" y="770" width="560" height="70" fill="url(#s-kol)"/>
+            <path d="M1052 840.5H1612" stroke="var(--bordo)" stroke-width="2"/>
+          </g>
+
+          <!-- Sacı taşıyan grup: kaynak sonrası sola ilerler -->
+          <rect x="-10" y="545" width="1620" height="14" fill="var(--sahne-celik)"/>
+          <rect x="-10" y="538" width="1620" height="7" fill="var(--sahne-celik-koyu)"/>
+          <rect x="-10" y="400" width="1620" height="124" fill="url(#s-sac-ust)"/>
+          <rect x="-10" y="400" width="1620" height="124" fill="url(#s-firca)"/>
+          <rect x="-10" y="400" width="1620" height="124" fill="url(#s-yansima)"/>
+          <rect x="-10" y="524" width="1620" height="14" fill="var(--sahne-celik-acik)"/>
+          <path d="M-10 524.5H1610" stroke="var(--beyaz)" stroke-opacity=".45"/>
+          <g class="s-akis">
+            <use href="#iz" x="950" y="470"/><use href="#iz" x="800" y="470"/><use href="#iz" x="650" y="470"/><use href="#iz" x="500" y="470"/><use href="#iz" x="350" y="470"/><use href="#iz" x="200" y="470"/><use href="#iz" x="50" y="470"/><use href="#iz" x="-100" y="470"/><use href="#iz" x="-250" y="470"/>
+            <use class="s-yeni" href="#iz" x="1100" y="470"/>
+            <ellipse class="s-sicak" cx="1100" cy="470" rx="30" ry="12" fill="url(#s-cekirdek)"/>
+          </g>
+
+          <!-- Üst elektrot: sacın üstüne iner -->
+          <g class="s-ust">
+            <path d="M1128 268 C1190 268 1210 212 1300 205 S1440 190 1620 196" fill="none" stroke="var(--sahne-hortum)" stroke-width="9"/>
+            <rect x="1052" y="96" width="560" height="78" fill="url(#s-kol)"/>
+            <path d="M1052 174.5H1612" stroke="var(--bordo)" stroke-width="2"/>
+            <rect x="1068" y="150" width="64" height="186" fill="url(#s-bakir)"/>
+            <rect x="1060" y="226" width="80" height="22" rx="2" fill="var(--sahne-celik)"/>
+            <path d="M1070 334 H1130 L1116 456 Q1100 474 1084 456 Z" fill="url(#s-bakir)"/>
+            <path class="s-uc" d="M1092 440 H1108 L1112 456 Q1100 474 1088 456 Z" fill="url(#s-cekirdek)"/>
+            <path d="M1130.5 150V334" stroke="var(--bordo)" stroke-width="2"/>
+          </g>
+
+          <rect width="1600" height="900" fill="url(#s-sol)"/>
+          <circle class="s-flas" cx="1100" cy="470" r="250" fill="url(#s-isik)"/>
+          <g class="s-kivilcim" transform="translate(1100 470)" stroke="var(--sahne-kivilcim-beyaz)" stroke-linecap="round" filter="url(#s-parilti)">
+            <line x2="-17.5" y2="-9.2" stroke-width="1.8" style="--x:163px;--y:86px;animation-delay:46ms"/><line x2="19.3" y2="-5.3" stroke-width="1.7" style="--x:-313px;--y:86px;animation-delay:30ms"/><line x2="-20.5" y2="-4.6" stroke-width="1.5" style="--x:196px;--y:44px;animation-delay:80ms"/><line x2="15.0" y2="-12.0" stroke-width="1.5" style="--x:-152px;--y:121px;animation-delay:71ms"/><line x2="-17.1" y2="-11.9" stroke-width="1.6" style="--x:189px;--y:131px;animation-delay:104ms"/><line x2="17.2" y2="-14.6" stroke-width="1.3" style="--x:-159px;--y:135px;animation-delay:91ms"/><line x2="-34.1" y2="-4.1" stroke-width="1.7" style="--x:133px;--y:16px;animation-delay:40ms"/><line x2="23.5" y2="-4.9" stroke-width="1.4" style="--x:-313px;--y:65px;animation-delay:99ms"/><line x2="-38.5" y2="-6.0" stroke-width="2.1" style="--x:236px;--y:37px;animation-delay:36ms"/><line x2="17.4" y2="-13.4" stroke-width="1.6" style="--x:-154px;--y:118px;animation-delay:119ms"/><line x2="-28.5" y2="-22.5" stroke-width="1.9" style="--x:147px;--y:116px;animation-delay:112ms"/><line x2="24.2" y2="-17.5" stroke-width="2.2" style="--x:-200px;--y:145px;animation-delay:8ms"/><line x2="-29.1" y2="-17.5" stroke-width="1.3" style="--x:311px;--y:186px;animation-delay:89ms"/><line x2="27.7" y2="-7.5" stroke-width="2.1" style="--x:-241px;--y:65px;animation-delay:113ms"/><line x2="-16.8" y2="-14.2" stroke-width="1.3" style="--x:144px;--y:122px;animation-delay:7ms"/><line x2="25.8" y2="-9.8" stroke-width="2.3" style="--x:-183px;--y:69px;animation-delay:63ms"/><line x2="-39.1" y2="-2.9" stroke-width="2.2" style="--x:200px;--y:15px;animation-delay:110ms"/><line x2="30.3" y2="-16.3" stroke-width="1.7" style="--x:-274px;--y:148px;animation-delay:29ms"/><line x2="-23.4" y2="-3.1" stroke-width="1.8" style="--x:159px;--y:21px;animation-delay:75ms"/><line x2="30.8" y2="-1.7" stroke-width="1.9" style="--x:-179px;--y:10px;animation-delay:40ms"/><line x2="-25.5" y2="-20.6" stroke-width="2.0" style="--x:256px;--y:207px;animation-delay:6ms"/><line x2="32.0" y2="-12.3" stroke-width="1.9" style="--x:-303px;--y:117px;animation-delay:50ms"/><line x2="-16.5" y2="-10.3" stroke-width="1.3" style="--x:157px;--y:98px;animation-delay:26ms"/><line x2="17.3" y2="-11.0" stroke-width="1.9" style="--x:-159px;--y:101px;animation-delay:68ms"/><line x2="-38.7" y2="4.4" stroke-width="1.9" style="--x:187px;--y:-21px;animation-delay:19ms"/><line x2="27.0" y2="-11.5" stroke-width="1.3" style="--x:-321px;--y:137px;animation-delay:62ms"/>
+          </g>
+        </svg>
+        <button class="sahne-dugme" type="button" aria-pressed="false" aria-label="Animasyonu durdur" hidden>
+          <svg class="ikon-durdur" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z" fill="currentColor"/></svg>
+          <svg class="ikon-oynat" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. GÜVEN ŞERİDİ. [X] yerine rakamı yazmanız yeterli (örnek: 25 veya 1.250).
+         Rakam yazılınca kaydırma sırasında sayarak artar, [X] kalırsa olduğu gibi görünür. -->
+    <section class="guven koyu" aria-label="Rakamlarla Profcu Punta">
+      <ul class="kap guven-liste">
+        <li><strong><span data-sayac>[X]</span></strong> yıllık tecrübe</li>
+        <li><strong><span data-sayac>[X]</span>+</strong> makine teslim edildi</li>
+        <li><strong><span data-sayac>[X]</span>+</strong> firma</li>
+        <li><strong><span data-sayac>[X]</span></strong> il/ülkeye ihracat</li>
+      </ul>
+    </section>
+
+    <!-- 3. NEDEN PROFCU PUNTA -->
+    <section class="bolum">
+      <div class="kap">
+        <div class="bolum-baslik belir">
+          <h2 class="cizgili">Neden Profcu Punta?</h2>
+          <p>Makinenizi üreten firma, siparişten servise kadar muhatabınızdır.</p>
+        </div>
+        <ul class="nedenler belir">
+          <li>
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 42V23L15 29V23L25 29V23L33 28V7H41V42Z"/><circle cx="23" cy="36" r="3.5"/></svg>
+            <h3>Yerli üretim</h3>
+            <p>Makineler Türkiye'de üretilir. Sorunuzu doğrudan üreticisine sorarsınız.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 27V22A15 15 0 0 1 39 22V27M6 26H14V38H6ZM34 26H42V38H34ZM38 38V39A4 4 0 0 1 34 43H28"/><circle cx="25" cy="43" r="3.5"/></svg>
+            <h3>Satış sonrası servis</h3>
+            <p>Makine çalışmaya başladıktan sonra da bakım ve arıza için bize ulaşırsınız.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 5H32V21L28 30H20L16 21ZM16 21H32M5 33H43M5 43H43"/><circle cx="24" cy="38" r="3.5"/></svg>
+            <h3>Yedek parça garantisi</h3>
+            <p>Elektrot, kol ve kumanda parçalarını makineyi üreten firmadan temin edersiniz.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 16H29L41 28V43H7ZM7 4V10M41 4V10M7 7H41"/><circle cx="18" cy="31" r="3.5"/></svg>
+            <h3>Firmaya özel üretim</h3>
+            <p>Kol boyu, elektrot ve bağlama düzeni kaynatacağınız parçaya göre belirlenir.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 36H4V11H28V36H19M28 19H37L44 27V36H41M31 36H28"/><path d="M19 36A5 5 0 0 1 9 36A5 5 0 0 1 19 36M41 36A5 5 0 0 1 31 36A5 5 0 0 1 41 36"/><circle cx="16" cy="23" r="3.5"/></svg>
+            <h3>Hızlı teslimat</h3>
+            <p>Teslim tarihini teklif aşamasında netleştirir, üretimi bu tarihe göre planlarız.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 7H43V33H5ZM24 33V43M15 43H33M12 26L20 18L26 22L33 15"/><circle cx="34" cy="14" r="3.5"/></svg>
+            <h3>Eğitim desteği</h3>
+            <p>Operatörünüz ayarı, kullanımı ve günlük bakımı makinenin başında öğrenir.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4. ÖNE ÇIKAN ÜRÜNLER. Kartlar js/urunler.js listesinden gelir: onecikan: true olan ilk 3 ürün. -->
+    <section class="bolum koyu">
+      <div class="kap">
+        <div class="bolum-baslik belir">
+          <h2 class="cizgili">Öne çıkan ürünler</h2>
+          <p>Ayaklı punta makinesinde makine sabit durur, operatör parçayı elektrotların arasına getirir.</p>
+        </div>
+        <ul class="kartlar belir" id="vitrin"></ul>
+        <!-- JavaScript kapalıysa veya ürün listesi yüklenemezse görünür -->
+        <div class="urun-yedek">
+          <p>Modellerimizi ve teknik özelliklerini ürünler sayfasında inceleyebilirsiniz.</p>
+          <div class="btn-grup"><a class="btn btn-ana" href="urunler.html">Ürünleri İncele</a></div>
+        </div>
+        <a class="btn btn-cizgi vitrin-tumu" href="urunler.html">Tüm modelleri inceleyin</a>
+      </div>
+    </section>
+
+    <!-- 5. UYGULAMA ALANLARI. Çizimlerdeki bordo noktalar punta kaynağının yeridir. -->
+    <section class="bolum">
+      <div class="kap">
+        <div class="bolum-baslik belir">
+          <h2 class="cizgili">Uygulama alanları</h2>
+          <p class="punta-aciklama">Çizimlerde punta kaynağının atıldığı yerler işaretlidir.</p>
+        </div>
+        <ul class="alanlar belir">
+          <li>
+            <svg viewBox="0 0 200 150" aria-hidden="true">
+              <g fill="#fff">
+                <path d="M14 122H50L78 94H42Z"/><path d="M50 122L62 74L90 46L78 94Z"/>
+                <path d="M122 122H158L186 94H150Z"/><path d="M110 74L122 122L150 94L138 46Z"/>
+                <path d="M62 74H110L138 46H90Z"/>
+              </g>
+              <g class="punta"><circle cx="34" cy="115" r="4.5"/><circle cx="46" cy="101" r="4.5"/><circle cx="146" cy="115" r="4.5"/><circle cx="162" cy="101" r="4.5"/></g>
+            </svg>
+            <div><h3>Otomotiv yan sanayi</h3><p>Braket, takviye sacı ve gövde parçaları</p></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 200 150" aria-hidden="true">
+              <path d="M44 38L72 18H156V118L128 138H44Z"/>
+              <path d="M44 38H128V138M128 38L156 18M44 58H128"/>
+              <circle cx="86" cy="98" r="25"/><circle cx="86" cy="98" r="17"/>
+              <g class="punta"><circle cx="142" cy="46" r="4.5"/><circle cx="142" cy="70" r="4.5"/><circle cx="142" cy="94" r="4.5"/><circle cx="142" cy="116" r="4.5"/></g>
+            </svg>
+            <div><h3>Beyaz eşya</h3><p>Gövde sacları, arka kapak ve iç taşıyıcılar</p></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 200 150" aria-hidden="true">
+              <path d="M46 14H154V130H46Z"/>
+              <path d="M54 26H98V118H54ZM102 26H146V118H102ZM92 66V80M108 66V80M64 38H88M64 45H88M112 38H136M112 45H136M54 130V140M146 130V140"/>
+              <g class="punta"><circle cx="56" cy="20" r="4.5"/><circle cx="100" cy="20" r="4.5"/><circle cx="144" cy="20" r="4.5"/><circle cx="56" cy="124" r="4.5"/><circle cx="100" cy="124" r="4.5"/><circle cx="144" cy="124" r="4.5"/></g>
+            </svg>
+            <div><h3>Metal mobilya</h3><p>Dolap, raf, çekmece ve masa ayakları</p></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 200 150" aria-hidden="true">
+              <path d="M20 33H180M20 61H180M20 89H180M20 117H180M40 15V135M70 15V135M100 15V135M130 15V135M160 15V135"/>
+              <g class="punta"><circle cx="40" cy="33" r="4.5"/><circle cx="70" cy="33" r="4.5"/><circle cx="100" cy="33" r="4.5"/><circle cx="130" cy="33" r="4.5"/><circle cx="160" cy="33" r="4.5"/><circle cx="40" cy="61" r="4.5"/><circle cx="70" cy="61" r="4.5"/><circle cx="100" cy="61" r="4.5"/><circle cx="130" cy="61" r="4.5"/><circle cx="160" cy="61" r="4.5"/><circle cx="40" cy="89" r="4.5"/><circle cx="70" cy="89" r="4.5"/><circle cx="100" cy="89" r="4.5"/><circle cx="130" cy="89" r="4.5"/><circle cx="160" cy="89" r="4.5"/><circle cx="40" cy="117" r="4.5"/><circle cx="70" cy="117" r="4.5"/><circle cx="100" cy="117" r="4.5"/><circle cx="130" cy="117" r="4.5"/><circle cx="160" cy="117" r="4.5"/></g>
+            </svg>
+            <div><h3>Tel ve hasır</h3><p>Tel ızgara, sepet, raf ve çit panelleri</p></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 200 150" aria-hidden="true">
+              <path d="M10 36H190V46H10ZM10 108H190V118H10Z"/>
+              <path d="M25 108L55 46L85 108L115 46L145 108L175 46"/>
+              <g class="punta"><circle cx="25" cy="108" r="4.5"/><circle cx="55" cy="46" r="4.5"/><circle cx="85" cy="108" r="4.5"/><circle cx="115" cy="46" r="4.5"/><circle cx="145" cy="108" r="4.5"/><circle cx="175" cy="46" r="4.5"/></g>
+            </svg>
+            <div><h3>Çelik konstrüksiyon</h3><p>Hafif kafes, sac profil ve bağlantı parçaları</p></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 6. ÇALIŞMA SÜRECİ -->
+    <section class="bolum koyu">
+      <div class="kap">
+        <div class="bolum-baslik belir">
+          <h2 class="cizgili">Çalışma süreci</h2>
+        </div>
+        <ol class="surec belir">
+          <li>
+            <h3>İhtiyaç analizi</h3>
+            <p>Sac cinsini, kalınlığını, parça ölçülerini ve günlük adedi konuşuruz.</p>
+          </li>
+          <li>
+            <h3>Teklif</h3>
+            <p>Parçanıza uygun makineyi, özelliklerini ve fiyatını iletiriz.</p>
+          </li>
+          <li>
+            <h3>Üretim</h3>
+            <p>Onayladığınız makineyi üretir, elektrotlarını parçanıza göre hazırlarız.</p>
+          </li>
+          <li>
+            <h3>Teslimat ve eğitim</h3>
+            <p>Makineyi teslim eder, operatörlerinize kullanımını gösteririz.</p>
+          </li>
+        </ol>
+        <a class="btn btn-ana surec-btn" href="iletisim.html#teklif">Ücretsiz Teklif Al</a>
+      </div>
+    </section>
+
+    <!-- 7. REFERANSLAR. TASLAK: gerçek logo ve yorumlar gelene kadar köşeli parantezler kalsın.
+         Hazır olmadan yayına çıkacaksanız section etiketine hidden ekleyin, bölüm görünmez. -->
+    <section class="bolum acik">
+      <div class="kap">
+        <div class="bolum-baslik belir">
+          <h2 class="cizgili">Referanslar ve müşteri yorumları</h2>
+        </div>
+        <ul class="ref-logolar belir">
+          <li class="taslak">[Müşteri logosu]</li>
+          <li class="taslak">[Müşteri logosu]</li>
+          <li class="taslak">[Müşteri logosu]</li>
+          <li class="taslak">[Müşteri logosu]</li>
+          <li class="taslak">[Müşteri logosu]</li>
+        </ul>
+        <div class="yorumlar belir">
+          <figure class="taslak">
+            <blockquote><p>[Müşteri yorumu]</p></blockquote>
+            <figcaption><strong>[Müşteri adı]</strong> [Görevi, firma adı]</figcaption>
+          </figure>
+          <figure class="taslak">
+            <blockquote><p>[Müşteri yorumu]</p></blockquote>
+            <figcaption><strong>[Müşteri adı]</strong> [Görevi, firma adı]</figcaption>
+          </figure>
+          <figure class="taslak">
+            <blockquote><p>[Müşteri yorumu]</p></blockquote>
+            <figcaption><strong>[Müşteri adı]</strong> [Görevi, firma adı]</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. SIKÇA SORULAN SORULAR -->
+    <section class="bolum">
+      <div class="kap sss">
+        <div class="belir">
+          <h2 class="cizgili">Sıkça sorulan sorular</h2>
+          <p>Sorunuz burada yoksa <a href="iletisim.html" data-iletisim="whatsapp">WhatsApp'tan yazın</a>.</p>
+        </div>
+        <div class="sss-liste belir">
+          <details>
+            <summary><h3>Ayaklı punta makinesi hangi parçalara uygun?</h3></summary>
+            <p>Makine sabit durur, operatör parçayı elektrotların arasına getirir. Bu yüzden elle tutulup makineye getirilebilen sac parçalara uygundur. Parçanızın ölçülerini yazın, kol boyunu buna göre belirleyelim.</p>
+          </details>
+          <details>
+            <summary><h3>Hangi sac kalınlıklarını kaynatabilirim?</h3></summary>
+            <p>Bunu makinenin gücü, kol boyu ve elektrot kuvveti birlikte belirler. Birleşecek her sacın kalınlığını ayrı ayrı yazın, makineyi bu toplama göre önerelim.</p>
+          </details>
+          <details>
+            <summary><h3>Galvaniz ve paslanmaz sac kaynar mı?</h3></summary>
+            <p>İkisi de punta kaynağıyla birleşir, ancak ayarları farklıdır. Galvaniz daha yüksek akım ister ve elektrot ucunu daha çabuk aşındırır. Paslanmazda akım düşer, elektrot kuvveti artar. Sac cinsini teklif isterken belirtin.</p>
+          </details>
+          <details>
+            <summary><h3>Makine parçamıza göre uyarlanabilir mi?</h3></summary>
+            <p>Evet. Kol boyu, elektrot ve bağlama düzeni kaynatacağınız parçaya göre belirlenir. Parçanın çizimini veya fotoğrafını WhatsApp'tan gönderebilirsiniz.</p>
+          </details>
+          <details>
+            <summary><h3>Teklif için hangi bilgiler gerekiyor?</h3></summary>
+            <p>Sac cinsi ve kalınlığı, parçanın ölçüleri ve günlük üretim adedi. Elektrotun ulaşması gereken mesafe kol boyunu, parça başına punta sayısı ise makinenin gücünü belirler. Bilmediğiniz alanı boş bırakabilirsiniz.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. KAPANIŞ -->
+    <section class="bolum koyu bordo">
+      <div class="kap kapanis">
+        <div>
+          <h2>Projeniz için teklif alın</h2>
+          <p>Sac kalınlığını, parça ölçülerini ve günlük adedi yazın. Parçanıza uygun makineyi önerelim.</p>
+        </div>
+        <div class="kapanis-eylem">
+          <a class="btn btn-beyaz" href="iletisim.html#teklif">Ücretsiz Teklif Al</a>
+          <p>veya arayın: <a class="kapanis-tel" href="iletisim.html" data-iletisim="telefon" data-yaz>Telefon eklenecek</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Ürün kartı kalıbı: js/main.js öne çıkan her ürün için bir kopyasını doldurur -->
+  <template id="urun-sablon">
+    <li class="kart urun">
+      <img src="" width="800" height="600" alt="" loading="lazy" decoding="async">
+      <div class="kart-ic">
+        <div>
+          <p class="urun-kategori"></p>
+          <h3 class="urun-ad"></h3>
+        </div>
+        <dl class="ozellik"></dl>
+        <a class="btn btn-cizgi" href="urunler.html" data-baglanti="detay">Detaylı Bilgi<span class="gizli"></span></a>
+      </div>
+    </li>
+  </template>
+
+  <!-- FOOTER: dört sayfada da aynıdır. Bilgiler js/main.js içindeki FIRMA bölümünden gelir -->
+  <footer class="footer">
+    <div class="kap footer-ust">
+      <div class="footer-tanitim">
+        <a class="logo" href="index.html" aria-label="Profcu Punta ana sayfa">
+          <img src="img/logo.webp" width="630" height="128" alt="">
+        </a>
+        <p>Ayaklı punta kaynak makineleri üreticisi.</p>
+        <div class="sosyal">
+          <a data-sosyal="instagram" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg>
+          </a>
+          <a data-sosyal="linkedin" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 9.5V20M5 4V6.6M10.5 20V9.5M10.5 14.5C10.5 8.5 19 8.5 19 14.5V20"/></svg>
+          </a>
+          <a data-sosyal="youtube" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9L15 12L10 15Z" fill="currentColor"/></svg>
+          </a>
+        </div>
+      </div>
+      <nav aria-label="Alt menü">
+        <h2>Menü</h2>
+        <ul>
+          <li><a href="index.html" aria-current="page">Ana Sayfa</a></li>
+          <li><a href="urunler.html">Ürünler</a></li>
+          <li><a href="hakkimizda.html">Hakkımızda</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>İletişim</h2>
+        <ul>
+          <li><a href="iletisim.html" data-iletisim="telefon" data-yaz>Telefon eklenecek</a></li>
+          <li><a href="iletisim.html" data-iletisim="whatsapp">WhatsApp'tan yazın</a></li>
+          <li><a href="iletisim.html" data-iletisim="eposta" data-yaz>E-posta eklenecek</a></li>
+          <li><address data-iletisim="adres" data-yaz>Adres eklenecek</address></li>
+        </ul>
+      </div>
+    </div>
+    <div class="kap">
+      <p class="footer-alt">© <span data-yil>2026</span> Profcu Punta. Tüm hakları saklıdır.</p>
+    </div>
+  </footer>
+
+  <!-- Sabit WhatsApp butonu: numara ve hazır mesaj js/main.js dosyasından gelir -->
+  <a class="wa-btn" href="iletisim.html" data-iletisim="whatsapp" aria-label="WhatsApp'tan yazın">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+  </a>
+
+  <!-- Mobilde her zaman görünen iletişim barı -->
+  <nav class="mobil-bar" aria-label="Hızlı iletişim">
+    <a href="iletisim.html" data-iletisim="telefon">Ara</a>
+    <a href="iletisim.html" data-iletisim="whatsapp">WhatsApp</a>
+    <a class="vurgu" href="iletisim.html#teklif">Teklif Al</a>
+  </nav>
+</body>
+</html>
