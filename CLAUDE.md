@@ -133,6 +133,7 @@ Ayrıca: header, footer, mobil iletişim çubuğu ve sağ altta sabit WhatsApp b
 - `CLAUDE.md` oluşturuldu; brief `@PROFCU-PUNTA-BRIEF.md` ile içe aktarılıyor.
 - Brief'e iki ekleme yapıldı: 1. bölüme "Kurulu skill'ler" tablosu, 8. bölüme Nano Banana 2 prompt kuralları ve 7 görselin promptu.
 - fal.ai API anahtarı Windows kullanıcı ortam değişkeni `FAL_KEY` olarak kaydedildi, proje dosyalarında yok.
+- **GitHub (25.12.2026):** Proje `https://github.com/mucahitefeuguuz-beep/Profpuntaweb` deposunun `main` dalına yüklendi. Depo herkese açık. `.gitignore` şunları dışarıda bırakır: `.claude/`, orijinal PNG'ler, brief'in `.txt` kopyası. Commit kimliği yalnızca bu depoda ayarlı: kullanıcı adı ve GitHub no-reply e-postası (kişisel e-posta kullanılmaz). Kullanıcı "GitHub'a kaydet" dediğinde commit atıp `git push` yap; istemeden push etme. Push etmeden önce dosyalarda anahtar veya şifre olmadığını kontrol et.
 
 ## Yapılacaklar
 
@@ -144,7 +145,7 @@ Ayrıca: header, footer, mobil iletişim çubuğu ve sağ altta sabit WhatsApp b
 - [ ] **Teklif formu:** WhatsApp numarası `FIRMA` içine girilince gerçek numarayla dene. Boş gönderim, Türkçe karakter ve mesaj içeriğini kontrol et.
 - [ ] **SEO:** Sayfa başlıkları ve açıklamaları, Open Graph ve paylaşım görseli, `Organization` yapısal verisi, `sitemap.xml`, `robots.txt`, `canonical` (alan adı gerekir).
 - [ ] **Son kontrol:** Brief 12. bölümdeki liste. Lighthouse mobilde dört başlıkta 90 ve üzeri.
-- [ ] **Yayınlama:** Kullanıcının vereceği GitHub branch'ine yükle. O zamana kadar GitHub'a dokunma. Hostinge yalnızca site dosyaları gider (`*.html`, `css/`, `js/`, `img/`); md dosyaları, `.claude/` ve orijinal PNG'ler gitmez.
+- [ ] **Yayınlama:** Site bitince (taslak alanlar dolunca) GitHub Pages veya başka bir hostingle yayına aç. Kullanıcı istemeden yayına açma. Hostinge yalnızca site dosyaları gider (`*.html`, `css/`, `js/`, `img/`); md dosyaları, `.claude/` ve orijinal PNG'ler gitmez.
 
 ### Kullanıcıdan beklenen bilgiler
 
