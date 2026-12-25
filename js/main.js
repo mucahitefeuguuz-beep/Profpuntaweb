@@ -3,9 +3,9 @@
    Header, footer, iletişim sayfası ve form buradan beslenir.
    ========================================================== */
 const FIRMA = {
-  telefon: "",   // örnek: "0212 000 00 00"
-  eposta: "",    // örnek: "info@alanadiniz.com". Teklif formundan gelen talepler bu adrese e-posta olarak gelir.
-  adres: "",     // örnek: "Mahalle, Cadde No, İlçe / İl"
+  telefon: "0535 520 51 63",
+  eposta: "info@profcupunta.com", // Teklif formu ve randevu talepleri bu adrese e-posta olarak gelir.
+  adres: "İkitelli OSB Saraçlar Sanayi Sitesi 3. Blok No: 8, Başakşehir / İstanbul",
   sosyal: {
     // Tam adresi yazın. Kullanmadığınız hesabın satırını silin, simgesi gizlenir.
     instagram: "",

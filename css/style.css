@@ -87,6 +87,12 @@
   --cizgi: 2px;
   --cizgi-uzunluk: 56px;
   --header-yukseklik: 72px;
+  /* Konum kartı vurgusu (İletişim): takvimde seçili günün bordo-kırmızısı; düz bordo siyah haritada görünmez */
+  --konum-vurgu: #B3283A;
+  --konum-isik: rgb(179 40 58 / 0.5);
+  --konum-isik-hafif: rgb(179 40 58 / 0.3);
+  --konum-isik-guclu: rgb(179 40 58 / 0.6);
+  --konum-cizgi: rgb(122 31 43 / 0.7);
   --mobil-bar: 60px;
   --dokunma: 48px;
 
@@ -1334,4 +1340,69 @@ h3 { font-size: var(--baslik-3); font-weight: 700; line-height: 1.25; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
+}
+
+/* ==========================================================
+   10. Konum kartı (yalnızca iletisim.html; konum-karti-birebir klasöründen, tasarımı olduğu gibi)
+   ========================================================== */
+/* KONUM KARTI (LocationMap bileşeninin birebir HTML/CSS karşılığı) */
+.lm{--fg:250 250 250;--mfg:163 163 163;position:relative;width:max-content;max-width:100%;margin-bottom:24px;perspective:1000px;cursor:pointer;user-select:none;-webkit-user-select:none}
+.lm *{box-sizing:border-box}
+.lm-kart{position:relative;width:240px;max-width:100%;height:140px;overflow:hidden;border:1px solid #262626;border-radius:16px;background:#0a0a0a;color:rgb(var(--fg));transform-style:preserve-3d}
+.lm-kart:focus-visible{outline:2px solid var(--beyaz);outline-offset:3px}
+.lm-gecis,.lm-harita,.lm-izgara,.lm-golge,.lm-yollar{position:absolute;inset:0;width:100%;height:100%}
+.lm-gecis{background:linear-gradient(to bottom right,rgb(38 38 38/.2),transparent,rgb(38 38 38/.4))}
+.lm-harita{background:#262626;opacity:0;pointer-events:none;transition:opacity .4s ease-in-out .1s}
+.lm.acik .lm-harita{opacity:1}
+.lm-yollar line{stroke-dasharray:1;stroke-dashoffset:1}
+.lm-a{stroke:rgb(var(--fg)/.25);stroke-width:4}
+.lm-b{stroke:rgb(var(--fg)/.2);stroke-width:3}
+.lm-c{stroke:rgb(var(--fg)/.1);stroke-width:1.5}
+.lm.acik .lm-yollar line{animation:lm-ciz var(--t) ease-in-out var(--d) forwards}
+.lm-bina{position:absolute;border-radius:2px;background:rgb(var(--mfg)/var(--z));border:1px solid rgb(var(--mfg)/var(--k));opacity:0;transform:scale(.8)}
+.lm.acik .lm-bina{animation:lm-bina .4s ease-in-out var(--d) forwards}
+.lm-igne{position:absolute;top:50%;left:50%;margin:-16px 0 0 -16px;color:var(--konum-vurgu);filter:drop-shadow(0 0 10px var(--konum-isik));transform:translateY(-20px) scale(0)}
+.lm.acik .lm-igne{animation:lm-igne .45s cubic-bezier(.3,1.5,.6,1) .3s forwards}
+.lm-golge{background:linear-gradient(to top,#0a0a0a,transparent);opacity:.6}
+.lm-izgara{opacity:.03;transition:opacity .3s;background:linear-gradient(rgb(var(--fg)) .5px,transparent .5px) 0 0/20px 20px,linear-gradient(90deg,rgb(var(--fg)) .5px,transparent .5px) 0 0/20px 20px}
+.lm.acik .lm-izgara{opacity:0}
+.lm-icerik{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:space-between;height:100%;padding:20px;font-family:Inter,"Segoe UI",Arial,sans-serif}
+.lm-ust{display:flex;align-items:flex-start;justify-content:space-between}
+.lm-ikon{color:var(--konum-vurgu);filter:drop-shadow(0 0 4px var(--konum-isik-hafif));transition:opacity .3s,filter .3s}
+.lm:hover .lm-ikon{filter:drop-shadow(0 0 8px var(--konum-isik-guclu))}
+.lm.acik .lm-ikon{opacity:0}
+.lm-live{display:flex;align-items:center;gap:6px;padding:4px 8px;border-radius:99px;background:rgb(var(--fg)/.05);font-size:10px;line-height:15px;font-weight:500;letter-spacing:.025em;text-transform:uppercase;color:rgb(var(--mfg));transition:transform .2s,background-color .2s}
+.lm-live i{width:6px;height:6px;border-radius:50%;background:var(--konum-vurgu)}
+.lm:hover .lm-live{transform:scale(1.05);background:rgb(var(--fg)/.08)}
+.lm .lm-konum{margin:0;font:500 14px/20px Inter,"Segoe UI",Arial,sans-serif;letter-spacing:-.025em;color:rgb(var(--fg));transition:transform .25s cubic-bezier(.2,1.2,.4,1)}
+.lm:hover .lm-konum{transform:translateX(4px)}
+.lm .lm-koordinat{height:0;margin:0;overflow:hidden;opacity:0;transform:translateY(-10px);font:400 12px/16px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:rgb(var(--mfg));transition:all .25s ease-in-out}
+.lm.acik .lm-koordinat{height:16px;margin-top:4px;opacity:1;transform:none}
+.lm-cizgi{height:1px;margin-top:4px;background:linear-gradient(to right,var(--konum-cizgi),var(--konum-isik-hafif),transparent);transform:scaleX(.3);transform-origin:0 50%;transition:transform .4s ease-out}
+.lm:hover .lm-cizgi,.lm.acik .lm-cizgi{transform:none}
+.lm .lm-ipucu{position:absolute;bottom:-24px;left:50%;margin:0;font:400 12px/16px Inter,"Segoe UI",Arial,sans-serif;white-space:nowrap;color:rgb(var(--mfg));transform:translate(-50%,0);transition:opacity .2s}
+/* Google haritası: karta tıklanınca js/konum.js yükler, yüklenince kartın tamamını kaplar */
+.lm-gmap{position:absolute;inset:0;z-index:2;width:100%;height:100%;border:0;opacity:0;transition:opacity .4s ease}
+.lm.harita-acik{cursor:auto}
+.lm.harita-acik .lm-gmap{opacity:1}
+.lm.harita-acik .lm-ipucu{opacity:0}
+/* Harita açılınca sol üstte adres ve "Yol tarifi al" (gömülü harita koordinatta adres yazmıyor) */
+.lm-gmap-bilgi{position:absolute;top:12px;left:12px;z-index:3;display:grid;gap:6px;max-width:min(20rem,calc(100% - 24px));padding:10px 12px;border:1px solid var(--cizgi-koyu);border-radius:8px;background:var(--header-saydam);color:var(--beyaz);font:500 13px/18px Inter,"Segoe UI",Arial,sans-serif;opacity:0;transition:opacity .4s ease .2s;cursor:auto;user-select:text;-webkit-user-select:text}
+.lm.harita-acik .lm-gmap-bilgi{opacity:1}
+.lm-gmap-bilgi a{justify-self:start;color:var(--beyaz);font-weight:700;text-underline-offset:3px}
+.lm-gmap-bilgi a:hover{color:var(--metin-koyu-zemin)}
+@keyframes lm-ciz{to{stroke-dashoffset:0}}
+@keyframes lm-bina{to{opacity:1;transform:none}}
+@keyframes lm-igne{to{transform:none}}
+@media (prefers-reduced-motion:reduce){.lm *{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}}
+
+/* Yerleşim: kart takvimle aynı genişlikte. Telefonda ve tablette takvimin altında (280 px yükseklik),
+   1000 px ve üstünde takvimin yanında ve takvimle aynı yükseklikte (--lm-yukseklik, js/konum.js ölçer).
+   Kartın kendi ölçüsü (240×140 / 360×280) burada kullanılmaz: kart bulunduğu alanı doldurur. */
+.randevu-duzen > .lm { width: 100%; margin: var(--bosluk-4) 0 0; }
+.randevu-duzen > .lm .lm-kart { width: 100%; height: var(--lm-yukseklik, 280px); }
+@media (min-width: 1000px) {
+  .randevu .randevu-duzen { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--bosluk-5); align-items: start; } /* .randevu öneki: sonra yüklenen randevu.css ezmesin */
+  .randevu-duzen > .cam { grid-column: 1; grid-row: 1; }
+  .randevu-duzen > .lm { grid-column: 2; grid-row: 1; margin: 0; }
 }

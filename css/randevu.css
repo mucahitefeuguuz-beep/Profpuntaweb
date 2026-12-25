@@ -68,13 +68,12 @@
 .randevu-yedek { max-width: 40rem; padding: var(--bosluk-3); border-left: 3px solid var(--bordo); background: var(--gri-koyu); }
 .randevu-git { margin-top: var(--bosluk-4); }
 
-/* Yerleşim: aynı anda tek kart görünür (takvim, bilgiler ya da onay; js/randevu.js değiştirir).
-   Telefonda başlık üstte, kart altında; 1000 px ve üstünde başlık solda, kart sağda. */
+/* Yerleşim: başlık üstte. Altında aynı anda tek randevu kartı görünür (takvim, bilgiler ya da onay;
+   js/randevu.js değiştirir) ve konum kartı: telefonda alt alta, 1000 px ve üstünde yan yana
+   (iki sütun kuralı css/style.css 10. bölümde, konum kartıyla birlikte). */
 /* minmax(0, 1fr): uzun gün şeridi sütunu genişletmesin, kart ekrana sığsın */
 .randevu-duzen { display: grid; grid-template-columns: minmax(0, 1fr); max-width: 30rem; }
 @media (min-width: 1000px) {
-  .randevu .kap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); gap: var(--bosluk-6); align-items: start; }
-  .randevu .bolum-baslik { margin-bottom: 0; padding-top: var(--bosluk-4); }
   .randevu-duzen { max-width: none; }
 }
 

@@ -1,0 +1,16 @@
+Bu klasördeki konum kartını iletişim sayfasına (iletisim.html) ekle. Site düz HTML; React, Tailwind veya framer-motion kurma. Kartın tasarımını, renklerini, ölçülerini ve animasyonlarını değiştirme.
+
+1. Daha önce eklenmiş "konum" sınıflı eski konum kartı varsa HTML, CSS ve JS'sini kaldır.
+2. konum.html içindeki kartı iletisim.html'de .randevu-duzen formunun içine, .randevu-bilgi bölümünden hemen sonra koy.
+3. konum.css içeriğini css/style.css dosyasının sonuna ekle. Ardından yerleşim için şunu da ekle:
+   .randevu-duzen > .lm { justify-self: center; }
+   @media (min-width: 1000px) {
+     .randevu-duzen { grid-template-rows: auto 1fr; }
+     .randevu-duzen > .randevu-bilgi { grid-column: 2; grid-row: 1 / span 2; }
+     .randevu-duzen > .lm { grid-column: 1; grid-row: 2; }
+   }
+4. konum.js dosyasını js klasörüne kopyala, iletisim.html'de randevu.js'ten sonra defer ile yükle.
+5. data-konum ve data-koordinat alanlarına mesajımda yazdığım konumu ve koordinatı gir. Yazmadıysam bana sor, uydurma.
+6. Randevu takvimine ve formun çalışmasına dokunma.
+
+Bitince 1440, 820 ve 390 px genişlikte kontrol et. Ben onaylamadan commit veya push yapma.
