@@ -30,7 +30,7 @@ const URUNLER = [
     onecikan: true,
     aciklama: "[Ürünün kısa tanıtımı: hangi parçalar ve hangi üretim adedi için uygun]",
     gorseller: [
-      { yol: "img/ayakli-punta.webp", alt: "Kırmızı ve antrasit renkli pnömatik ayaklı punta kaynak makinesi" },
+      { yol: "img/urun1-aci.webp", alt: "Kırmızı kumanda panolu, antrasit gövdeli pnömatik ayaklı punta kaynak makinesi, yandan görünüm" },
     ],
     ozellikler: {
       guc: "[değer]", kol: "[değer]", kapasite: "[değer]", kuvvet: "[değer]",
@@ -43,9 +43,11 @@ const URUNLER = [
     id: "model-2",
     model: "[Model 2]",
     kategori: "ayakli",
-    onecikan: true,
+    onecikan: false,
     aciklama: "[Ürünün kısa tanıtımı: hangi parçalar ve hangi üretim adedi için uygun]",
     gorseller: [
+      { yol: "img/urun2-aci.webp", alt: "Tek kafalı pnömatik ayaklı punta kaynak makinesi, yandan görünüm" },
+      { yol: "img/urun2-on.webp", alt: "Tek kafalı pnömatik ayaklı punta kaynak makinesi, önden görünüm" },
     ],
     ozellikler: {
       guc: "[değer]", kol: "[değer]", kapasite: "[değer]", kuvvet: "[değer]",
@@ -61,6 +63,8 @@ const URUNLER = [
     onecikan: true,
     aciklama: "[Ürünün kısa tanıtımı: hangi parçalar ve hangi üretim adedi için uygun]",
     gorseller: [
+      { yol: "img/urun3-aci.webp", alt: "Çift silindirli, iki elektrot kafalı ayaklı punta kaynak makinesi, yandan görünüm" },
+      { yol: "img/urun3-on.webp", alt: "Çift silindirli, iki elektrot kafalı ayaklı punta kaynak makinesi, önden görünüm" },
     ],
     ozellikler: {
       guc: "[değer]", kol: "[değer]", kapasite: "[değer]", kuvvet: "[değer]",
@@ -73,9 +77,11 @@ const URUNLER = [
     id: "model-4",
     model: "[Model 4]",
     kategori: "ayakli",
-    onecikan: false,
+    onecikan: true,
     aciklama: "[Ürünün kısa tanıtımı: hangi parçalar ve hangi üretim adedi için uygun]",
     gorseller: [
+      { yol: "img/urun4-aci.webp", alt: "Beş elektrot kafalı, çelik çerçeve gövdeli punta kaynak makinesi, yandan görünüm" },
+      { yol: "img/urun4-on.webp", alt: "Beş elektrot kafalı, çelik çerçeve gövdeli punta kaynak makinesi, önden görünüm" },
     ],
     ozellikler: {
       guc: "[değer]", kol: "[değer]", kapasite: "[değer]", kuvvet: "[değer]",
@@ -84,6 +90,7 @@ const URUNLER = [
     avantajlar: ["[Avantaj 1]", "[Avantaj 2]", "[Avantaj 3]"],
     katalog: "",
   },
+  /* Fotoğrafı ve bilgisi henüz olmayan modeller. Göstermek için bu yorumun başındaki ve sonundaki işaretleri silin.
   {
     id: "model-5",
     model: "[Model 5]",
@@ -114,6 +121,7 @@ const URUNLER = [
     avantajlar: ["[Avantaj 1]", "[Avantaj 2]", "[Avantaj 3]"],
     katalog: "",
   },
+  */
 ];
 
 /* Kategoriler. Tek kategori varken ürünler sayfasında filtre butonları görünmez.

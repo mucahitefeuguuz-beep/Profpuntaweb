@@ -180,10 +180,22 @@ Görseller fal.ai üzerindeki **Nano Banana 2** (`fal-ai/nano-banana-2`) ile ür
 
 > A photorealistic industrial catalogue photograph of a light-gauge steel construction connection: two cold-formed galvanized steel C-section profiles overlapping at a joint and reinforced with a flat galvanized gusset plate, the plate joined to both profiles by tidy clusters of resistance spot welds. Each spot weld is a small round, slightly indented mark about 5 mm across with a faint blue-gold heat-tint ring; there are no weld beads, no bolts, no seams and no arc-welding spatter. Shown at a three-quarter angle on a seamless very light neutral grey background with comfortable margins. Soft diffused overhead light. 100 mm macro lens at f/11, crisp detail. No people, no text, no labels, no logos, no watermarks.
 
+**Hakkımızda: atölye** (img/atolye.webp; oran 16:9, çözünürlük 2K; galerideki geniş görsel)
+
+> A photorealistic, low-key wide photograph of a clean, well-organised machine-building workshop where industrial resistance spot welding machines are built. In the foreground a sturdy dark steel workbench holds neatly arranged precision-machined copper electrode arms, electrode holders and a digital caliper, sharply in focus. Behind it, softly out of focus, bare anthracite-grey steel frame parts and folded sheet-metal panels rest on a sealed concrete floor between tall steel shelving with stacked sheet metal and parts bins. The left half of the frame is darker and calmer. Cool neutral overhead LED light, a warm pool of light on the copper parts and a subtle deep burgundy wine-red accent light from the side. 35 mm lens at f/4, shallow depth of field, crisp metal texture, palette of charcoal, steel grey and warm copper. No people, no hands, no faces, no text, no lettering, no brand names, no logos, no watermarks.
+
+**Hakkımızda: elektrot ve kol işçiliği** (img/elektrot-isciligi.webp; oran 4:3, çözünürlük 1K)
+
+> A photorealistic close-up of precision-machined copper alloy electrode arms and truncated-cone electrode caps for resistance spot welding machines, laid out in a neat diagonal row on a dark brushed steel workbench next to a micrometer and two hex keys. Fine lathe marks and a warm satin sheen on the copper; the nearest cap catches a soft rim light. The background falls into deep charcoal shadow. Low-key workshop lighting, warm copper against cool grey steel, with a faint deep burgundy reflection on the bench edge. 100 mm macro lens at f/8, tack sharp. No people, no hands, no faces, no text, no lettering, no brand names, no logos, no watermarks.
+
+**Hakkımızda: kumanda panosu** (img/kumanda-panosu.webp; oran 4:3, çözünürlük 1K)
+
+> A photorealistic close-up inside an open industrial electrical control cabinet during assembly in a machine workshop: neatly routed black and blue control wires in grey slotted cable ducts, DIN-rail contactors, terminal blocks and a heavy flat copper busbar, each wire end finished with a ferrule. The background falls into soft charcoal shadow. Cool neutral key light, warm reflection on the copper busbar and a subtle deep burgundy rim light. 50 mm lens at f/5.6, crisp detail, tidy professional workmanship. No people, no hands, no faces, no text, no lettering, no brand names, no logos, no watermarks.
+
 ### Yapay zekâ ile üretilmeyecek görseller
 
 - **Ürün görselleri:** Gerçek makine fotoğrafı veya teknik çizim kullan. Yapay zekâyla üretilmiş bir makineyi firmanın ürünü gibi gösterme, alıcı yanılır.
-- **Hakkımızda:** Atölye ve ekip fotoğrafları gerçek olmalı. Üretilmiş bir atölye, firmanın atölyesi sanılır.
+- **Hakkımızda:** Ekip fotoğrafları gerçek olmalı. Atölye ve üretim görselleri kullanıcı kararıyla (25.12.2026) yapay zekâyla üretilir; firmanın ürünü sanılacak bitmiş makine ve insan yüzü içermez, sitede "Temsili görsel" notuyla gösterilir. Gerçek atölye fotoğrafı gelince onlar kullanılır.
 
 Fotoğrafları WebP olarak kaydet, her birini mümkünse 250 KB altında tut. `width`, `height` ve açıklayıcı Türkçe `alt` yaz. Ekranın altında kalan görsellere `loading="lazy"` ekle, giriş görseline ekleme.
 

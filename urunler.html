@@ -38,7 +38,7 @@
   </header>
 
   <main id="icerik">
-    <section class="sayfa-giris metal bolum koyu">
+    <section class="sayfa-giris foto foto-urunler bolum koyu">
       <div class="kap">
         <h1 class="cizgili">Ayaklı punta kaynak makineleri</h1>
         <p>Makine sabit durur, operatör parçayı elektrotların arasına getirir. Modelinizi seçin, teklif isteyin.</p>
@@ -52,13 +52,13 @@
         <div class="filtre" role="group" aria-label="Kategoriye göre filtrele" hidden></div>
         <p class="urun-sayi" role="status"></p>
 
-        <ul class="urun-liste" id="urun-listesi"></ul>
+        <ul class="urun-liste belir-grup" id="urun-listesi"></ul>
 
         <div class="urun-bos" hidden>
           <p>Bu kategoride henüz listelenmiş ürün yok. İhtiyacınızı yazın, uygun makineyi önerelim.</p>
           <div class="btn-grup">
             <a class="btn btn-ana" href="iletisim.html#teklif">Teklif İste</a>
-            <a class="btn btn-cizgi" href="iletisim.html" data-iletisim="whatsapp">WhatsApp'tan yazın</a>
+            <a class="btn btn-cizgi" href="iletisim.html" data-iletisim="eposta">E-posta gönderin</a>
           </div>
         </div>
 
@@ -74,7 +74,7 @@
     </section>
 
     <section class="bolum koyu bordo">
-      <div class="kap kapanis">
+      <div class="kap kapanis belir">
         <div>
           <h2>Aradığınız model listede yok mu?</h2>
           <p>Parçanızı, sac kalınlığını ve günlük adedi yazın. Uygun makineyi önerelim.</p>
@@ -90,7 +90,7 @@
   <!-- Ürün kartı kalıbı: js/main.js her ürün için bir kopyasını doldurur -->
   <template id="urun-sablon">
     <li class="kart urun">
-      <img src="" width="800" height="600" alt="" loading="lazy" decoding="async">
+      <div class="kart-gorsel"><img src="" width="600" height="1000" alt="" loading="lazy" decoding="async"></div>
       <div class="kart-ic">
         <div>
           <p class="urun-kategori"></p>
@@ -138,7 +138,6 @@
         <h2>İletişim</h2>
         <ul>
           <li><a href="iletisim.html" data-iletisim="telefon" data-yaz>Telefon eklenecek</a></li>
-          <li><a href="iletisim.html" data-iletisim="whatsapp">WhatsApp'tan yazın</a></li>
           <li><a href="iletisim.html" data-iletisim="eposta" data-yaz>E-posta eklenecek</a></li>
           <li><address data-iletisim="adres" data-yaz>Adres eklenecek</address></li>
         </ul>
@@ -149,15 +148,16 @@
     </div>
   </footer>
 
-  <!-- Sabit WhatsApp butonu: numara ve hazır mesaj js/main.js dosyasından gelir -->
-  <a class="wa-btn" href="iletisim.html" data-iletisim="whatsapp" aria-label="WhatsApp'tan yazın">
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+  <!-- Sabit e-posta butonu (yalnızca 900 px ve üstünde): adres js/main.js içindeki FIRMA.eposta'dan gelir.
+       Adres girilene kadar teklif formuna gider. -->
+  <a class="eposta-btn" href="iletisim.html#teklif" data-iletisim="eposta" aria-label="E-posta gönderin">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
   </a>
 
   <!-- Mobilde her zaman görünen iletişim barı -->
   <nav class="mobil-bar" aria-label="Hızlı iletişim">
     <a href="iletisim.html" data-iletisim="telefon">Ara</a>
-    <a href="iletisim.html" data-iletisim="whatsapp">WhatsApp</a>
+    <a href="iletisim.html" data-iletisim="eposta">E-posta</a>
     <a class="vurgu" href="iletisim.html#teklif">Teklif Al</a>
   </nav>
 </body>

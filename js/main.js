@@ -4,8 +4,7 @@
    ========================================================== */
 const FIRMA = {
   telefon: "",   // örnek: "0212 000 00 00"
-  whatsapp: "",  // örnek: "905XXXXXXXXX" veya "0532 000 00 00"
-  eposta: "",    // örnek: "info@alanadiniz.com"
+  eposta: "",    // örnek: "info@alanadiniz.com". Teklif formundan gelen talepler bu adrese e-posta olarak gelir.
   adres: "",     // örnek: "Mahalle, Cadde No, İlçe / İl"
   sosyal: {
     // Tam adresi yazın. Kullanmadığınız hesabın satırını silin, simgesi gizlenir.
@@ -26,27 +25,18 @@ function uluslararasi(numara) {
   return n;
 }
 
-function whatsappLinki(mesaj) {
-  return `https://wa.me/${uluslararasi(FIRMA.whatsapp)}?text=${encodeURIComponent(mesaj)}`;
-}
-
 /* ---------- İletişim bilgilerini sayfaya yerleştir ---------- */
 // data-iletisim: bağlantıyı kurar. data-yaz: görünen metni de bilgiyle değiştirir.
 // Bilgi boşsa HTML'deki yazı ve iletisim.html bağlantısı olduğu gibi kalır.
 const baglantilar = {
   telefon: () => `tel:+${uluslararasi(FIRMA.telefon)}`,
-  whatsapp: () => whatsappLinki("Merhaba, punta kaynak makineleri hakkında bilgi almak istiyorum."),
-  eposta: () => `mailto:${FIRMA.eposta}`,
+  eposta: () => `mailto:${FIRMA.eposta}?subject=${encodeURIComponent("Punta kaynak makineleri hakkında")}`,
 };
 
 sec("[data-iletisim]").forEach((el) => {
   const tur = el.dataset.iletisim;
   if (!FIRMA[tur]) return;
   if (baglantilar[tur]) el.href = baglantilar[tur]();
-  if (tur === "whatsapp") {
-    el.target = "_blank";
-    el.rel = "noopener";
-  }
   if ("yaz" in el.dataset) el.textContent = FIRMA[tur];
 });
 
@@ -84,18 +74,18 @@ document.addEventListener("keydown", (e) => {
 });
 window.matchMedia("(min-width: 900px)").addEventListener("change", () => menuAyarla(false));
 
-/* ---------- Kaydırınca belirme ---------- */
-if ("IntersectionObserver" in window) {
-  const gozcu = new IntersectionObserver((girdiler) => {
-    girdiler.forEach((g) => {
-      if (!g.isIntersecting) return;
-      g.target.classList.add("gorundu");
-      gozcu.unobserve(g.target);
-    });
-  }, { rootMargin: "0px 0px -8% 0px" });
-  sec(".belir").forEach((el) => gozcu.observe(el));
-} else {
-  sec(".belir").forEach((el) => el.classList.add("gorundu"));
+/* ---------- Header: kaydırınca incelir (yalnızca geniş ekranda görünür bir fark yaratır) ---------- */
+const header = document.querySelector(".header");
+if (header) {
+  let bekliyor = false;
+  const headerAyarla = () => {
+    header.classList.toggle("kucuk", window.scrollY > 24);
+    bekliyor = false;
+  };
+  window.addEventListener("scroll", () => {
+    if (!bekliyor) { bekliyor = true; requestAnimationFrame(headerAyarla); }
+  }, { passive: true });
+  headerAyarla();
 }
 
 /* ---------- Güven şeridi: rakamlar görününce sayarak artar ---------- */
@@ -133,11 +123,11 @@ if ("IntersectionObserver" in window && !hareketAz) {
 }
 
 /* ---------- Giriş sahnesi: durdur/oynat düğmesi ---------- */
-// Animasyon CSS ile döner. Düğme yalnızca JavaScript varsa ve hareket azaltma kapalıysa görünür.
+// Animasyon CSS ile döner ve herkese oynar. Düğme yalnızca JavaScript varsa görünür.
 // Sahne ekrandan çıkınca animasyon bekler, işlemci boşuna çalışmaz.
 const sahne = document.querySelector(".sahne");
 const sahneDugme = document.querySelector(".sahne-dugme");
-if (sahne && sahneDugme && !hareketAz) {
+if (sahne && sahneDugme) {
   sahneDugme.hidden = false;
   sahneDugme.addEventListener("click", () => {
     const durdu = sahneDugme.getAttribute("aria-pressed") !== "true";
@@ -195,7 +185,7 @@ function urunGorselleri(urun, kat) {
 function gorselYerlestir(img, gorsel) {
   img.src = gorsel.yol;
   img.alt = gorsel.alt;
-  // Fotoğraflar alttan kesik olabilir, alt kenara oturur; çizimler ortalanır
+  // Fotoğrafların çevresinde boşluk bırakılır (kart-foto); çizimler çerçeveyi doldurur
   img.classList.toggle("kart-foto", !gorsel.yol.endsWith(".svg"));
 }
 
@@ -384,12 +374,10 @@ function urunDetayiniKur(alan) {
     alan.querySelector(".katalog-yok").hidden = false;
   }
 
-  // WhatsApp: ürün adıyla hazır mesaj
-  const wa = alan.querySelector(".detay-whatsapp");
-  if (FIRMA.whatsapp) {
-    wa.href = whatsappLinki(`Merhaba, ${urun.model} hakkında bilgi almak istiyorum.`);
-    wa.target = "_blank";
-    wa.rel = "noopener";
+  // "Sorunuz mu var?" bağlantısı konusu model adıyla dolu bir e-posta açar; adres yoksa iletişim sayfasına gider
+  const eposta = alan.querySelector(".detay-eposta");
+  if (FIRMA.eposta) {
+    eposta.href = `mailto:${FIRMA.eposta}?subject=${encodeURIComponent(`${urun.model} hakkında`)}`;
   }
 
   // Teklif formu bu ürünle dolu gelir
@@ -407,34 +395,113 @@ function urunDetayiniKur(alan) {
   alan.hidden = false;
 }
 
-/* ---------- Teklif formu: bilgileri WhatsApp mesajına çevirir ---------- */
+/* ---------- Kaydırınca belirme ---------- */
+// Ürün kartları yukarıda kurulduktan sonra çalışır, böylece onlar da sırayla belirir.
+// Görünür olan öğeye "gorundu" eklenir; hareketin kendisi css/style.css, "9. Animasyon" içindedir.
+// --i: öğenin sırası. Kartlar ve maddeler, güven şeridindeki noktalar ve süreç adımları bu sırayla belirir.
+const IZLENEN = ".belir, .belir-grup, .guven-liste, .alanlar, .surec";
+
+sec(".belir-grup, .guven-liste, .surec").forEach((grup) => {
+  [...grup.children].forEach((el, i) => el.style.setProperty("--i", i));
+});
+// Uygulama alanları: bütün çizimlerdeki punta noktaları tek bir sıra halinde atılır
+sec(".alanlar .punta circle").forEach((nokta, i) => nokta.style.setProperty("--i", i));
+
+if ("IntersectionObserver" in window) {
+  const gozcu = new IntersectionObserver((girdiler) => {
+    girdiler.forEach((g) => {
+      if (!g.isIntersecting) return;
+      g.target.classList.add("gorundu");
+      gozcu.unobserve(g.target);
+    });
+  }, { rootMargin: "0px 0px -8% 0px" });
+  sec(IZLENEN).forEach((el) => gozcu.observe(el));
+} else {
+  sec(IZLENEN).forEach((el) => el.classList.add("gorundu"));
+}
+
+/* ---------- Teklif formu: talebi e-postayla gönderir ---------- */
+// Site sunucusuz çalıştığı için gönderimi FormSubmit (formsubmit.co, ücretsiz) yapar:
+// form bilgileri FIRMA.eposta adresine tablo halinde bir e-posta olarak gelir, "Yanıtla" müşteriye gider.
+// İLK GÖNDERİMDE FormSubmit bu adrese bir onay e-postası yollar. İçindeki "Activate Form" bağlantısına
+// bir kez tıklanınca formlar çalışmaya başlar. O zamana kadar müşteriye hata ve doğrudan e-posta bağlantısı görünür.
 const form = document.querySelector("#teklif-formu");
+const FORM_SURESI = 15000;
 
 if (form) {
   // urunler.html'den gelen ?urun=... model adını forma taşı
   const secilenUrun = new URLSearchParams(location.search).get("urun");
   if (secilenUrun) form.urun.value = secilenUrun;
 
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const durum = form.querySelector(".form-durum");
+  const durum = form.querySelector(".form-durum");
+  const dugme = form.querySelector("[type=submit]");
+  const dugmeMetni = dugme.textContent;
+  const deger = (ad) => (form.elements[ad] ? form.elements[ad].value.trim() : "");
 
-    if (!FIRMA.whatsapp) {
-      durum.textContent = "WhatsApp numarası henüz tanımlanmadı. js/main.js dosyasındaki FIRMA bölümüne ekleyin.";
+  // Hata olursa müşteri aynı bilgilerle doğrudan e-posta yazabilsin
+  function dogrudanEposta(satirlar) {
+    const konu = `Teklif talebi${deger("urun") ? `: ${deger("urun")}` : ""}`;
+    const link = document.createElement("a");
+    link.href = `mailto:${FIRMA.eposta}?subject=${encodeURIComponent(konu)}&body=${encodeURIComponent(satirlar.join("\n"))}`;
+    link.textContent = FIRMA.eposta;
+    return link;
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    if (!FIRMA.eposta) {
+      durum.textContent = "E-posta adresi henüz tanımlanmadı. js/main.js dosyasındaki FIRMA bölümüne ekleyin.";
       return;
     }
 
-    const satirlar = [
-      ["Ad soyad", form.ad.value],
-      ["Firma", form.firma.value],
-      ["Model", form.urun.value],
-      ["Sac cinsi ve kalınlığı", form.sac.value],
-      ["Açıklama", form.aciklama.value],
-    ]
-      .filter(([, deger]) => deger.trim())
-      .map(([ad, deger]) => `${ad}: ${deger.trim()}`);
+    const alanlar = [
+      ["Ad soyad", deger("ad")],
+      ["Telefon", deger("telefon")],
+      ["Firma", deger("firma")],
+      ["Makine modeli", deger("urun")],
+      ["Sac cinsi ve kalınlığı", deger("sac")],
+      ["Parça ve üretim adedi", deger("aciklama")],
+    ].filter(([, d]) => d);
+    const satirlar = ["Merhaba, teklif almak istiyorum.", "", ...alanlar.map(([a, d]) => `${a}: ${d}`), `E-posta: ${deger("eposta")}`];
 
-    window.open(whatsappLinki(["Merhaba, teklif almak istiyorum.", "", ...satirlar].join("\n")), "_blank", "noopener");
-    durum.textContent = "WhatsApp açılıyor. Talebinizin bize ulaşması için mesajı oradan gönderin.";
+    const govde = {
+      ...Object.fromEntries(alanlar),
+      email: deger("eposta"), // FormSubmit bu alanı yanıt adresi yapar
+      _subject: `Teklif talebi: ${deger("urun") || "punta kaynak makinesi"} (${deger("ad")})`,
+      _template: "table",
+      _captcha: "false",
+      _honey: deger("_honey"),
+    };
+
+    dugme.disabled = true;
+    dugme.textContent = "Gönderiliyor…";
+    form.setAttribute("aria-busy", "true");
+    durum.textContent = "";
+    const iptal = new AbortController();
+    const zamanlayici = setTimeout(() => iptal.abort(), FORM_SURESI);
+
+    try {
+      const yanit = await fetch(`https://formsubmit.co/ajax/${FIRMA.eposta.trim()}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(govde),
+        signal: iptal.signal,
+      });
+      const sonuc = await yanit.json().catch(() => ({}));
+      if (!yanit.ok || String(sonuc.success) !== "true") throw new Error(sonuc.message || `HTTP ${yanit.status}`);
+
+      form.reset();
+      durum.textContent = "Teşekkürler, talebiniz bize ulaştı. Size yazdığınız e-posta adresinden dönüş yapacağız.";
+    } catch (hata) {
+      console.warn("Teklif formu gönderilemedi:", hata.message);
+      durum.textContent = "Talebiniz gönderilemedi. Bağlantınızı kontrol edip tekrar deneyin ya da bilgilerinizle doğrudan ";
+      durum.append(dogrudanEposta(satirlar), " adresine yazın.");
+    } finally {
+      clearTimeout(zamanlayici);
+      dugme.disabled = false;
+      dugme.textContent = dugmeMetni;
+      form.removeAttribute("aria-busy");
+    }
   });
 }
