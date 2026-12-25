@@ -1,0 +1,301 @@
+/* ==========================================================
+   Randevu: cam görünümlü takvim ve randevu formu (yalnızca iletisim.html, #randevu)
+   Tasarım 21st.dev "Glass Calendar" (Ravi Katiyar) bileşenine dayanır: aynı ölçüler,
+   cam katmanı, bulanıklık, kenar, gölge ve hareketler. Renkler Profcu Punta'ya uyarlandı:
+   antrasit ve siyah zemin, seçili gün bordo. Sitenin genel değişkenleri css/style.css içindedir.
+   ========================================================== */
+
+.randevu {
+  /* Cam katmanları (referanstaki bg-black/20, border-white/10, backdrop-blur-xl, shadow-2xl) */
+  --cam-zemin: rgb(0 0 0 / 0.2);
+  --cam-koyu: rgb(0 0 0 / 0.22);
+  --cam-koyu-hover: rgb(0 0 0 / 0.32);
+  --cam-kenar: rgb(255 255 255 / 0.1);
+  --cam-cizgi: rgb(255 255 255 / 0.2);
+  --cam-hover: rgb(255 255 255 / 0.2);
+  --cam-alan: rgb(255 255 255 / 0.06);
+  --cam-alan-kenar: rgb(255 255 255 / 0.18);
+  --cam-metin-soluk: rgb(255 255 255 / 0.55);
+  --cam-metin-orta: rgb(255 255 255 / 0.72);
+  --cam-metin-kapali: rgb(255 255 255 / 0.28);
+  --cam-bugun: rgb(255 255 255 / 0.35);
+  --cam-golge: 0 25px 50px -12px rgb(0 0 0 / 0.55);
+  --cam-golge-k: 0 4px 6px -1px rgb(0 0 0 / 0.2), 0 2px 4px -2px rgb(0 0 0 / 0.2);
+  --cam-bulanik: blur(24px) saturate(140%);
+  --cam-kose: 24px;
+  --cam-kose-orta: 8px;
+  --cam-kose-kucuk: 6px;
+  --cam-ic: 1.25rem;
+  /* Seçili gün: referanstaki pembe-turuncu geçiş yerine bordodan kırmızıya */
+  --cam-kirmizi: #B3283A;
+  --cam-vurgu: linear-gradient(135deg, var(--bordo) 0%, var(--cam-kirmizi) 100%);
+  --cam-vurgu-golge: 0 10px 15px -3px rgb(122 31 43 / 0.55), 0 4px 6px -4px rgb(122 31 43 / 0.5);
+  --cam-hata: #FF9AA5;
+  /* Zemin ışıkları */
+  --cam-isik-bordo: rgb(122 31 43 / 0.5);
+  --cam-isik-bordo-acik: rgb(179 40 58 / 0.22);
+  --cam-karartma-ust: rgb(14 14 14 / 0.72);
+  --cam-karartma-alt: rgb(28 28 28 / 0.9);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* Arka plan: kıvılcımlı makine fotoğrafı, koyu antrasit katman ve bordo ışıklar.
+   Cam etkisi ancak arkasında bir görüntü olunca görünür. */
+.randevu::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(55% 45% at 88% 18%, var(--cam-isik-bordo), transparent 70%),
+    radial-gradient(45% 40% at 8% 92%, var(--cam-isik-bordo-acik), transparent 70%),
+    linear-gradient(180deg, var(--cam-karartma-ust), var(--cam-karartma-alt)),
+    url("../img/baslik-urunler-k.webp") center / cover no-repeat;
+}
+@media (min-width: 900px) {
+  .randevu::before {
+    background:
+      radial-gradient(55% 45% at 88% 18%, var(--cam-isik-bordo), transparent 70%),
+      radial-gradient(45% 40% at 8% 92%, var(--cam-isik-bordo-acik), transparent 70%),
+      linear-gradient(180deg, var(--cam-karartma-ust), var(--cam-karartma-alt)),
+      url("../img/baslik-urunler.webp") 70% center / cover no-repeat;
+  }
+}
+
+.randevu-yedek { max-width: 40rem; padding: var(--bosluk-3); border-left: 3px solid var(--bordo); background: var(--gri-koyu); }
+.randevu-git { margin-top: var(--bosluk-4); }
+
+/* Yerleşim: telefonda alt alta, 1000 px ve üstünde takvim solda, bilgiler sağda */
+/* minmax(0, 1fr): uzun gün şeridi sütunu genişletmesin, kart ekrana sığsın */
+.randevu-duzen { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--bosluk-4); align-items: start; }
+@media (min-width: 1000px) {
+  .randevu-duzen { grid-template-columns: minmax(0, 25rem) minmax(0, 1fr); gap: var(--bosluk-5); }
+}
+
+/* ---------- Cam kart ---------- */
+.cam {
+  padding: var(--cam-ic);
+  border: 1px solid var(--cam-kenar);
+  border-radius: var(--cam-kose);
+  background: var(--cam-zemin);
+  -webkit-backdrop-filter: var(--cam-bulanik);
+  backdrop-filter: var(--cam-bulanik);
+  box-shadow: var(--cam-golge);
+  color: var(--beyaz);
+}
+.randevu .cam :focus-visible { outline: 2px solid var(--beyaz); outline-offset: 2px; }
+
+/* Yuvarlak ikon düğmesi (referanstaki ayar ve ok düğmeleri) */
+.cam-ikon {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--cam-metin-orta);
+  cursor: pointer;
+  transition: background-color var(--gecis), color var(--gecis);
+}
+.cam-ikon svg { width: 20px; height: 20px; }
+.cam-ikon:hover { background: var(--cam-koyu); color: var(--beyaz); }
+.cam-ikon:disabled { opacity: .35; cursor: not-allowed; background: transparent; }
+
+/* ---------- Takvim ---------- */
+.takvim { transform-origin: center; }
+
+.takvim-ust { display: flex; align-items: center; justify-content: space-between; }
+.gorunum-sec { display: flex; gap: 4px; padding: 4px; border-radius: var(--cam-kose-orta); background: var(--cam-koyu); }
+.gorunum-sec button {
+  min-height: 2rem;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: var(--cam-kose-kucuk);
+  background: transparent;
+  color: var(--cam-metin-orta);
+  font: 600 0.75rem/1 "Inter", system-ui, sans-serif;
+  cursor: pointer;
+  transition: background-color var(--gecis), color var(--gecis);
+}
+.gorunum-sec button:hover { color: var(--beyaz); }
+.gorunum-sec button[aria-pressed="true"] { background: var(--beyaz); color: var(--siyah); font-weight: 700; box-shadow: var(--cam-golge-k); }
+
+.takvim-ay-satir { display: flex; align-items: center; justify-content: space-between; margin-block: var(--bosluk-3); }
+.randevu .takvim-ay { display: flex; color: var(--beyaz); align-items: baseline; gap: 0.5rem; font-family: "Montserrat", sans-serif; font-size: 2.25rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.025em; }
+.takvim-ay small { color: var(--cam-metin-soluk); font-size: 1rem; font-weight: 600; letter-spacing: 0; }
+.takvim-oklar { display: flex; gap: 0.25rem; }
+
+/* Gün düğmesi: referanstaki yuvarlak gün. Dokunma alanı 40 px. */
+.gun-dugme {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--beyaz);
+  font: 600 0.875rem/1 "Inter", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color 200ms ease, box-shadow 200ms ease, color 200ms ease;
+}
+.gun-dugme:hover:not(:disabled) { background: var(--cam-hover); }
+.gun-dugme.bugun { box-shadow: inset 0 0 0 1px var(--cam-bugun); }
+.gun-dugme[aria-checked="true"] { background: var(--cam-vurgu); box-shadow: var(--cam-vurgu-golge); }
+.gun-dugme:disabled { color: var(--cam-metin-kapali); cursor: not-allowed; }
+.gun-etiket { color: var(--cam-metin-soluk); font-size: 0.75rem; font-weight: 700; line-height: 1; }
+
+/* Haftalık görünüm: ayın günleri yatay kayar (referanstaki "smooth horizontal scroll") */
+.takvim-gunler.serit {
+  position: relative;
+  display: flex;
+  gap: 0.5rem;
+  margin-inline: calc(var(--cam-ic) * -1);
+  padding: 0.25rem var(--cam-ic) 0.5rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--cam-ic);
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--cam-ic), #000 calc(100% - var(--cam-ic)), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 var(--cam-ic), #000 calc(100% - var(--cam-ic)), transparent 100%);
+}
+.takvim-gunler.serit::-webkit-scrollbar { display: none; }
+.serit .gun { display: flex; flex: none; flex-direction: column; align-items: center; gap: 0.5rem; scroll-snap-align: start; }
+
+/* Aylık görünüm: 7 sütunlu ay tablosu, hafta pazartesi başlar */
+.takvim-gunler.izgara { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.25rem 0; justify-items: center; }
+.izgara .gun-etiket { padding-bottom: 0.5rem; }
+.izgara .gun { display: contents; }
+.izgara .gun .gun-etiket { display: none; }
+
+/* Saatler */
+.randevu .takvim-etiket { margin-top: var(--bosluk-3); color: var(--cam-metin-soluk); font-size: 0.75rem; font-weight: 700; }
+.takvim-saatler { display: grid; grid-template-columns: repeat(auto-fill, minmax(4.25rem, 1fr)); gap: 0.5rem; margin-top: 0.75rem; }
+.saat-dugme {
+  min-height: 2.5rem;
+  border: 1px solid transparent;
+  border-radius: var(--cam-kose-orta);
+  background: var(--cam-koyu);
+  color: var(--beyaz);
+  font: 600 0.875rem/1 "Inter", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color var(--gecis), color var(--gecis), border-color var(--gecis);
+}
+.saat-dugme:hover:not(:disabled) { background: var(--cam-hover); }
+.saat-dugme[aria-checked="true"] { background: var(--beyaz); color: var(--siyah); font-weight: 700; box-shadow: var(--cam-golge-k); }
+.saat-dugme:disabled { color: var(--cam-metin-kapali); text-decoration: line-through; cursor: not-allowed; }
+.randevu .takvim-saatler .bos { grid-column: 1 / -1; color: var(--cam-metin-orta); font-size: var(--yazi-kucuk); }
+
+/* Alt kısım: ince çizgi, "Not ekle" ve "Talep oluştur" */
+.takvim-cizgi { height: 1px; margin-top: var(--bosluk-3); background: var(--cam-cizgi); }
+.takvim-alt { display: flex; align-items: center; justify-content: space-between; gap: var(--bosluk-2); margin-top: var(--bosluk-2); }
+.takvim-not-dugme, .takvim-devam {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  border: 0;
+  cursor: pointer;
+  transition: background-color var(--gecis), color var(--gecis);
+}
+.takvim-not-dugme svg, .takvim-devam svg { width: 16px; height: 16px; flex: none; }
+.takvim-not-dugme { padding: 0; background: transparent; color: var(--cam-metin-orta); font: 500 0.875rem/1 "Inter", system-ui, sans-serif; }
+.takvim-not-dugme:hover { color: var(--beyaz); }
+.takvim-devam { padding: 0 0.75rem; border-radius: var(--cam-kose-orta); background: var(--cam-koyu); color: var(--beyaz); font: 700 0.75rem/1 "Inter", system-ui, sans-serif; box-shadow: var(--cam-golge-k); }
+.takvim-devam:hover { background: var(--cam-koyu-hover); }
+.takvim-not { margin-top: var(--bosluk-2); }
+
+/* ---------- Bilgi kartı ve alanlar ---------- */
+.randevu-bilgi { display: grid; gap: var(--bosluk-3); }
+@media (min-width: 600px) { .randevu-bilgi { --cam-ic: var(--bosluk-4); } }
+
+.randevu-ozet { display: grid; gap: 0.25rem; padding: var(--bosluk-2) var(--bosluk-3); border: 1px solid var(--cam-kenar); border-radius: var(--cam-kose-orta); background: var(--cam-koyu); }
+.randevu-ozet span { color: var(--cam-metin-soluk); font-size: 0.75rem; font-weight: 700; }
+.randevu-ozet strong { font-family: "Montserrat", sans-serif; font-size: 1.125rem; font-weight: 700; }
+.randevu-ozet .randevu-konu { margin-top: 0.25rem; color: var(--cam-metin-orta); font-size: var(--yazi-kucuk); font-weight: 600; }
+
+.randevu label, .randevu legend { display: block; margin-bottom: 0.375rem; color: var(--cam-metin-orta); font-size: var(--yazi-kucuk); font-weight: 600; }
+.randevu input:not([type="radio"]), .randevu textarea {
+  width: 100%;
+  min-height: var(--dokunma);
+  padding: 0.75rem 0.875rem;
+  border: 1px solid var(--cam-alan-kenar);
+  border-radius: var(--cam-kose-orta);
+  background: var(--cam-alan);
+  color: var(--beyaz);
+  font: inherit;
+  transition: border-color var(--gecis), background-color var(--gecis);
+}
+.randevu textarea { resize: vertical; min-height: 5.5rem; }
+.randevu input::placeholder, .randevu textarea::placeholder { color: var(--cam-metin-soluk); opacity: 1; }
+.randevu input:not([type="radio"]):focus, .randevu textarea:focus { border-color: var(--beyaz); background: var(--cam-koyu); }
+.randevu input[aria-invalid="true"] { border-color: var(--cam-hata); }
+.randevu .alan-hata { margin-top: 0.375rem; color: var(--cam-hata); font-size: var(--yazi-kucuk); font-weight: 600; }
+
+.randevu-alanlar { display: grid; gap: var(--bosluk-2); }
+@media (min-width: 520px) {
+  .randevu-alanlar { grid-template-columns: 1fr 1fr; }
+  .randevu-alanlar .genis { grid-column: 1 / -1; }
+}
+
+/* .randevu öneki: style.css içindeki ".koyu p" kuralı bu paragrafların rengini ezmesin */
+
+/* Görüşme türü: referanstaki Weekly/Monthly anahtarı gibi bir seçim çubuğu */
+.randevu-tur { margin: 0; padding: 0; border: 0; }
+.randevu-tur-secenek { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border-radius: var(--cam-kose-orta); background: var(--cam-koyu); }
+.randevu-tur-secenek label { position: relative; margin: 0; }
+.randevu-tur-secenek input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.randevu-tur-secenek span {
+  display: grid;
+  place-items: center;
+  min-height: 2.5rem;
+  border-radius: var(--cam-kose-kucuk);
+  color: var(--cam-metin-orta);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  transition: background-color var(--gecis), color var(--gecis);
+}
+.randevu-tur-secenek label:hover span { color: var(--beyaz); }
+.randevu-tur-secenek input:checked + span { background: var(--beyaz); color: var(--siyah); font-weight: 700; box-shadow: var(--cam-golge-k); }
+.randevu-tur-secenek input:focus-visible + span { outline: 2px solid var(--beyaz); outline-offset: 2px; }
+
+.randevu-bilgi .btn { width: 100%; }
+.randevu .randevu-bilgi-not { color: var(--cam-metin-orta); font-size: var(--yazi-kucuk); }
+.randevu .randevu-durum:not(:empty) { padding: var(--bosluk-2) var(--bosluk-3); border-left: 3px solid var(--cam-kirmizi); border-radius: var(--cam-kose-kucuk); background: var(--cam-koyu); color: var(--beyaz); }
+.randevu-durum a { color: var(--beyaz); font-weight: 600; text-underline-offset: 3px; }
+.randevu-bilgi [type="submit"]:disabled { opacity: .7; cursor: progress; }
+
+/* ---------- Hareket: yalnızca "hareketi azalt" kapalıyken ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* Referanstaki gibi kart üstüne gelince hafifçe büyür */
+  .takvim { transition: transform 500ms ease; }
+  @media (hover: hover) {
+    .takvim:hover { transform: scale(1.05); }
+  }
+  /* Ay değişince başlık geldiği yönden kayarak gelir */
+  .takvim-ay.ileri { animation: takvim-ileri 350ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .takvim-ay.geri { animation: takvim-geri 350ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+  /* Günler ve saatler sırayla belirir */
+  .takvim-gunler.yeni .gun-dugme, .takvim-saatler.yeni .saat-dugme { animation: takvim-belir 300ms ease both; animation-delay: calc(var(--i, 0) * 12ms); }
+  /* Seçilen gün ve saat bir an büyüyerek oturur */
+  .gun-dugme.secildi, .saat-dugme.secildi { animation: takvim-sec 260ms cubic-bezier(0.3, 1.4, 0.5, 1); }
+  .takvim-not:not([hidden]) { animation: takvim-belir 250ms ease; }
+  .randevu-durum:not(:empty) { animation: takvim-belir 300ms ease; }
+}
+@keyframes takvim-ileri { from { opacity: 0; transform: translateX(14px); } }
+@keyframes takvim-geri { from { opacity: 0; transform: translateX(-14px); } }
+@keyframes takvim-belir { from { opacity: 0; transform: translateY(6px); } }
+@keyframes takvim-sec { from { transform: scale(0.8); } }
+
+/* Bulanıklığı desteklemeyen tarayıcılarda kart biraz daha koyu olur, yazı okunur kalır */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .cam { background: rgb(14 14 14 / 0.85); }
+}

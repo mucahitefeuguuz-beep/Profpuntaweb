@@ -4,15 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>İletişim ve Teklif | Profcu Punta</title>
-  <meta name="description" content="Punta kaynak makinesi teklifi için formu doldurun, e-posta gönderin veya telefonla arayın.">
+  <meta name="description" content="Punta kaynak makinesi teklifi ve görüşme için size uygun günü ve saati seçin, talebinizi gönderin.">
   <meta name="theme-color" content="#0E0E0E">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700;800&display=swap">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/randevu.css">
   <script>document.documentElement.classList.add("js");</script>
   <script src="js/main.js" defer></script>
+  <script src="js/randevu.js" defer></script>
 </head>
 <body>
   <a class="atla" href="#icerik">İçeriğe geç</a>
@@ -31,70 +33,132 @@
           <li><a href="hakkimizda.html">Hakkımızda</a></li>
           <li><a href="iletisim.html" aria-current="page">İletişim</a></li>
         </ul>
-        <a class="btn btn-ana" href="iletisim.html#teklif">Teklif Al</a>
+        <a class="btn btn-ana" href="iletisim.html#randevu">Teklif Al</a>
       </nav>
     </div>
   </header>
 
   <main id="icerik">
-    <section class="sayfa-giris bolum koyu">
+    <!-- RANDEVU (sayfanın tek bölümü; 25.12.2026'dan beri İletişim sayfasında teklif formu yok,
+         bütün "Teklif Al" bağlantıları buraya gelir). Cam görünümlü takvim: tasarımı 21st.dev "Glass Calendar" (Ravi Katiyar) bileşenine dayanır,
+         renkleri Profcu Punta'ya uyarlandı. Stil: css/randevu.css. Takvim ve gönderim: js/randevu.js.
+         Talepler teklif formu gibi FormSubmit ile FIRMA.eposta adresine gelir; müşteriye otomatik "talebiniz alındı" e-postası gider.
+         Bu bir talep formudur: randevular hiçbir yere kaydedilmez, aynı saate iki talep gelebilir. -->
+    <section class="bolum koyu randevu" id="randevu" aria-labelledby="randevu-baslik">
       <div class="kap">
-        <h1 class="cizgili">İletişim ve teklif</h1>
-        <p>Formu doldurun, e-posta gönderin veya telefonla arayın.</p>
-      </div>
-    </section>
+        <div class="bolum-baslik">
+          <h1 class="cizgili" id="randevu-baslik">İletişim ve teklif</h1>
+          <p>Teklif ve makine seçimi için size uygun günü ve saati seçin. Talebinizi aldıktan sonra uygunluğu kontrol edip size dönüş yaparız.</p>
+        </div>
 
-    <section class="bolum acik">
-      <div class="kap iki-kolon ustten belir">
-        <div id="teklif">
-          <form class="form" id="teklif-formu">
-            <h2>Teklif isteyin</h2>
-            <div>
-              <label for="ad">Ad soyad</label>
-              <input id="ad" name="ad" autocomplete="name" required>
+        <noscript><p class="randevu-yedek">Takvim için JavaScript gerekir. Randevu için bizi telefonla arayın veya e-posta gönderin; bilgilerimiz sayfanın altında.</p></noscript>
+
+        <form class="randevu-duzen belir" id="randevu-formu" novalidate hidden>
+          <!-- Takvim kartı: günleri ve saatleri js/randevu.js doldurur -->
+          <div class="cam takvim" role="group" aria-labelledby="takvim-ay">
+            <div class="takvim-ust">
+              <div class="gorunum-sec" role="group" aria-label="Takvim görünümü">
+                <button type="button" aria-pressed="true" data-gorunum="hafta">Haftalık</button>
+                <button type="button" aria-pressed="false" data-gorunum="ay">Aylık</button>
+              </div>
+              <button class="cam-ikon" type="button" data-bugun aria-label="Bugüne dön">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><circle cx="12" cy="15" r="1.6" fill="currentColor" stroke="none"/></svg>
+              </button>
             </div>
-            <div>
-              <label for="eposta">E-posta</label>
-              <input id="eposta" name="eposta" type="email" autocomplete="email" required>
+
+            <div class="takvim-ay-satir">
+              <p class="takvim-ay" id="takvim-ay" aria-live="polite"></p>
+              <div class="takvim-oklar">
+                <button class="cam-ikon" type="button" data-ay="-1" aria-label="Önceki ay">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <button class="cam-ikon" type="button" data-ay="1" aria-label="Sonraki ay">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+              </div>
             </div>
-            <div>
-              <label for="telefon">Telefon (isteğe bağlı)</label>
-              <input id="telefon" name="telefon" type="tel" autocomplete="tel">
+
+            <div class="takvim-gunler" role="radiogroup" aria-label="Gün seçin" data-gunler></div>
+
+            <p class="takvim-etiket" id="saat-etiket">Saat seçin</p>
+            <div class="takvim-saatler" role="radiogroup" aria-labelledby="saat-etiket" data-saatler></div>
+
+            <div class="takvim-cizgi"></div>
+            <div class="takvim-alt">
+              <button class="takvim-not-dugme" type="button" aria-expanded="false" aria-controls="r-not-alan">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/></svg>
+                <span>Not ekle…</span>
+              </button>
+              <button class="takvim-devam" type="button" data-devam>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>
+                <span>Talep oluştur</span>
+              </button>
             </div>
-            <div>
-              <label for="firma">Firma (isteğe bağlı)</label>
-              <input id="firma" name="firma" autocomplete="organization">
+            <div class="takvim-not" id="r-not-alan" hidden>
+              <label for="r-not">Görüşme notu (isteğe bağlı)</label>
+              <textarea id="r-not" name="not" rows="3" placeholder="Örnek: 2 mm sac için makine bakıyoruz"></textarea>
             </div>
-            <div>
-              <label for="urun">Makine modeli (isteğe bağlı)</label>
-              <input id="urun" name="urun">
+            <input type="hidden" name="tarih">
+            <input type="hidden" name="saat">
+            <input type="hidden" name="urun">
+          </div>
+
+          <!-- Bilgi kartı -->
+          <div class="cam randevu-bilgi">
+            <div class="randevu-ozet">
+              <span>Seçtiğiniz zaman</span>
+              <strong data-ozet aria-live="polite">Gün ve saat seçin</strong>
+              <span class="randevu-konu" data-konu hidden></span>
+              <p class="alan-hata" id="r-zaman-hata" hidden></p>
             </div>
-            <div>
-              <label for="sac">Sac cinsi ve kalınlığı (isteğe bağlı)</label>
-              <input id="sac" name="sac" placeholder="Örnek: galvaniz, 1 mm + 1 mm">
+
+            <fieldset class="randevu-tur">
+              <legend>Görüşme türü</legend>
+              <div class="randevu-tur-secenek">
+                <label><input type="radio" name="tur" value="Telefon görüşmesi" checked><span>Telefon</span></label>
+                <label><input type="radio" name="tur" value="Görüntülü görüşme"><span>Görüntülü</span></label>
+                <label><input type="radio" name="tur" value="Yüz yüze görüşme"><span>Yüz yüze</span></label>
+              </div>
+            </fieldset>
+
+            <div class="randevu-alanlar">
+              <div>
+                <label for="r-ad">Ad</label>
+                <input id="r-ad" name="ad" autocomplete="given-name" required aria-describedby="r-ad-hata">
+                <p class="alan-hata" id="r-ad-hata" hidden></p>
+              </div>
+              <div>
+                <label for="r-soyad">Soyad</label>
+                <input id="r-soyad" name="soyad" autocomplete="family-name" required aria-describedby="r-soyad-hata">
+                <p class="alan-hata" id="r-soyad-hata" hidden></p>
+              </div>
+              <div>
+                <label for="r-telefon">Telefon</label>
+                <input id="r-telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" placeholder="0532 000 00 00" required aria-describedby="r-telefon-hata">
+                <p class="alan-hata" id="r-telefon-hata" hidden></p>
+              </div>
+              <div>
+                <label for="r-eposta">E-posta</label>
+                <input id="r-eposta" name="eposta" type="email" autocomplete="email" required aria-describedby="r-eposta-hata">
+                <p class="alan-hata" id="r-eposta-hata" hidden></p>
+              </div>
+              <div class="genis">
+                <label for="r-firma">Firma (isteğe bağlı)</label>
+                <input id="r-firma" name="firma" autocomplete="organization">
+              </div>
             </div>
-            <div>
-              <label for="aciklama">Parça ve üretim adedi (isteğe bağlı)</label>
-              <textarea id="aciklama" name="aciklama"></textarea>
-            </div>
-            <!-- Spam tuzağı: insanlar görmez ve doldurmaz, dolu gelirse gönderim yok sayılır -->
+
+            <!-- Spam tuzağı: insanlar görmez ve doldurmaz -->
             <div class="gizli" aria-hidden="true">
-              <label for="site">Bu alanı boş bırakın</label>
-              <input id="site" name="_honey" tabindex="-1" autocomplete="off">
+              <label for="r-site">Bu alanı boş bırakın</label>
+              <input id="r-site" name="_honey" tabindex="-1" autocomplete="off">
             </div>
-            <button class="btn btn-ana" type="submit">Teklif isteğini gönderin</button>
-            <p class="form-not">Talebiniz e-postayla bize ulaşır. Size yazdığınız e-posta adresinden dönüş yaparız.</p>
-            <p class="form-durum" role="status"></p>
-          </form>
-        </div>
-        <div>
-          <h2 class="cizgili">Doğrudan ulaşın</h2>
-          <ul class="iletisim-liste">
-            <li><strong>E-posta</strong><a href="iletisim.html" data-iletisim="eposta" data-yaz>E-posta eklenecek</a></li>
-            <li><strong>Telefon</strong><a href="iletisim.html" data-iletisim="telefon" data-yaz>Telefon eklenecek</a></li>
-            <li><strong>Adres</strong><address data-iletisim="adres" data-yaz>Adres eklenecek</address></li>
-          </ul>
-        </div>
+
+            <button class="btn btn-ana" type="submit">Randevu talebini gönderin</button>
+            <p class="randevu-bilgi-not">Talebiniz e-postayla bize ulaşır ve size bir alındı e-postası gelir. Bu kesin bir randevu değildir: uygunluğu kontrol edip size dönüş yaparız.</p>
+            <p class="randevu-durum" role="status"></p>
+          </div>
+        </form>
       </div>
     </section>
   </main>
@@ -144,7 +208,7 @@
 
   <!-- Sabit e-posta butonu (yalnızca 900 px ve üstünde): adres js/main.js içindeki FIRMA.eposta'dan gelir.
        Adres girilene kadar teklif formuna gider. -->
-  <a class="eposta-btn" href="iletisim.html#teklif" data-iletisim="eposta" aria-label="E-posta gönderin">
+  <a class="eposta-btn" href="iletisim.html#randevu" data-iletisim="eposta" aria-label="E-posta gönderin">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
   </a>
 
@@ -152,7 +216,7 @@
   <nav class="mobil-bar" aria-label="Hızlı iletişim">
     <a href="iletisim.html" data-iletisim="telefon">Ara</a>
     <a href="iletisim.html" data-iletisim="eposta">E-posta</a>
-    <a class="vurgu" href="iletisim.html#teklif">Teklif Al</a>
+    <a class="vurgu" href="iletisim.html#randevu">Teklif Al</a>
   </nav>
 </body>
 </html>

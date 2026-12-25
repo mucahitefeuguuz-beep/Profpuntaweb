@@ -197,7 +197,7 @@ function detayAdresi(urun) {
   return `urun-detay.html?id=${encodeURIComponent(urun.id)}`;
 }
 function teklifAdresi(urun) {
-  return `iletisim.html?${new URLSearchParams({ urun: urun.model })}#teklif`;
+  return `iletisim.html?${new URLSearchParams({ urun: urun.model })}#randevu`;
 }
 
 function urunKarti({ urun, kat }) {
