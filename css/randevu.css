@@ -68,11 +68,14 @@
 .randevu-yedek { max-width: 40rem; padding: var(--bosluk-3); border-left: 3px solid var(--bordo); background: var(--gri-koyu); }
 .randevu-git { margin-top: var(--bosluk-4); }
 
-/* Yerleşim: telefonda alt alta, 1000 px ve üstünde takvim solda, bilgiler sağda */
+/* Yerleşim: aynı anda tek kart görünür (takvim, bilgiler ya da onay; js/randevu.js değiştirir).
+   Telefonda başlık üstte, kart altında; 1000 px ve üstünde başlık solda, kart sağda. */
 /* minmax(0, 1fr): uzun gün şeridi sütunu genişletmesin, kart ekrana sığsın */
-.randevu-duzen { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--bosluk-4); align-items: start; }
+.randevu-duzen { display: grid; grid-template-columns: minmax(0, 1fr); max-width: 30rem; }
 @media (min-width: 1000px) {
-  .randevu-duzen { grid-template-columns: minmax(0, 25rem) minmax(0, 1fr); gap: var(--bosluk-5); }
+  .randevu .kap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); gap: var(--bosluk-6); align-items: start; }
+  .randevu .bolum-baslik { margin-bottom: 0; padding-top: var(--bosluk-4); }
+  .randevu-duzen { max-width: none; }
 }
 
 /* ---------- Cam kart ---------- */
@@ -212,12 +215,31 @@
 .takvim-devam { padding: 0 0.75rem; border-radius: var(--cam-kose-orta); background: var(--cam-koyu); color: var(--beyaz); font: 700 0.75rem/1 "Inter", system-ui, sans-serif; box-shadow: var(--cam-golge-k); }
 .takvim-devam:hover { background: var(--cam-koyu-hover); }
 .takvim-not { margin-top: var(--bosluk-2); }
+.takvim > .alan-hata { margin-top: var(--bosluk-2); }
 
 /* ---------- Bilgi kartı ve alanlar ---------- */
 .randevu-bilgi { display: grid; gap: var(--bosluk-3); }
 @media (min-width: 600px) { .randevu-bilgi { --cam-ic: var(--bosluk-4); } }
 
-.randevu-ozet { display: grid; gap: 0.25rem; padding: var(--bosluk-2) var(--bosluk-3); border: 1px solid var(--cam-kenar); border-radius: var(--cam-kose-orta); background: var(--cam-koyu); }
+/* Adım başlığı (bilgi ve onay kartı); odak buraya gelir, çerçeve gösterilmez */
+.randevu .randevu-adim-baslik { font-size: var(--baslik-3); font-weight: 700; color: var(--beyaz); }
+.randevu .randevu-adim-baslik:focus { outline: none; }
+
+.randevu-ozet { display: flex; align-items: center; justify-content: space-between; gap: var(--bosluk-2); padding: var(--bosluk-2) var(--bosluk-3); border: 1px solid var(--cam-kenar); border-radius: var(--cam-kose-orta); background: var(--cam-koyu); }
+.randevu-ozet > div { display: grid; gap: 0.25rem; min-width: 0; }
+.randevu-degistir {
+  flex: none;
+  min-height: 2.5rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--cam-alan-kenar);
+  border-radius: var(--cam-kose-orta);
+  background: transparent;
+  color: var(--beyaz);
+  font: 600 0.8125rem/1 "Inter", system-ui, sans-serif;
+  cursor: pointer;
+  transition: background-color var(--gecis);
+}
+.randevu-degistir:hover { background: var(--cam-hover); }
 .randevu-ozet span { color: var(--cam-metin-soluk); font-size: 0.75rem; font-weight: 700; }
 .randevu-ozet strong { font-family: "Montserrat", sans-serif; font-size: 1.125rem; font-weight: 700; }
 .randevu-ozet .randevu-konu { margin-top: 0.25rem; color: var(--cam-metin-orta); font-size: var(--yazi-kucuk); font-weight: 600; }
@@ -273,6 +295,12 @@
 .randevu-durum a { color: var(--beyaz); font-weight: 600; text-underline-offset: 3px; }
 .randevu-bilgi [type="submit"]:disabled { opacity: .7; cursor: progress; }
 
+/* Onay kartı */
+.randevu-tamam { display: grid; gap: var(--bosluk-3); justify-items: start; }
+@media (min-width: 600px) { .randevu-tamam { --cam-ic: var(--bosluk-4); } }
+.randevu .randevu-tamam p { color: var(--cam-metin-orta); }
+.randevu-tamam .btn { color: inherit; } /* <button> rengi kendiliğinden miras almaz */
+
 /* ---------- Hareket: yalnızca "hareketi azalt" kapalıyken ---------- */
 @media (prefers-reduced-motion: no-preference) {
   /* Referanstaki gibi kart üstüne gelince hafifçe büyür */
@@ -289,6 +317,8 @@
   .gun-dugme.secildi, .saat-dugme.secildi { animation: takvim-sec 260ms cubic-bezier(0.3, 1.4, 0.5, 1); }
   .takvim-not:not([hidden]) { animation: takvim-belir 250ms ease; }
   .randevu-durum:not(:empty) { animation: takvim-belir 300ms ease; }
+  /* Adım değişince yeni kart hafifçe yukarı kayarak gelir */
+  .randevu-duzen > .gecis { animation: takvim-belir 320ms ease; }
 }
 @keyframes takvim-ileri { from { opacity: 0; transform: translateX(14px); } }
 @keyframes takvim-geri { from { opacity: 0; transform: translateX(-14px); } }

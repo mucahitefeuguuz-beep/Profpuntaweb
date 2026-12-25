@@ -1,7 +1,6 @@
 # Vercel'e yalnızca site dosyaları gider (*.html, css/, js/, fonts/, img/ içindeki webp ve svg)
 .claude/
 img/orijinal/
-video/
 *.md
 *.txt
 !fonts/*.txt

@@ -34,6 +34,8 @@ const RANDEVU_SURESI = 15000;
   const gonder = form.querySelector("[type=submit]");
   const gonderMetni = gonder.textContent;
   const hareketAzalt = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const bilgiKart = form.querySelector(".randevu-bilgi");
+  const tamamKart = form.querySelector(".randevu-tamam");
 
   // Ürün sayfalarındaki "Teklif İste" düğmesi model adını ?urun= ile getirir: kartta ve e-postada görünür
   const urun = (new URLSearchParams(location.search).get("urun") || "").trim().slice(0, 120);
@@ -334,17 +336,44 @@ const RANDEVU_SURESI = 15000;
     if (acilacak) form.elements.not.focus();
   });
 
-  // "Talep oluştur": bilgilere geçer (telefonda aşağı kaydırır)
+  /* ---------- Adımlar ----------
+     Aynı yerde tek kart görünür: 1. takvim, 2. iletişim bilgileri, 3. onay.
+     Geçişte odak yeni kartın başlığına (takvime dönerken "Talep oluştur"a) gider,
+     kartın üstü ekranın dışında kaldıysa sayfa oraya kayar. */
+  function adimaGec(hedef, odak) {
+    [kart, bilgiKart, tamamKart].forEach((k) => {
+      k.hidden = k !== hedef;
+      k.classList.toggle("gecis", k === hedef);
+    });
+    odak.focus({ preventScroll: true });
+    const ust = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    if (hedef.getBoundingClientRect().top < ust) {
+      hedef.scrollIntoView({ behavior: hareketAzalt.matches ? "auto" : "smooth", block: "start" });
+    }
+  }
+
+  // "Talep oluştur": gün ve saat seçildiyse bilgi kartına geçer
   form.querySelector("[data-devam]").addEventListener("click", () => {
     if (!(secili && saat)) {
       zamanUyarisi();
       return;
     }
-    form.elements.ad.focus({ preventScroll: true });
-    form.elements.ad.scrollIntoView({ behavior: hareketAzalt.matches ? "auto" : "smooth", block: "center" });
+    adimaGec(bilgiKart, bilgiKart.querySelector(".randevu-adim-baslik"));
+  });
+
+  // "Değiştir": takvime döner, seçim ve yazılanlar korunur
+  form.querySelector("[data-geri]").addEventListener("click", () => {
+    durum.textContent = "";
+    adimaGec(kart, form.querySelector("[data-devam]"));
+  });
+
+  // Onaydan sonra "Yeni talep oluşturun": boş takvime döner
+  form.querySelector("[data-yeni]").addEventListener("click", () => {
+    adimaGec(kart, gunAlani.querySelector('.gun-dugme[tabindex="0"]') || form.querySelector("[data-devam]"));
   });
 
   function zamanUyarisi() {
+    if (kart.hidden) adimaGec(kart, form.querySelector("[data-devam]"));
     zamanHata.textContent = secili ? "Bir saat seçin." : "Takvimden bir gün ve saat seçin.";
     zamanHata.hidden = false;
     const odak = secili
@@ -406,6 +435,7 @@ const RANDEVU_SURESI = 15000;
     if (!gunSecilebilir(secili) || saatGecti(secili, saat)) {
       saat = null;
       tumunuCiz(0);
+      adimaGec(kart, saatAlani.querySelector('.saat-dugme[tabindex="0"]') || form.querySelector("[data-devam]"));
       zamanHata.textContent = "Seçtiğiniz saat geçti. Başka bir saat seçin.";
       zamanHata.hidden = false;
       return;
@@ -458,7 +488,7 @@ const RANDEVU_SURESI = 15000;
       const sonuc = await yanit.json().catch(() => ({}));
       if (!yanit.ok || String(sonuc.success) !== "true") throw new Error(sonuc.message || `HTTP ${yanit.status}`);
 
-      durum.textContent = `Teşekkürler ${deger("ad")}, ${tarihMetni} saat ${saat} için talebiniz bize ulaştı. Bu henüz kesin bir randevu değildir: uygunluğu kontrol edip size dönüş yapacağız. Talebinizin bir özeti e-posta adresinize de gönderildi.`;
+      tamamKart.querySelector("[data-tamam-metin]").textContent = `Teşekkürler ${deger("ad")}, ${tarihMetni} saat ${saat} için talebinizi aldık. Bu henüz kesin bir randevu değildir: uygunluğu kontrol edip size dönüş yapacağız. Talebinizin bir özeti e-posta adresinize de gönderildi.`;
       form.reset();
       Object.keys(KONTROLLER).forEach((ad) => form.elements[ad].removeAttribute("aria-invalid"));
       notAlan.hidden = true;
@@ -467,6 +497,7 @@ const RANDEVU_SURESI = 15000;
       secili = ilkSecilebilir(bugun());
       gorunenAy = ayBasi(secili || bugun());
       tumunuCiz(0);
+      adimaGec(tamamKart, tamamKart.querySelector(".randevu-adim-baslik"));
     } catch (hata) {
       console.warn("Randevu talebi gönderilemedi:", hata.message);
       durum.textContent = "Talebiniz gönderilemedi. Bağlantınızı kontrol edip tekrar deneyin ya da bilgilerinizle doğrudan ";

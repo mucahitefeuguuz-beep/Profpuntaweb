@@ -55,13 +55,15 @@
       <div class="kap">
         <div class="bolum-baslik">
           <h1 class="cizgili" id="randevu-baslik">İletişim ve teklif</h1>
-          <p>Teklif ve makine seçimi için size uygun günü ve saati seçin. Talebinizi aldıktan sonra uygunluğu kontrol edip size dönüş yaparız.</p>
+          <p>Teklif ve makine seçimi için size uygun günü ve saati seçin, ardından iletişim bilgilerinizi yazın. Talebinizi aldıktan sonra uygunluğu kontrol edip size dönüş yaparız.</p>
         </div>
 
         <noscript><p class="randevu-yedek">Takvim için JavaScript gerekir. Randevu için bizi telefonla arayın veya e-posta gönderin; bilgilerimiz sayfanın altında.</p></noscript>
 
+        <!-- İki adım: önce yalnızca takvim kartı görünür; "Talep oluştur" ile bilgi kartına geçilir,
+             "Değiştir" takvime döner. Gönderim başarılı olunca onay kartı açılır. Geçişleri js/randevu.js yapar. -->
         <form class="randevu-duzen belir" id="randevu-formu" novalidate hidden>
-          <!-- Takvim kartı: günleri ve saatleri js/randevu.js doldurur -->
+          <!-- 1. adım, takvim kartı: günleri ve saatleri js/randevu.js doldurur -->
           <div class="cam takvim" role="group" aria-labelledby="takvim-ay">
             <div class="takvim-ust">
               <div class="gorunum-sec" role="group" aria-label="Takvim görünümü">
@@ -90,6 +92,8 @@
             <p class="takvim-etiket" id="saat-etiket">Saat seçin</p>
             <div class="takvim-saatler" role="radiogroup" aria-labelledby="saat-etiket" data-saatler></div>
 
+            <p class="alan-hata" id="r-zaman-hata" hidden></p>
+
             <div class="takvim-cizgi"></div>
             <div class="takvim-alt">
               <button class="takvim-not-dugme" type="button" aria-expanded="false" aria-controls="r-not-alan">
@@ -110,13 +114,16 @@
             <input type="hidden" name="urun">
           </div>
 
-          <!-- Bilgi kartı -->
-          <div class="cam randevu-bilgi">
+          <!-- 2. adım, bilgi kartı -->
+          <div class="cam randevu-bilgi" hidden>
+            <h2 class="randevu-adim-baslik" id="bilgi-baslik" tabindex="-1">İletişim bilgileriniz</h2>
             <div class="randevu-ozet">
-              <span>Seçtiğiniz zaman</span>
-              <strong data-ozet aria-live="polite">Gün ve saat seçin</strong>
-              <span class="randevu-konu" data-konu hidden></span>
-              <p class="alan-hata" id="r-zaman-hata" hidden></p>
+              <div>
+                <span>Seçtiğiniz zaman</span>
+                <strong data-ozet>Gün ve saat seçin</strong>
+                <span class="randevu-konu" data-konu hidden></span>
+              </div>
+              <button class="randevu-degistir" type="button" data-geri>Değiştir</button>
             </div>
 
             <fieldset class="randevu-tur">
@@ -164,6 +171,13 @@
             <button class="btn btn-ana" type="submit">Randevu talebini gönderin</button>
             <p class="randevu-bilgi-not">Talebiniz e-postayla bize ulaşır ve size bir alındı e-postası gelir. Bu kesin bir randevu değildir: uygunluğu kontrol edip size dönüş yaparız.</p>
             <p class="randevu-durum" role="status"></p>
+          </div>
+
+          <!-- Gönderim başarılı olunca: onay kartı -->
+          <div class="cam randevu-tamam" hidden>
+            <h2 class="randevu-adim-baslik" id="tamam-baslik" tabindex="-1">Talebiniz bize ulaştı</h2>
+            <p data-tamam-metin></p>
+            <button class="btn btn-cizgi" type="button" data-yeni>Yeni talep oluşturun</button>
           </div>
         </form>
       </div>
