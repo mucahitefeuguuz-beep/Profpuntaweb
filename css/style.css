@@ -30,23 +30,15 @@
   --metal-parlama: rgb(255 255 255 / 0.03);
   --bordo-isik: rgb(122 31 43 / 0.34);
 
-  /* Giriş sahnesi (yalnızca .sahne çizimi): bakır elektrot, çelik sac, kıvılcım, ısı izi */
-  --sahne-bakir-koyu: #4A2412;
-  --sahne-bakir: #A8582C;
-  --sahne-bakir-acik: #E9A06A;
-  --sahne-celik-koyu: #1F2226;
-  --sahne-celik: #4A4F56;
-  --sahne-celik-acik: #8D949C;
-  --sahne-hortum: #24435F;
-  --sahne-kivilcim: #FFB347;
-  --sahne-kivilcim-beyaz: #FFF4D6;
-  --sahne-isi-altin: #B8913F;
-  --sahne-isi-mavi: #3F5F86;
+  /* Giriş: yazı sütunu genişliği (soldaki karartma buna bağlıdır) ve görselin odak noktası (elektrot ucu) */
+  --giris-yazi: 36rem;
+  --giris-odak: 45% 50%;
+  --giris-odak-genis: 100% 50%;
 
   /* Kaynak anı: punta noktası atılırken bir an kıvılcım renginde parlar, sonra bordoya soğur.
      Yalnızca hareketlerde ve hover ışığında kullanılır; yazıda ve butonda kullanılmaz. */
-  --kivilcim: var(--sahne-kivilcim);
-  --kivilcim-beyaz: var(--sahne-kivilcim-beyaz);
+  --kivilcim: #FFB347;
+  --kivilcim-beyaz: #FFF4D6;
   --kivilcim-isik: rgb(255 179 71 / 0.55);
 
   /* Bordo kapanış bölümü: fırçalanmış metal dokusu */
@@ -61,6 +53,10 @@
   --foto-karartma-acik: rgb(14 14 14 / 0.3);
   --header-saydam: rgb(14 14 14 / 0.88);
 
+  /* Ürün görseli zemini: açık gri stüdyo, altta hafif zemin tonu */
+  --studyo-zemin: #E8E8E9;
+  --studyo: linear-gradient(180deg, var(--gri-acik) 0%, var(--gri-acik) 70%, var(--studyo-zemin) 100%);
+
   /* Yazı */
   --font-baslik: "Montserrat", "Segoe UI", Arial, sans-serif;
   --font-metin: "Inter", "Segoe UI", Arial, sans-serif;
@@ -72,6 +68,8 @@
   --baslik-sayfa: clamp(2.125rem, 1.35rem + 3.3vw, 4rem);        /* iç sayfa başlığı: 34 → 64 px */
   --baslik-1: clamp(2.25rem, 1.2rem + 4.4vw, 5rem);              /* ana sayfa girişi: 36 → 80 px */
   --rakam: clamp(2.25rem, 1.6rem + 2.6vw, 3.5rem);
+  --baslik-urun: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);       /* kartta model adı: 22 → 28 px */
+  --deger: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);              /* teknik değer: 17 → 20 px */
 
   /* Boşluk */
   --bosluk-1: 0.5rem;
@@ -98,6 +96,13 @@
 }
 
 /* ---------- 2. Temel ---------- */
+/* Yazı tipleri sitenin içinde (fonts/): Google'a istek gitmez, ilk çizim beklemez. Inter ve Montserrat
+   değişken yazı tipi, SIL Open Font License 1.1 (fonts/OFL-*.txt). Türkçe ğ, ş, İ latin-ext dosyasındadır. */
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400 600; font-display: swap; src: url("../fonts/inter-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400 600; font-display: swap; src: url("../fonts/inter-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Montserrat"; font-style: normal; font-weight: 500 800; font-display: swap; src: url("../fonts/montserrat-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Montserrat"; font-style: normal; font-weight: 500 800; font-display: swap; src: url("../fonts/montserrat-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
@@ -453,20 +458,29 @@ h3 { font-size: var(--baslik-3); font-weight: 700; line-height: 1.25; }
 }
 
 /* ---------- 7. Bileşenler ---------- */
-/* Giriş: hareketli punta kaynağı sahnesi (SVG + CSS animasyonu) ve başlık.
-   Telefonda sahne en üstte video gibi bir şerittir, başlık ve butonlar altında.
-   900 px ve üstünde sahne bölümün tamamını kaplar, başlık solda karartılmış alanda durur. */
+/* Giriş: punta kaynağı fotoğrafı ve başlık. 1100 px altında yazı üstte, görsel altta;
+   1100 px ve üstünde görsel bölümün tamamını kaplar, yazı solda, elektrot ve kıvılcımlar sağda. */
 .giris { position: relative; isolation: isolate; display: flex; flex-direction: column; overflow: hidden; background: var(--siyah); color: var(--beyaz); }
-.giris-ic { padding-block: var(--bosluk-3) var(--bosluk-5); pointer-events: none; }
+.giris-ic { padding-block: var(--bosluk-4); pointer-events: none; }
 .giris-metin { pointer-events: auto; }
 .giris h1 { font-size: var(--baslik-1); line-height: 1.04; letter-spacing: -0.03em; }
 .giris h1 span { display: block; }
 .giris-metin p { max-width: 34rem; margin-top: var(--bosluk-3); font-size: var(--yazi-buyuk); }
+/* Üst satır: üç doğrulanmış güvence, aralarında bordo punta noktası */
+.giris-ust { display: flex; flex-wrap: wrap; gap: var(--bosluk-1) 0.625rem; margin-bottom: var(--bosluk-3); color: var(--metin-koyu-zemin); font-size: var(--yazi-kucuk); font-weight: 500; }
+.giris-ust li { display: flex; align-items: center; gap: 0.625rem; }
+.giris-ust li + li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--bordo); }
+@media (max-width: 389.98px) { .giris-ust { font-size: 0.8125rem; gap: var(--bosluk-1) 0.5rem; } .giris-ust li { gap: 0.5rem; } }
 .giris .btn { min-height: 56px; padding-inline: 2rem; font-size: 1rem; }
+/* Telefonda iki düğme sığdığı an yan yana durur (makineye yer kalır), sığmazsa alt alta tam genişlik */
+@media (max-width: 519.98px) {
+  .giris .btn-grup { flex-flow: row wrap; }
+  .giris .btn { flex: 1 1 auto; padding-inline: var(--bosluk-3); }
+}
 
 /* Aşağı kaydırın işareti: yalnızca geniş ekranda, ince çizgi boyunca inen bir punta noktası */
 .kaydir { display: none; }
-@media (min-width: 900px) {
+@media (min-width: 1100px) {
   .kaydir {
     position: absolute;
     bottom: var(--bosluk-4);
@@ -491,99 +505,34 @@ h3 { font-size: var(--baslik-3); font-weight: 700; line-height: 1.25; }
   }
 }
 
-.sahne { position: relative; order: -1; aspect-ratio: 16 / 9; max-height: 60vh; }
-.sahne > svg { display: block; width: 100%; height: 100%; }
-/* Telefonda şeridin alt kenarı siyaha erir, başlığa yumuşak geçer; sol taraf daha az karartılır */
-.sahne::after {
+/* Giriş görseli. Görselin kendisi soluklaştırılmaz; okunurluk üstteki geçiş katmanıyla sağlanır.
+   1100 px altında görsel yazının altında ayrı durur (img/giris-k.webp, elektrot ortada),
+   üst kenarı siyah zemine yumuşakça bağlanır; geniş tablette yüksekliği sınırlıdır. */
+.giris-foto { position: relative; display: block; overflow: hidden; }
+.giris-foto img { display: block; width: 100%; height: auto; max-height: 34rem; aspect-ratio: 900 / 808; object-fit: cover; object-position: var(--giris-odak); }
+.giris-foto::after {
   content: "";
   position: absolute;
-  inset: auto 0 0;
-  height: 30%;
-  background: linear-gradient(transparent, var(--siyah));
+  inset: 0;
+  background: linear-gradient(var(--siyah), transparent 18%);
   pointer-events: none;
 }
-.s-sol { opacity: .5; }
 
-.sahne-dugme {
-  position: absolute;
-  top: var(--bosluk-2);
-  right: var(--kenar);
-  display: grid;
-  place-items: center;
-  width: var(--dokunma);
-  height: var(--dokunma);
-  border: 1px solid var(--cizgi-koyu);
-  border-radius: 50%;
-  background: var(--gri-koyu);
-  color: var(--beyaz);
-  cursor: pointer;
-  transition: border-color var(--gecis);
-}
-.sahne-dugme:hover { border-color: var(--beyaz); }
-.sahne-dugme:focus-visible { outline-color: var(--beyaz); }
-.sahne-dugme svg { width: 20px; height: 20px; }
-.sahne-dugme .ikon-oynat, .sahne-dugme[aria-pressed="true"] .ikon-durdur { display: none; }
-.sahne-dugme[aria-pressed="true"] .ikon-oynat { display: block; }
-
-@media (min-width: 900px) {
+/* 1100 px ve üstü: görsel bölümün tamamını kaplar (object-fit: cover), sağa yaslanır; elektrot sağda kalır.
+   Solda yazı sütununa bağlı siyahtan saydama geçiş, altta güven şeridine hafif koyulaşma. */
+@media (min-width: 1100px) {
   .giris { display: grid; align-items: center; min-height: clamp(600px, calc(100vh - var(--header-yukseklik)), 920px); min-height: clamp(600px, calc(100svh - var(--header-yukseklik)), 920px); }
   .giris-ic { padding-block: var(--bosluk-6) calc(var(--bosluk-6) + var(--bosluk-4)); }
-  .giris-metin { max-width: 40rem; }
-  .sahne { position: absolute; inset: 0; z-index: -1; aspect-ratio: auto; max-height: none; }
-  .s-sol { opacity: 1; }
-  .sahne::after {
-    inset: 0;
-    height: auto;
-    /* Karartma yazı sütununa bağlı: geniş ekranda da başlığın arkası koyu kalır */
+  .giris-metin { max-width: var(--giris-yazi); }
+  .giris-foto { position: absolute; inset: 0; z-index: -1; }
+  .giris-foto img { width: 100%; height: 100%; max-height: none; aspect-ratio: auto; object-position: var(--giris-odak-genis); transform-origin: 70% 50%; }
+  .giris-foto::after {
     --sol: max(var(--kenar), (100% - var(--genislik)) / 2 + var(--kenar));
-    background: linear-gradient(90deg, var(--siyah) 0, var(--siyah) calc(var(--sol) + 30rem), transparent calc(var(--sol) + 52rem));
+    background:
+      linear-gradient(90deg, var(--siyah) 0, var(--siyah) var(--sol), var(--foto-karartma) calc(var(--sol) + var(--giris-yazi) - 6rem), var(--foto-karartma-orta) calc(var(--sol) + var(--giris-yazi) + 3rem), transparent calc(var(--sol) + var(--giris-yazi) + 14rem)),
+      linear-gradient(transparent 78%, var(--foto-karartma-orta));
   }
-  .sahne-dugme { top: var(--bosluk-4); }
 }
-
-/* Giriş sahnesi: 4,4 saniyelik döngü.
-   %0-14 elektrotlar iner, %20 akım: ışık ve kıvılcım, %20-48 sıkma ve soğuma,
-   %48-60 elektrotlar kalkar, %60-80 sac bir punta aralığı (150) sola ilerler.
-   Döngü başında yeni iz kaybolur ve grup geri döner; o an bir önceki iz aynı yerdedir, geçiş görünmez.
-   Kullanıcı kararıyla (26.12.2026) sahne hareket azaltma ayarı açık olanlara da hareketli görünür;
-   herkes sağ üstteki düğmeyle durdurabilir. */
-.sahne { --dongu: 4.4s; }
-.s-ust, .s-alt, .s-akis, .s-yeni, .s-sicak, .s-flas, .s-uc, .s-kivilcim line { animation: var(--dongu) infinite both; }
-.s-sicak, .s-flas, .s-uc, .s-kivilcim line { opacity: 0; }
-.s-ust { animation-name: s-ust; }
-.s-alt { animation-name: s-alt; }
-.s-akis { animation-name: s-akis; }
-.s-yeni { animation-name: s-yeni; }
-.s-sicak { animation-name: s-sicak; }
-.s-uc { animation-name: s-uc; }
-.s-flas { animation-name: s-flas; }
-.s-kivilcim line { animation-name: s-kivilcim; }
-
-@keyframes s-ust {
-  0% { transform: translateY(-72px); animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
-  14%, 48% { transform: translateY(0); }
-  60%, 100% { transform: translateY(-72px); }
-}
-@keyframes s-alt {
-  0% { transform: translateY(46px); animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
-  14%, 48% { transform: translateY(0); }
-  60%, 100% { transform: translateY(46px); }
-}
-@keyframes s-akis {
-  0%, 60% { transform: translateX(0); }
-  80%, 100% { transform: translateX(-150px); }
-}
-@keyframes s-yeni { 0%, 19.9% { opacity: 0; } 21%, 100% { opacity: 1; } }
-@keyframes s-sicak { 0%, 19.9% { opacity: 0; } 21% { opacity: 1; } 50% { opacity: .8; } 78%, 100% { opacity: 0; } }
-@keyframes s-uc { 0%, 19.9% { opacity: 0; } 21% { opacity: .9; } 55%, 100% { opacity: 0; } }
-@keyframes s-flas { 0%, 19.9% { opacity: 0; } 20.6% { opacity: 1; } 26% { opacity: .4; } 40%, 100% { opacity: 0; } }
-@keyframes s-kivilcim {
-  0%, 19.9% { opacity: 0; transform: translate(0, 0); }
-  20% { opacity: 1; transform: translate(0, 0); animation-timing-function: cubic-bezier(.1, .6, .4, 1); }
-  27% { opacity: .9; transform: translate(calc(var(--x) * .7), calc(var(--y) * .3)); animation-timing-function: ease-in; }
-  35%, 100% { opacity: 0; transform: translate(var(--x), var(--y)); }
-}
-.sahne.durdu *, .sahne.disarida * { animation-play-state: paused; }
 
 /* Güven şeridi: rakamlar bir punta dikişi boyunca dizilir. Üstte iki sac kenarı (iki ince çizgi),
    her rakamın başında bir punta noktası. Görününce dikiş soldan sağa çekilir, noktalar sırayla atılır. */
@@ -918,26 +867,43 @@ h3 { font-size: var(--baslik-3); font-weight: 700; line-height: 1.25; }
 }
 @media (min-width: 1000px) { .sayfa-giris.metal::after { display: block; } }
 
-/* Ürün kartları */
+/* Ürün kartları: büyük stüdyo görseli, model adı, 2×2 teknik değer ızgarası, iki eylem.
+   Ürünler sayfasında 2 sütun (4 model 2×2 dizilir); ana sayfada ve benzer ürünlerde 3 sütun.
+   900 px altında ana sayfa ve benzer ürünler yana kayan bir şerit olur, sayfa uzamaz. */
 .kartlar { display: grid; gap: var(--bosluk-3); }
-@media (min-width: 900px) { .kartlar { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 899.98px) {
+  .kartlar {
+    grid-auto-flow: column;
+    grid-auto-columns: min(84%, 23rem);
+    margin-inline: calc(-1 * var(--kenar));
+    padding: 6px var(--kenar) var(--bosluk-2);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--kenar);
+  }
+  .kartlar > * { scroll-snap-align: start; }
+}
+@media (min-width: 900px) { .kartlar { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 .kart {
   position: relative;
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--cizgi-acik);
   border-radius: var(--kose);
   overflow: hidden;
   background: var(--beyaz);
   color: var(--metin);
-  transition: transform 260ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition: border-color var(--gecis);
 }
 /* Üst kenarda soldan sağa dolan bordo çizgi (üstüne gelince veya klavyeyle içine girince) */
 .kart::before {
   content: "";
   position: absolute;
   inset: 0 0 auto;
-  z-index: 1;
+  z-index: 2;
   height: 3px;
   background: var(--bordo);
   transform: scaleX(0);
@@ -946,42 +912,59 @@ h3 { font-size: var(--baslik-3); font-weight: 700; line-height: 1.25; }
 }
 .kart:focus-within::before { transform: scaleX(1); }
 
-/* Görsel çerçevesi: yakınlaşan fotoğraf taşmaz. Beyaz zeminli ürün fotoğrafları
-   "multiply" ile gri zemine kaynaşır, beyaz kare görünmez. */
-.kart-gorsel { position: relative; overflow: hidden; isolation: isolate; background: var(--gri-acik); }
+/* Görsel: stüdyo zemini, altta hafif zemin tonu. Beyaz zeminli fotoğraflar "multiply" ile kaynaşır.
+   Ürünün ikinci fotoğrafı varsa üstüne gelince öbür açı görünür. Görsel de detay sayfasına gider. */
+.kart-gorsel {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--studyo);
+}
 .kart-gorsel img {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  aspect-ratio: 5 / 4;
+  height: 100%;
+  padding: 6% 10%;
   object-fit: contain;
   mix-blend-mode: multiply;
-  transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition: opacity 420ms ease, transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-@media (min-width: 600px) and (max-width: 899.98px) {
-  .kartlar .kart { display: grid; grid-template-columns: 2fr 3fr; }
-  .kartlar .kart-gorsel img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; } /* yüksekliği metin belirler */
-}
-@media (min-width: 900px) { .kart-gorsel img { aspect-ratio: 1; } }
-/* Fotoğraf çevresinde boşluk: makine çerçeveye yapışmaz */
-.kart .kart-foto { padding: var(--bosluk-3); }
-.kart-ic { display: flex; flex: 1; flex-direction: column; align-items: start; gap: var(--bosluk-3); padding: var(--bosluk-4) var(--bosluk-3); }
-.kart .btn { width: 100%; margin-top: auto; }
-.kart-eylem { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: var(--bosluk-1); width: 100%; margin-top: auto; }
-.kart-eylem .btn { margin-top: 0; padding-inline: 1rem; }
+.kart-gorsel .kart-ikinci { opacity: 0; }
+
+.kart-ic { display: flex; flex: 1; flex-direction: column; gap: var(--bosluk-3); padding: var(--bosluk-3); }
+@media (min-width: 1000px) { .urun-liste .kart-ic { padding: var(--bosluk-4); } }
+.kart .urun-kategori { color: var(--metin-ikincil); font-size: var(--yazi-kucuk); }
+.urun-ad { margin-top: 0.25rem; font-size: var(--baslik-urun); font-weight: 800; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.kart-eylem { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: var(--bosluk-1); margin-top: auto; }
+.kart-eylem .btn { padding-inline: 1rem; }
 
 @media (hover: hover) {
+  .kart:hover { border-color: var(--cizgi-alan); }
   .kart:hover::before { transform: scaleX(1); }
+  .kart:hover .kart-ikinci { opacity: 1; }
+  .kart:hover .kart-gorsel img:first-child:not(:only-child) { opacity: 0; }
 }
-/* Yükselme ve yakınlaşma yalnızca hareket azaltma ayarı kapalıyken */
+/* Yakınlaşma yalnızca hareket azaltma ayarı kapalıyken */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .kart:hover { transform: translateY(-4px); }
-  .kart:hover .kart-gorsel img { transform: scale(1.05); }
+  .kart:hover .kart-gorsel img { transform: scale(1.04); }
 }
 
-.ozellik { width: 100%; border-top: 1px solid var(--cizgi-acik); }
-.ozellik > div { display: grid; grid-template-columns: 5.25rem 1fr; gap: var(--bosluk-2); padding-block: 0.75rem; border-bottom: 1px solid var(--cizgi-acik); }
-.ozellik dt { color: var(--metin-ikincil); }
-/* Teknik değerlerde rakamlar eşit genişlikte: alt alta değerler hizalı okunur */
-.ozellik dd { font-weight: 500; font-variant-numeric: tabular-nums; }
+/* Teknik değerler: 2×2 ızgara, ince çizgilerle ayrılır; etiket küçük, değer büyük ve hizalı rakamlı.
+   Kartta ve detay sayfasının üstünde aynı. Tek sayıda değer varsa sonuncusu tam genişlik olur. */
+.degerler {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  border: 1px solid var(--cizgi-acik);
+  background: var(--cizgi-acik);
+}
+.degerler > div { display: flex; flex-direction: column; gap: 0.125rem; padding: 0.75rem 0.875rem; background: var(--beyaz); }
+.degerler > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.degerler dt { color: var(--metin-ikincil); font-size: 0.8125rem; line-height: 1.35; }
+.degerler dd { font-family: var(--font-baslik); font-size: var(--deger); font-weight: 700; line-height: 1.3; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 
 .gorsel { width: 100%; border-radius: var(--kose); aspect-ratio: 4 / 3; object-fit: cover; }
 .metin > * + * { margin-top: var(--bosluk-3); }
@@ -1032,15 +1015,11 @@ h3 { font-size: var(--baslik-3); font-weight: 700; line-height: 1.25; }
 .urun-sayi { min-height: 1.65em; margin-block: var(--bosluk-3); color: var(--metin-ikincil); font-size: var(--yazi-kucuk); }
 
 .urun-liste { display: grid; gap: var(--bosluk-3); }
-@media (min-width: 600px) { .urun-liste { grid-template-columns: 1fr 1fr; } }
-@media (min-width: 1000px) { .urun-liste { grid-template-columns: repeat(3, 1fr); } }
-.urun { border: 1px solid var(--cizgi-acik); }
+@media (min-width: 640px) { .urun-liste { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .urun-liste { gap: var(--bosluk-4); } }
 .urun[hidden], .filtre[hidden] { display: none; }
 .urun.hedef { outline: 3px solid var(--bordo); outline-offset: 4px; }
 .vitrin-tumu { margin-top: var(--bosluk-4); }
-.urun .ozellik > div { grid-template-columns: 8.75rem 1fr; }
-.kart .urun-kategori { color: var(--metin-ikincil); font-size: var(--yazi-kucuk); }
-.urun-ad { margin-top: 0.25rem; overflow-wrap: anywhere; }
 
 .urun-bos, .urun-yedek { max-width: 40rem; padding: var(--bosluk-4); border: 1px solid var(--cizgi-acik); border-top: var(--cizgi) solid var(--bordo); border-radius: var(--kose); }
 .urun-bos p, .urun-yedek p { font-size: var(--yazi-buyuk); }
@@ -1054,77 +1033,111 @@ h3 { font-size: var(--baslik-3); font-weight: 700; line-height: 1.25; }
 .konum a:hover { color: var(--bordo); }
 .konum [aria-current] { color: var(--metin); font-weight: 500; overflow-wrap: anywhere; }
 
-.detay-ust { padding-top: var(--bosluk-4); padding-bottom: var(--bosluk-6); }
+.detay-ust { padding-top: var(--bosluk-4); padding-bottom: var(--bolum); }
 .detay-ic { display: grid; gap: var(--bosluk-5); }
 .detay-ic > * { min-width: 0; }
 
-.galeri-buyuk { overflow: hidden; isolation: isolate; border-radius: var(--kose); background: var(--gri-acik); }
-.galeri-buyuk img { width: 100%; aspect-ratio: 1; max-height: min(70vh, 32rem); object-fit: contain; mix-blend-mode: multiply; }
-@media (min-width: 900px) { .galeri-buyuk img { max-height: none; } }
-.galeri-buyuk .kart-foto { padding: var(--bosluk-5); }
+/* Galeri: büyük stüdyo görseli; telefonda parmakla kaydırınca sıradaki görsel gelir, sağ üstte "1 / 2" */
+.galeri-buyuk {
+  position: relative;
+  aspect-ratio: 1;
+  max-height: calc(100svh - var(--header-yukseklik) - 7rem);
+  width: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: var(--kose);
+  background: var(--studyo);
+  touch-action: pan-y;
+}
+.galeri-buyuk img { position: absolute; inset: 0; width: 100%; height: 100%; padding: 6% 12%; object-fit: contain; mix-blend-mode: multiply; }
+.galeri-sayac {
+  position: absolute;
+  top: var(--bosluk-2);
+  right: var(--bosluk-2);
+  z-index: 1;
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--kose);
+  background: var(--siyah);
+  color: var(--beyaz);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
 .galeri-kucuk { display: flex; flex-wrap: wrap; gap: var(--bosluk-1); margin-top: var(--bosluk-2); }
 .galeri-kucuk button {
   display: block;
-  width: 76px;
-  height: 76px;
-  padding: 4px;
+  width: 80px;
+  height: 80px;
+  padding: 6px;
   border: 1px solid var(--cizgi-acik);
   border-radius: var(--kose);
-  background: var(--gri-acik);
+  background: var(--studyo);
+  isolation: isolate;
   cursor: pointer;
-  transition: border-color var(--gecis);
+  transition: border-color var(--gecis), box-shadow var(--gecis);
 }
 .galeri-kucuk button:hover { border-color: var(--siyah); }
 .galeri-kucuk button[aria-pressed="true"] { border-color: var(--bordo); box-shadow: inset 0 0 0 1px var(--bordo); }
-.galeri-kucuk button { isolation: isolate; }
 .galeri-kucuk img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
 
 .detay-bilgi h1 { overflow-wrap: anywhere; }
-.detay-ozet dd, .teknik-tablo td { font-variant-numeric: tabular-nums; }
 .detay-bilgi .urun-kategori { margin-top: var(--bosluk-2); color: var(--metin-ikincil); }
 .detay-aciklama { max-width: 52ch; margin-top: var(--bosluk-3); color: var(--metin-ikincil); font-size: var(--yazi-buyuk); }
-.detay-ozet { margin-top: var(--bosluk-4); }
-.detay-ozet > div { grid-template-columns: minmax(8rem, 11rem) 1fr; }
+.detay-degerler { margin-top: var(--bosluk-4); }
+.detay-degerler > div { padding: 1rem 1.125rem; }
 .detay-bilgi .btn-grup { align-items: stretch; }
 .katalog-yok.taslak { display: flex; align-items: center; min-height: var(--dokunma); margin: 0; padding: 0.75rem 1rem; color: var(--metin-ikincil); }
+
+/* Doğrulanmış güvenceler: yerli üretim, servis, yedek parça, teslimat ve eğitim */
+.detay-guvence { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--bosluk-2) var(--bosluk-3); margin-top: var(--bosluk-4); padding-top: var(--bosluk-3); border-top: 1px solid var(--cizgi-acik); font-size: var(--yazi-kucuk); font-weight: 500; }
+.detay-guvence li { position: relative; padding-left: 1.25rem; }
+.detay-guvence li::before { content: ""; position: absolute; top: 0.5em; left: 0; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--bordo); }
 .detay-soru { margin-top: var(--bosluk-3); color: var(--metin-ikincil); }
 .detay-soru a { color: var(--bordo); font-weight: 600; text-underline-offset: 4px; }
 
 @media (min-width: 900px) {
-  .detay-ic { grid-template-columns: 1fr 1fr; gap: var(--bosluk-6); align-items: start; }
+  .detay-ic { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--bosluk-6); align-items: start; }
   .galeri { position: sticky; top: calc(var(--header-yukseklik) + var(--bosluk-3)); }
+  .galeri-kucuk button { width: 88px; height: 88px; }
 }
 
-/* Teknik özellikler: siyah başlık satırı, zebra satırlar */
-.detay-teknik-bolum { padding-top: var(--bosluk-6); border-top: 1px solid var(--cizgi-acik); }
+/* Teknik özellikler: teknik föy görünümü. Açık gri bölümde beyaz yüzey, ince satır çizgileri,
+   etiket solda, değer sağda büyük ve hizalı rakamlı. */
 .detay-teknik { display: grid; gap: var(--bosluk-5); }
-.teknik-tablo { width: 100%; margin-top: var(--bosluk-4); border: 1px solid var(--cizgi-acik); border-collapse: collapse; }
-.teknik-tablo th, .teknik-tablo td { padding: 0.875rem 1rem; text-align: left; vertical-align: top; }
-.teknik-tablo thead th { background: var(--siyah); color: var(--beyaz); font-family: var(--font-baslik); font-size: 0.9375rem; font-weight: 700; }
-.teknik-tablo tbody th { width: 50%; color: var(--metin-ikincil); font-weight: 500; }
-.teknik-tablo td { font-weight: 600; overflow-wrap: anywhere; }
-.teknik-tablo tbody tr:nth-child(even) { background: var(--gri-acik); }
+.teknik-tablo { width: 100%; margin-top: var(--bosluk-4); border-collapse: collapse; background: var(--beyaz); border: 1px solid var(--cizgi-acik); }
+.teknik-tablo th, .teknik-tablo td { padding: 1rem 1.25rem; text-align: left; vertical-align: baseline; border-bottom: 1px solid var(--cizgi-acik); }
+.teknik-tablo thead th { padding-block: 0.75rem; border-bottom: 2px solid var(--siyah); color: var(--metin-ikincil); font-size: 0.8125rem; font-weight: 600; }
+.teknik-tablo thead th:last-child, .teknik-tablo td { text-align: right; }
+.teknik-tablo tbody th { width: 55%; color: var(--metin-ikincil); font-weight: 500; }
+.teknik-tablo td { font-family: var(--font-baslik); font-size: var(--deger); font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.teknik-tablo tbody tr:last-child > * { border-bottom: 0; }
 
-/* Avantajlar: madde işareti punta noktası */
-.avantajlar { display: grid; gap: var(--bosluk-2); margin-top: var(--bosluk-4); }
-.avantajlar li { position: relative; padding-left: 1.75rem; }
+/* Avantajlar: madde işareti punta noktası, maddeler ince çizgilerle ayrılır */
+.avantajlar { margin-top: var(--bosluk-4); border-top: 2px solid var(--siyah); }
+.avantajlar li { position: relative; padding: 1rem 0 1rem 1.75rem; border-bottom: 1px solid var(--cizgi-acik); font-size: var(--yazi-buyuk); }
 .avantajlar li::before {
   content: "";
   position: absolute;
-  top: 0.45em;
+  top: calc(1rem + 0.5em);
   left: 0;
-  width: 0.75em;
-  height: 0.75em;
+  width: 0.625rem;
+  height: 0.625rem;
   border-radius: 50%;
   background: var(--bordo);
 }
-@media (min-width: 900px) { .detay-teknik { grid-template-columns: 1.4fr 1fr; gap: var(--bosluk-6); } }
+@media (min-width: 900px) { .detay-teknik { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--bosluk-6); } }
 
 .detay-teklif-metin { margin-top: var(--bosluk-3); max-width: 46ch; font-size: var(--yazi-buyuk); }
-.benzer-bolum { background: var(--gri-acik); }
 .benzer-liste { margin-top: var(--bosluk-4); }
 .urun-bulunamadi p { max-width: 52ch; margin-top: var(--bosluk-3); color: var(--metin-ikincil); font-size: var(--yazi-buyuk); }
 .js .yedek-bolum:not(:has(.urun-yedek.goster)) { display: none; }
+
+/* Yükleme sırasında yer ayırma: ürün listesi, ürün detayı ve randevu formu JavaScript ile sonradan gelir.
+   O ana kadar alan ekran boyu kadar yer tutar; altındaki bölümler ve footer baştan ekranın dışında kalır,
+   içerik gelince zıplamaz (düzen kayması, CLS). JavaScript yoksa bu kurallar çalışmaz. */
+.js .urun-liste:not([data-kuruldu]) { min-height: 100svh; }
+.js #icerik:has(> #urun-detay[hidden]):has(> .urun-bulunamadi[hidden]):not(:has(.urun-yedek.goster)) { min-height: 100svh; }
+.js .randevu:has(#randevu-formu[hidden]) { min-height: 100svh; }
 
 /* İçerik bekleyen alan. Metin eklenince kaldırın. */
 .taslak { padding: var(--bosluk-4); border: 1px dashed var(--cizgi-alan); border-radius: var(--kose); }
@@ -1136,22 +1149,36 @@ h3 { font-size: var(--baslik-3); font-weight: 700; line-height: 1.25; }
 .yaptiklarimiz h3::before { content: ""; position: absolute; top: 0.38em; left: 0; width: 0.6em; height: 0.6em; border-radius: 50%; background: var(--bordo); }
 .yaptiklarimiz p { padding-left: 1.5rem; color: var(--metin-ikincil); }
 
+/* Firma metninin ilk paragrafı: daha büyük ve koyu, okuru metne sokar */
+.metin .giris-paragraf { font-size: var(--yazi-buyuk); font-weight: 500; color: var(--siyah); }
+
+/* Misyon ve vizyon: iki kısa ifade, telefonda alt alta, 900 px üstünde aralarında ince çizgiyle yan yana */
+.misyon-vizyon { display: grid; gap: var(--bosluk-5); }
+.misyon-vizyon p { margin-top: var(--bosluk-3); max-width: 34rem; font-size: var(--yazi-buyuk); color: var(--metin-ikincil); }
+@media (min-width: 900px) {
+  .misyon-vizyon { grid-template-columns: 1fr 1fr; gap: 0; }
+  .misyon-vizyon > * + * { padding-left: var(--bosluk-6); border-left: 1px solid var(--cizgi-acik); }
+  .misyon-vizyon > :first-child { padding-right: var(--bosluk-6); }
+}
+
 .atolye-galeri { display: grid; gap: var(--bosluk-2); }
 .atolye-galeri figure { position: relative; margin: 0; overflow: hidden; border-radius: var(--kose); background: var(--siyah); }
 .atolye-galeri img, .atolye-galeri .gorsel-yer { width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-.atolye-galeri img { transition: transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.atolye-galeri img { transition: transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1), scale 1400ms cubic-bezier(0.2, 0.7, 0.2, 1); }
 .atolye-galeri .genis img, .atolye-galeri .genis .gorsel-yer { aspect-ratio: 16 / 9; }
 .gorsel-yer { display: grid; place-items: center; padding: var(--bosluk-3); color: var(--metin-koyu-zemin); text-align: center; }
-/* Yapay zekâyla üretilen görsellerin köşesindeki küçük not */
+/* Görselin sol altındaki kısa yazı: ne gösterdiğini söyler (yapay zekâ görselinde "Temsili görsel").
+   Zemin opak siyah: açık zeminli fotoğrafta da okunur. */
 .atolye-galeri figcaption {
   position: absolute;
   left: var(--bosluk-2);
   bottom: var(--bosluk-2);
-  padding: 0.125rem 0.5rem;
+  padding: 0.25rem 0.625rem;
   border-radius: 2px;
-  background: var(--foto-karartma-orta);
-  color: var(--metin-koyu-zemin);
-  font-size: 0.75rem;
+  background: var(--siyah);
+  color: var(--beyaz);
+  font-size: var(--yazi-kucuk);
+  font-weight: 500;
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .atolye-galeri figure:hover img { transform: scale(1.04); }
@@ -1204,7 +1231,6 @@ h3 { font-size: var(--baslik-3); font-weight: 700; line-height: 1.25; }
 /* ---------- 9. Animasyon ----------
    Kaydırınca belirme, sıralı belirme, punta atma anları ve giriş açılışı yalnızca
    "hareketi azalt" ayarı KAPALIYKEN oynar. Ayar açıksa içerik hemen ve tam görünür, hover'da yalnızca renk değişir.
-   Giriş sahnesi bu kuralın dışındadır (kullanıcı kararı, yukarıda "Giriş sahnesi").
    JavaScript kapalıysa gizleme kuralları (.js) devreye girmez, içerik görünür.
    Yalnızca opacity, transform/translate ve kısa süreli renk-ışık değişir: telefonda akıcı çalışır.
    Kayma "translate" ile yapılır, hover "transform" ile: ikisi birbirini ezmez.
@@ -1235,9 +1261,10 @@ h3 { font-size: var(--baslik-3); font-weight: 700; line-height: 1.25; }
   .js .surec.gorundu li::after { animation: punta-at 900ms ease-out calc(var(--i, 0) * 450ms) both; }
   .js .surec.gorundu li > * { animation: yukari 600ms cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i, 0) * 450ms + 150ms) both; }
 
-  /* Giriş açılışı: bordo çizgi uzar, başlık satır satır belirir, ardından açıklama ve butonlar.
-     Butonlar, sahnedeki ilk kıvılcımın (0,9 sn) çaktığı anda yerine oturur; "Ücretsiz Teklif Al" bir kez ışık halkası verir. */
-  .js .giris h1::before { transform-origin: left; animation: cizgi-x 600ms cubic-bezier(0.2, 0.7, 0.2, 1) 100ms both; }
+  /* Giriş açılışı: üst satır belirir, başlık satır satır gelir, ardından açıklama ve butonlar.
+     Görsel bir kez %4 büyükten yerine oturur; "Ücretsiz Teklif Al" bir kez ışık halkası verir. */
+  .giris-foto img { animation: giris-foto 1600ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .js .giris-ust { animation: yukari 600ms cubic-bezier(0.2, 0.7, 0.2, 1) 60ms both; }
   .js .giris h1 span { animation: satir 800ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
   .js .giris h1 span:nth-child(1) { animation-delay: 150ms; }
   .js .giris h1 span:nth-child(2) { animation-delay: 320ms; }
@@ -1248,6 +1275,7 @@ h3 { font-size: var(--baslik-3); font-weight: 700; line-height: 1.25; }
   .kaydir::before { animation: kaydir-nokta 2.2s cubic-bezier(0.6, 0, 0.4, 1) 2s infinite; }
 }
 
+@keyframes giris-foto { from { scale: 1.04; } }
 @keyframes yukari { from { opacity: 0; translate: 0 16px; } to { opacity: 1; translate: 0 0; } }
 @keyframes satir { from { opacity: 0; translate: 0 0.4em; } to { opacity: 1; translate: 0 0; } }
 @keyframes cizgi-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
@@ -1274,8 +1302,36 @@ h3 { font-size: var(--baslik-3); font-weight: 700; line-height: 1.25; }
   .js .surec.gorundu li::before { transform-origin: left; animation-name: cizgi-x; }
 }
 
+/* Galeri görselleri görününce hafifçe yerine oturur (%6 büyükten); hover yakınlaşması "transform" ile ayrıca çalışır */
+@media (prefers-reduced-motion: no-preference) {
+  .js .atolye-galeri:not(.gorundu) img { scale: 1.06; }
+}
+
+/* Mobil menü: açılınca maddeler 40 ms arayla aşağıdan gelir, kapanınca birlikte söner */
+@media (max-width: 899.98px) and (prefers-reduced-motion: no-preference) {
+  .js .menu li, .js .menu .btn { opacity: 0; translate: 0 12px; transition: opacity 160ms ease, translate 160ms ease; }
+  .js .menu.acik li, .js .menu.acik .btn { opacity: 1; translate: 0 0; transition: opacity 360ms ease, translate 460ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .js .menu.acik li:nth-child(2) { transition-delay: 40ms; }
+  .js .menu.acik li:nth-child(3) { transition-delay: 80ms; }
+  .js .menu.acik li:nth-child(4) { transition-delay: 120ms; }
+  .js .menu.acik .btn { transition-delay: 170ms; }
+}
+
+/* Sayfa geçişi: sayfalar arasında beyaz yanıp sönme yerine içerik yumuşakça değişir; header, alt iletişim
+   çubuğu ve e-posta düğmesi yerinde kalır. Yalnızca CSS (View Transitions); destekleyen tarayıcılarda
+   (Chrome, Edge, Safari 18.2+) çalışır, diğerlerinde sayfa her zamanki gibi açılır. Hareketi azalt açıksa kapalı. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .header { view-transition-name: header; }
+  .mobil-bar { view-transition-name: mobil-bar; }
+  .eposta-btn { view-transition-name: eposta-btn; }
+  ::view-transition-old(root) { animation: sayfa-cik 160ms ease-in both; }
+  ::view-transition-new(root) { animation: sayfa-gir 360ms cubic-bezier(0.2, 0.7, 0.2, 1) 60ms both; }
+}
+@keyframes sayfa-cik { to { opacity: 0; } }
+@keyframes sayfa-gir { from { opacity: 0; translate: 0 12px; } }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
-  /* Giriş sahnesi (.sahne) hariç: kullanıcı kararıyla herkese hareketli */
 }

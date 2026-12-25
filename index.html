@@ -5,11 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Profcu Punta | Ayaklı Punta Kaynak Makineleri</title>
   <meta name="description" content="Profcu Punta, sanayi için ayaklı punta kaynak makineleri üretir. Parçanıza uygun makine için teklif alın.">
+  <!-- Paylaşım önizlemesi. Alan adı belli olunca og:url, og:image (tam adresle) ve canonical eklenecek -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Profcu Punta">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="Profcu Punta | Ayaklı Punta Kaynak Makineleri">
+  <meta property="og:description" content="Profcu Punta, sanayi için ayaklı punta kaynak makineleri üretir. Parçanıza uygun makine için teklif alın.">
+  <meta name="twitter:card" content="summary">
   <meta name="theme-color" content="#0E0E0E">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700;800&display=swap">
+  <!-- Giriş görseli ilk ekranda: tarayıcı erken indirsin (1100 px altında elektrot kırpımı) -->
+  <link rel="preload" as="image" href="img/giris-k.webp" media="(max-width: 1099.98px)" fetchpriority="high">
+  <link rel="preload" as="image" href="img/giris.webp" media="(min-width: 1100px)" fetchpriority="high">
   <link rel="stylesheet" href="css/style.css">
   <script>document.documentElement.classList.add("js");</script>
   <script src="js/urunler.js" defer></script>
@@ -38,90 +45,29 @@
   </header>
 
   <main id="icerik">
-    <!-- 1. GİRİŞ. Arkadaki hareketli sahne görsel dosyası değil, bu sayfaya çizilmiş bir SVG'dir.
-         Animasyon css/style.css içindeki "Giriş sahnesi" bölümündedir. Sahne herkese hareketli görünür;
-         sağ üstteki düğme animasyonu durdurur. Telefonda sahne en üstte, başlık altındadır. -->
+    <!-- 1. GİRİŞ. Görsel: img/giris.webp (1100 px ve üstü) ve img/giris-k.webp (altı, elektrot kırpımı).
+         Orijinal: img/orijinal/banner-masaustu.png. 1100 px ve üstünde görsel bölümün tamamını kaplar, yazı solda;
+         altında yazı üstte, görsel altta ayrı durur (css/style.css, "Giriş"). -->
     <section class="koyu giris">
       <div class="kap giris-ic">
         <div class="giris-metin">
-          <h1 class="cizgili"><span>Üretiminize Güç Katan</span> <span>Punta Kaynak Makineleri</span></h1>
-          <p>Parçanıza uygun ayaklı punta kaynak makineleri üretiyoruz.</p>
+          <ul class="giris-ust" aria-label="Profcu Punta güvenceleri">
+            <li>Yerli üretim</li>
+            <li>Satış sonrası servis</li>
+            <li>Yedek parça</li>
+          </ul>
+          <h1><span>Parçanıza Göre Üretilen</span> <span>Punta Kaynak Makineleri</span></h1>
+          <p>Kol boyu, elektrot ve bağlama düzenini kaynatacağınız parçaya göre belirliyoruz.</p>
           <div class="btn-grup">
             <a class="btn btn-ana" href="iletisim.html#randevu">Ücretsiz Teklif Al</a>
             <a class="btn btn-cizgi" href="urunler.html">Ürünleri İncele</a>
           </div>
         </div>
       </div>
-      <div class="sahne">
-        <svg viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="Animasyon: bakır elektrotlar iki sacı sıkıştırıyor, kıvılcımla punta kaynağı yapılıyor ve sac ilerledikçe kaynak noktaları sıralanıyor">
-          <defs>
-            <linearGradient id="s-bakir"><stop offset="0" style="stop-color:var(--sahne-bakir-koyu)"/><stop offset=".3" style="stop-color:var(--sahne-bakir)"/><stop offset=".46" style="stop-color:var(--sahne-bakir-acik)"/><stop offset=".62" style="stop-color:var(--sahne-bakir)"/><stop offset="1" style="stop-color:var(--sahne-bakir-koyu)"/></linearGradient>
-            <linearGradient id="s-kol" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sahne-bakir-koyu)"/><stop offset=".4" style="stop-color:var(--sahne-bakir)"/><stop offset="1" style="stop-color:var(--sahne-bakir-koyu)"/></linearGradient>
-            <linearGradient id="s-govde"><stop offset="0" style="stop-color:var(--sahne-celik-koyu)"/><stop offset="1" style="stop-color:var(--siyah)"/></linearGradient>
-            <linearGradient id="s-sac-ust" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sahne-celik-koyu)"/><stop offset="1" style="stop-color:var(--sahne-celik)"/></linearGradient>
-            <linearGradient id="s-yansima" gradientUnits="userSpaceOnUse" x1="700" x2="1500"><stop offset="0" style="stop-color:var(--beyaz);stop-opacity:0"/><stop offset=".5" style="stop-color:var(--sahne-celik-acik);stop-opacity:0.35"/><stop offset="1" style="stop-color:var(--beyaz);stop-opacity:0"/></linearGradient>
-            <linearGradient id="s-sol" gradientUnits="userSpaceOnUse" x1="0" x2="1050"><stop offset="0" style="stop-color:var(--siyah);stop-opacity:0.96"/><stop offset=".55" style="stop-color:var(--siyah);stop-opacity:0.55"/><stop offset="1" style="stop-color:var(--siyah);stop-opacity:0"/></linearGradient>
-            <radialGradient id="s-zemin" cx="1150" cy="430" r="760" gradientUnits="userSpaceOnUse"><stop offset="0" style="stop-color:var(--gri-koyu)"/><stop offset="1" style="stop-color:var(--siyah)"/></radialGradient>
-            <radialGradient id="s-bordo" cx="1600" cy="0" r="700" gradientUnits="userSpaceOnUse"><stop offset="0" style="stop-color:var(--bordo);stop-opacity:0.3"/><stop offset="1" style="stop-color:var(--bordo);stop-opacity:0"/></radialGradient>
-            <radialGradient id="s-bokeh"><stop offset="0" style="stop-color:var(--sahne-celik-acik);stop-opacity:0.14"/><stop offset="1" style="stop-color:var(--sahne-celik-acik);stop-opacity:0"/></radialGradient>
-            <radialGradient id="s-isik"><stop offset="0" style="stop-color:var(--sahne-kivilcim-beyaz);stop-opacity:0.95"/><stop offset=".18" style="stop-color:var(--sahne-kivilcim);stop-opacity:0.45"/><stop offset="1" style="stop-color:var(--sahne-kivilcim);stop-opacity:0"/></radialGradient>
-            <radialGradient id="s-cekirdek"><stop offset="0" style="stop-color:var(--sahne-kivilcim-beyaz)"/><stop offset=".45" style="stop-color:var(--sahne-kivilcim)"/><stop offset="1" style="stop-color:var(--sahne-kivilcim);stop-opacity:0"/></radialGradient>
-            <radialGradient id="s-isi"><stop offset="0" style="stop-color:var(--sahne-celik-koyu)"/><stop offset=".38" style="stop-color:var(--sahne-celik)"/><stop offset=".58" style="stop-color:var(--sahne-isi-altin);stop-opacity:0.9"/><stop offset=".78" style="stop-color:var(--sahne-isi-mavi);stop-opacity:0.8"/><stop offset="1" style="stop-color:var(--sahne-isi-mavi);stop-opacity:0"/></radialGradient>
-            <filter id="s-parilti" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.6"/><feFlood style="flood-color:var(--sahne-kivilcim)"/><feComposite operator="in" in2="SourceAlpha" result="p0"/><feGaussianBlur in="SourceAlpha" stdDeviation="2.6" result="b"/><feFlood style="flood-color:var(--sahne-kivilcim)"/><feComposite operator="in" in2="b"/><feMerge><feMergeNode/><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-            <pattern id="s-firca" width="9" height="3" patternUnits="userSpaceOnUse"><path d="M0 .5h9" stroke="var(--beyaz)" stroke-opacity=".045"/></pattern>
-            <g id="iz"><ellipse rx="26" ry="10" fill="url(#s-isi)"/><ellipse rx="10" ry="3.6" fill="var(--sahne-celik-koyu)" opacity=".85"/><path d="M-7 3.2q7 2 14 0" fill="none" stroke="var(--sahne-celik-acik)" stroke-opacity=".6"/></g>
-          </defs>
-
-          <rect width="1600" height="900" fill="url(#s-zemin)"/>
-          <circle cx="330" cy="170" r="90" fill="url(#s-bokeh)"/><circle cx="610" cy="96" r="54" fill="url(#s-bokeh)"/><circle cx="820" cy="230" r="120" fill="url(#s-bokeh)"/><circle cx="1290" cy="90" r="70" fill="url(#s-bokeh)"/>
-          <rect x="1390" width="210" height="900" fill="url(#s-govde)" opacity=".7"/><path d="M1390.5 0v900" stroke="var(--sahne-celik-acik)" stroke-opacity=".08"/>
-          <rect width="1600" height="900" fill="url(#s-bordo)"/>
-
-          <!-- Alt elektrot: sacın altından yukarı gelir -->
-          <g class="s-alt">
-            <path d="M1083 498 Q1100 488 1117 498 L1130 630 H1070 Z" fill="url(#s-bakir)"/>
-            <rect x="1068" y="628" width="64" height="150" fill="url(#s-bakir)"/>
-            <rect x="1052" y="770" width="560" height="70" fill="url(#s-kol)"/>
-            <path d="M1052 840.5H1612" stroke="var(--bordo)" stroke-width="2"/>
-          </g>
-
-          <!-- Sacı taşıyan grup: kaynak sonrası sola ilerler -->
-          <rect x="-10" y="545" width="1620" height="14" fill="var(--sahne-celik)"/>
-          <rect x="-10" y="538" width="1620" height="7" fill="var(--sahne-celik-koyu)"/>
-          <rect x="-10" y="400" width="1620" height="124" fill="url(#s-sac-ust)"/>
-          <rect x="-10" y="400" width="1620" height="124" fill="url(#s-firca)"/>
-          <rect x="-10" y="400" width="1620" height="124" fill="url(#s-yansima)"/>
-          <rect x="-10" y="524" width="1620" height="14" fill="var(--sahne-celik-acik)"/>
-          <path d="M-10 524.5H1610" stroke="var(--beyaz)" stroke-opacity=".45"/>
-          <g class="s-akis">
-            <use href="#iz" x="950" y="470"/><use href="#iz" x="800" y="470"/><use href="#iz" x="650" y="470"/><use href="#iz" x="500" y="470"/><use href="#iz" x="350" y="470"/><use href="#iz" x="200" y="470"/><use href="#iz" x="50" y="470"/><use href="#iz" x="-100" y="470"/><use href="#iz" x="-250" y="470"/>
-            <use class="s-yeni" href="#iz" x="1100" y="470"/>
-            <ellipse class="s-sicak" cx="1100" cy="470" rx="30" ry="12" fill="url(#s-cekirdek)"/>
-          </g>
-
-          <!-- Üst elektrot: sacın üstüne iner -->
-          <g class="s-ust">
-            <path d="M1128 268 C1190 268 1210 212 1300 205 S1440 190 1620 196" fill="none" stroke="var(--sahne-hortum)" stroke-width="9"/>
-            <rect x="1052" y="96" width="560" height="78" fill="url(#s-kol)"/>
-            <path d="M1052 174.5H1612" stroke="var(--bordo)" stroke-width="2"/>
-            <rect x="1068" y="150" width="64" height="186" fill="url(#s-bakir)"/>
-            <rect x="1060" y="226" width="80" height="22" rx="2" fill="var(--sahne-celik)"/>
-            <path d="M1070 334 H1130 L1116 456 Q1100 474 1084 456 Z" fill="url(#s-bakir)"/>
-            <path class="s-uc" d="M1092 440 H1108 L1112 456 Q1100 474 1088 456 Z" fill="url(#s-cekirdek)"/>
-            <path d="M1130.5 150V334" stroke="var(--bordo)" stroke-width="2"/>
-          </g>
-
-          <rect class="s-sol" width="1600" height="900" fill="url(#s-sol)"/>
-          <circle class="s-flas" cx="1100" cy="470" r="250" fill="url(#s-isik)"/>
-          <g class="s-kivilcim" transform="translate(1100 470)" stroke="var(--sahne-kivilcim-beyaz)" stroke-linecap="round" filter="url(#s-parilti)">
-            <line x2="-17.5" y2="-9.2" stroke-width="1.8" style="--x:163px;--y:86px;animation-delay:46ms"/><line x2="19.3" y2="-5.3" stroke-width="1.7" style="--x:-313px;--y:86px;animation-delay:30ms"/><line x2="-20.5" y2="-4.6" stroke-width="1.5" style="--x:196px;--y:44px;animation-delay:80ms"/><line x2="15.0" y2="-12.0" stroke-width="1.5" style="--x:-152px;--y:121px;animation-delay:71ms"/><line x2="-17.1" y2="-11.9" stroke-width="1.6" style="--x:189px;--y:131px;animation-delay:104ms"/><line x2="17.2" y2="-14.6" stroke-width="1.3" style="--x:-159px;--y:135px;animation-delay:91ms"/><line x2="-34.1" y2="-4.1" stroke-width="1.7" style="--x:133px;--y:16px;animation-delay:40ms"/><line x2="23.5" y2="-4.9" stroke-width="1.4" style="--x:-313px;--y:65px;animation-delay:99ms"/><line x2="-38.5" y2="-6.0" stroke-width="2.1" style="--x:236px;--y:37px;animation-delay:36ms"/><line x2="17.4" y2="-13.4" stroke-width="1.6" style="--x:-154px;--y:118px;animation-delay:119ms"/><line x2="-28.5" y2="-22.5" stroke-width="1.9" style="--x:147px;--y:116px;animation-delay:112ms"/><line x2="24.2" y2="-17.5" stroke-width="2.2" style="--x:-200px;--y:145px;animation-delay:8ms"/><line x2="-29.1" y2="-17.5" stroke-width="1.3" style="--x:311px;--y:186px;animation-delay:89ms"/><line x2="27.7" y2="-7.5" stroke-width="2.1" style="--x:-241px;--y:65px;animation-delay:113ms"/><line x2="-16.8" y2="-14.2" stroke-width="1.3" style="--x:144px;--y:122px;animation-delay:7ms"/><line x2="25.8" y2="-9.8" stroke-width="2.3" style="--x:-183px;--y:69px;animation-delay:63ms"/><line x2="-39.1" y2="-2.9" stroke-width="2.2" style="--x:200px;--y:15px;animation-delay:110ms"/><line x2="30.3" y2="-16.3" stroke-width="1.7" style="--x:-274px;--y:148px;animation-delay:29ms"/><line x2="-23.4" y2="-3.1" stroke-width="1.8" style="--x:159px;--y:21px;animation-delay:75ms"/><line x2="30.8" y2="-1.7" stroke-width="1.9" style="--x:-179px;--y:10px;animation-delay:40ms"/><line x2="-25.5" y2="-20.6" stroke-width="2.0" style="--x:256px;--y:207px;animation-delay:6ms"/><line x2="32.0" y2="-12.3" stroke-width="1.9" style="--x:-303px;--y:117px;animation-delay:50ms"/><line x2="-16.5" y2="-10.3" stroke-width="1.3" style="--x:157px;--y:98px;animation-delay:26ms"/><line x2="17.3" y2="-11.0" stroke-width="1.9" style="--x:-159px;--y:101px;animation-delay:68ms"/><line x2="-38.7" y2="4.4" stroke-width="1.9" style="--x:187px;--y:-21px;animation-delay:19ms"/><line x2="27.0" y2="-11.5" stroke-width="1.3" style="--x:-321px;--y:137px;animation-delay:62ms"/>
-          </g>
-        </svg>
-        <button class="sahne-dugme" type="button" aria-pressed="false" aria-label="Animasyonu durdur" hidden>
-          <svg class="ikon-durdur" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z" fill="currentColor"/></svg>
-          <svg class="ikon-oynat" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
-        </button>
-      </div>
+      <picture class="giris-foto">
+        <source media="(min-width: 1100px)" srcset="img/giris.webp" width="1920" height="1000">
+        <img src="img/giris-k.webp" width="900" height="808" alt="Punta kaynağı: bakır elektrot sacı sıkıştırırken etrafa kıvılcımlar saçılıyor" fetchpriority="high">
+      </picture>
       <a class="kaydir" href="#neden">Aşağı kaydırın</a>
     </section>
 
@@ -271,7 +217,7 @@
           </li>
           <li>
             <h3>Teslimat ve eğitim</h3>
-            <p>Makineyi teslim eder, operatörlerinize kullanımını gösteririz.</p>
+            <p>Makineyi teslim eder, kurulum aşamasında destek olur, operatörlerinize kullanımını gösteririz.</p>
           </li>
         </ol>
         <a class="btn btn-ana surec-btn" href="iletisim.html#randevu">Ücretsiz Teklif Al</a>
@@ -337,6 +283,10 @@
             <summary><h3>Teklif için hangi bilgiler gerekiyor?</h3></summary>
             <p>Sac cinsi ve kalınlığı, parçanın ölçüleri ve günlük üretim adedi. Elektrotun ulaşması gereken mesafe kol boyunu, parça başına punta sayısı ise makinenin gücünü belirler. Bilmediğiniz alanı boş bırakabilirsiniz.</p>
           </details>
+          <details>
+            <summary><h3>Teslimattan sonra nasıl destek veriyorsunuz?</h3></summary>
+            <p>Kurulum aşamasında destek oluruz, operatörlerinize makinenin ayarını, kullanımını ve günlük bakımını gösteririz. Sonrasında bakım, arıza ve yedek parça için makineyi üreten firmaya, yani doğrudan bize ulaşırsınız.</p>
+          </details>
         </div>
       </div>
     </section>
@@ -359,14 +309,17 @@
   <!-- Ürün kartı kalıbı: js/main.js öne çıkan her ürün için bir kopyasını doldurur -->
   <template id="urun-sablon">
     <li class="kart urun">
-      <div class="kart-gorsel"><img src="" width="600" height="1000" alt="" loading="lazy" decoding="async"></div>
+      <a class="kart-gorsel" href="urunler.html" data-baglanti="detay" tabindex="-1" aria-hidden="true"><img src="" width="600" height="1000" alt="" loading="lazy" decoding="async"></a>
       <div class="kart-ic">
         <div>
           <p class="urun-kategori"></p>
           <h3 class="urun-ad"></h3>
         </div>
-        <dl class="ozellik"></dl>
-        <a class="btn btn-cizgi" href="urunler.html" data-baglanti="detay">Detaylı Bilgi<span class="gizli"></span></a>
+        <dl class="degerler"></dl>
+        <div class="kart-eylem">
+          <a class="btn btn-cizgi" href="urunler.html" data-baglanti="detay">Detaylı Bilgi<span class="gizli"></span></a>
+          <a class="btn btn-ana" href="iletisim.html#randevu" data-baglanti="teklif">Teklif İste<span class="gizli"></span></a>
+        </div>
       </div>
     </li>
   </template>
@@ -380,13 +333,13 @@
         </a>
         <p>Ayaklı punta kaynak makineleri üreticisi.</p>
         <div class="sosyal">
-          <a data-sosyal="instagram" aria-label="Instagram">
+          <a data-sosyal="instagram" role="img" aria-label="Instagram: hesap eklenecek">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg>
           </a>
-          <a data-sosyal="linkedin" aria-label="LinkedIn">
+          <a data-sosyal="linkedin" role="img" aria-label="LinkedIn: hesap eklenecek">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 9.5V20M5 4V6.6M10.5 20V9.5M10.5 14.5C10.5 8.5 19 8.5 19 14.5V20"/></svg>
           </a>
-          <a data-sosyal="youtube" aria-label="YouTube">
+          <a data-sosyal="youtube" role="img" aria-label="YouTube: hesap eklenecek">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9L15 12L10 15Z" fill="currentColor"/></svg>
           </a>
         </div>

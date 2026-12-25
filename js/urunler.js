@@ -125,7 +125,8 @@ const URUNLER = [
 ];
 
 /* Kategoriler. Tek kategori varken ürünler sayfasında filtre butonları görünmez.
-   Yeni bir kategori eklenince (örnek: askılı) butonlar kendiliğinden çıkar:
+   Yeni bir kategori eklenince (örnek: askılı) butonlar kendiliğinden çıkar.
+   Kategori çizimi (aşağıdaki örnekte img/askili-punta.svg) img/ klasörüne eklenmelidir:
    { kod: "askili", ad: "Askılı Punta Makineleri", tekil: "Askılı punta makinesi",
      gorsel: "img/askili-punta.svg", gorselAlt: "Askılı punta kaynak makinesi çizimi" }, */
 const URUN_KATEGORILERI = [

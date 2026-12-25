@@ -4,12 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Hakkımızda | Profcu Punta</title>
-  <meta name="description" content="Profcu Punta, sanayi için ayaklı punta kaynak makineleri üretir.">
+  <meta name="description" content="Profcu Punta, sanayi için ayaklı punta kaynak makineleri üretir: siparişe göre üretim, teslimat ve eğitim, satış sonrası servis ve yedek parça.">
+  <!-- Paylaşım önizlemesi. Alan adı belli olunca og:url, og:image (tam adresle) ve canonical eklenecek -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Profcu Punta">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="Hakkımızda | Profcu Punta">
+  <meta property="og:description" content="Profcu Punta, sanayi için ayaklı punta kaynak makineleri üretir: siparişe göre üretim, teslimat ve eğitim, satış sonrası servis ve yedek parça.">
+  <meta name="twitter:card" content="summary">
   <meta name="theme-color" content="#0E0E0E">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700;800&display=swap">
+  <!-- Başlık fotoğrafı CSS içinde: tarayıcı erken indirsin (telefonda küçük boy) -->
+  <link rel="preload" as="image" href="img/baslik-hakkimizda-k.webp" media="(max-width: 899.98px)">
+  <link rel="preload" as="image" href="img/baslik-hakkimizda.webp" media="(min-width: 900px)">
   <link rel="stylesheet" href="css/style.css">
   <script>document.documentElement.classList.add("js");</script>
   <script src="js/main.js" defer></script>
@@ -48,9 +55,10 @@
       <div class="kap iki-kolon ustten">
         <div class="metin belir">
           <h2 class="cizgili">Firmamız</h2>
-          <!-- TASLAK: firma metni gelince bu kutuyu kaldırın -->
-          <p class="taslak">Firma tanıtım metni buraya eklenecek: kuruluş yılı, üretim yeri, hizmet verilen sektörler, servis ve garanti.</p>
-          <a class="btn btn-ana" href="iletisim.html#randevu">Teklif Al</a>
+          <p class="giris-paragraf">Profcu Punta olarak, sanayi ve üretim dünyasının ihtiyaçlarına yönelik yüksek kaliteli punta kaynak makineleri üretiyoruz. Kurulduğumuz günden bu yana tek bir hedefle çalışıyoruz: işletmelerin üretim süreçlerini daha güvenli, daha hızlı ve daha verimli hale getirmek.</p>
+          <p>Her işletmenin üretim yapısının ve ihtiyacının farklı olduğunu biliyoruz. Bu nedenle makinelerimizi yalnızca sağlam ve uzun ömürlü olacak şekilde değil, aynı zamanda kolay kullanılabilen ve az enerji harcayan sistemler olarak tasarlıyoruz. Küçük atölyelerden büyük fabrikalara kadar, her ölçekteki müşterimiz için doğru ve güvenilir çözümler sunuyoruz.</p>
+          <p>Bizim için bir müşterimizle ilişkimiz makineyi teslim ettiğimizde bitmez. Doğru makine seçiminden kurulum aşamasındaki desteğe, bakımdan yedek parça teminine kadar her adımda ulaşılabilir olmaya ve hızlı destek sağlamaya özen gösteriyoruz. İşçilik kalitemiz, dürüst çalışma anlayışımız ve müşterilerimize verdiğimiz sözlerin arkasında duran yaklaşımımızla üretimde güvenin adresi olmaya devam ediyoruz.</p>
+          <a class="btn btn-ana" href="iletisim.html#randevu">Ücretsiz Teklif Al</a>
         </div>
         <ul class="yaptiklarimiz belir-grup">
           <li>
@@ -59,7 +67,7 @@
           </li>
           <li>
             <h3>Teslimat ve eğitim</h3>
-            <p>Makineyi teslim eder, operatörlerinize ayarı, kullanımı ve günlük bakımı gösteririz.</p>
+            <p>Makineyi teslim eder, kurulum aşamasında destek olur, operatörlerinize ayarı, kullanımı ve günlük bakımı gösteririz.</p>
           </li>
           <li>
             <h3>Servis ve yedek parça</h3>
@@ -69,9 +77,9 @@
       </div>
     </section>
 
-    <!-- ATÖLYE GALERİSİ. Görseller gelince her <div class="gorsel-yer taslak"> satırını şununla değiştirin:
-         <img src="img/atolye.webp" width="1600" height="900" alt="Görseli anlatan cümle" loading="lazy" decoding="async">
-         Yapay zekâyla üretilen görsellere ayrıca <figcaption>Temsili görsel</figcaption> ekleyin. -->
+    <!-- ÜRETİM GALERİSİ: firmanın kendi makine fotoğraflarından (img/uretim-*.webp). Atölye fotoğrafı gelince
+         bir görseli şununla değiştirin: <img src="img/atolye.webp" width="1600" height="900" alt="Görseli anlatan cümle" loading="lazy" decoding="async">
+         ve altındaki <figcaption> yazısını güncelleyin. Yapay zekâyla üretilen görselin yazısı "Temsili görsel" olur. -->
     <section class="bolum koyu grafit">
       <div class="kap">
         <div class="bolum-baslik belir">
@@ -79,9 +87,31 @@
           <p>Her makine siparişle, kaynatılacak parçaya göre hazırlanır.</p>
         </div>
         <div class="atolye-galeri belir-grup">
-          <figure class="genis"><div class="gorsel-yer taslak">[Atölye görseli eklenecek]</div></figure>
-          <figure><div class="gorsel-yer taslak">[Elektrot ve kol işçiliği görseli eklenecek]</div></figure>
-          <figure><div class="gorsel-yer taslak">[Kumanda panosu görseli eklenecek]</div></figure>
+          <figure class="genis">
+            <img src="img/uretim-makineler.webp" width="1500" height="1000" alt="Antrasit gövdeli, kırmızı kumanda panolu üç Profcu ayaklı punta kaynak makinesi yan yana" loading="lazy" decoding="async">
+            <figcaption>Ayaklı punta makinelerimiz</figcaption>
+          </figure>
+          <figure>
+            <img src="img/uretim-elektrot.webp" width="640" height="480" alt="Profcu ayaklı punta makinesinin bakır elektrot kolları ve alt elektrot tablası, yakın plan" loading="lazy" decoding="async">
+            <figcaption>Elektrot ve kol</figcaption>
+          </figure>
+          <figure>
+            <img src="img/uretim-pano.webp" width="480" height="360" alt="İki kafalı Profcu punta makinesinin dijital kumanda panosu ve pnömatik silindiri, yakın plan" loading="lazy" decoding="async">
+            <figcaption>Kumanda panosu</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="bolum acik" aria-label="Misyon ve vizyon">
+      <div class="kap misyon-vizyon belir-grup">
+        <div>
+          <h2 class="cizgili">Misyonumuz</h2>
+          <p>Müşterilerimizin işini kolaylaştıran, uzun yıllar sorunsuz çalışan, güvenli ve kaliteli punta kaynak makineleri üreterek hem müşterilerimize hem de ülke sanayisine değer katmak.</p>
+        </div>
+        <div>
+          <h2 class="cizgili">Vizyonumuz</h2>
+          <p>Yenilikleri yakından takip eden, satış öncesi ve sonrasında her zaman yanında duran yaklaşımıyla punta kaynak makineleri alanında Türkiye'de ve dünyada güvenle tercih edilen bir marka olmak.</p>
         </div>
       </div>
     </section>
@@ -109,13 +139,13 @@
         </a>
         <p>Ayaklı punta kaynak makineleri üreticisi.</p>
         <div class="sosyal">
-          <a data-sosyal="instagram" aria-label="Instagram">
+          <a data-sosyal="instagram" role="img" aria-label="Instagram: hesap eklenecek">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg>
           </a>
-          <a data-sosyal="linkedin" aria-label="LinkedIn">
+          <a data-sosyal="linkedin" role="img" aria-label="LinkedIn: hesap eklenecek">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 9.5V20M5 4V6.6M10.5 20V9.5M10.5 14.5C10.5 8.5 19 8.5 19 14.5V20"/></svg>
           </a>
-          <a data-sosyal="youtube" aria-label="YouTube">
+          <a data-sosyal="youtube" role="img" aria-label="YouTube: hesap eklenecek">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9L15 12L10 15Z" fill="currentColor"/></svg>
           </a>
         </div>

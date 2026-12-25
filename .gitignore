@@ -1,10 +1,8 @@
 # Claude Code ayarları ve skill'ler: site dosyası değil
 .claude/
 
-# Kullanıcının yüklediği orijinaller: sitede WebP sürümleri kullanılıyor
-img/Beyaz yazı logo.png
-img/Makine görseli.png
-img/*.jpg
+# Kullanıcının yüklediği orijinaller (img/orijinal/): sitede WebP sürümleri kullanılıyor
+img/orijinal/
 video/profcu-makine-slayt.mp4
 
 # Brief'in metin kopyası: asıl dosya PROFCU-PUNTA-BRIEF.md

@@ -45,9 +45,12 @@ sec("[data-sosyal]").forEach((el) => {
   if (adres === undefined) {
     el.remove();
   } else if (adres) {
+    // Adres girilene kadar simge "hesap eklenecek" diye okunur (role="img"); adres gelince gerçek bağlantı olur
     el.href = adres;
     el.target = "_blank";
     el.rel = "noopener";
+    el.removeAttribute("role");
+    el.setAttribute("aria-label", el.getAttribute("aria-label").replace(/: hesap eklenecek$/, ""));
   }
 });
 
@@ -122,23 +125,6 @@ if ("IntersectionObserver" in window && !hareketAz) {
   });
 }
 
-/* ---------- Giriş sahnesi: durdur/oynat düğmesi ---------- */
-// Animasyon CSS ile döner ve herkese oynar. Düğme yalnızca JavaScript varsa görünür.
-// Sahne ekrandan çıkınca animasyon bekler, işlemci boşuna çalışmaz.
-const sahne = document.querySelector(".sahne");
-const sahneDugme = document.querySelector(".sahne-dugme");
-if (sahne && sahneDugme) {
-  sahneDugme.hidden = false;
-  sahneDugme.addEventListener("click", () => {
-    const durdu = sahneDugme.getAttribute("aria-pressed") !== "true";
-    sahneDugme.setAttribute("aria-pressed", String(durdu));
-    sahne.classList.toggle("durdu", durdu);
-  });
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(([g]) => sahne.classList.toggle("disarida", !g.isIntersecting)).observe(sahne);
-  }
-}
-
 /* ---------- Ürünler: js/urunler.js listesinden kurulur ---------- */
 // Ana sayfada öne çıkanlar (#vitrin), ürünler sayfasında liste ve filtre (#urun-listesi),
 // ürün detay sayfasında ?id= ile seçilen ürün (#urun-detay)
@@ -185,8 +171,19 @@ function urunGorselleri(urun, kat) {
 function gorselYerlestir(img, gorsel) {
   img.src = gorsel.yol;
   img.alt = gorsel.alt;
-  // Fotoğrafların çevresinde boşluk bırakılır (kart-foto); çizimler çerçeveyi doldurur
-  img.classList.toggle("kart-foto", !gorsel.yol.endsWith(".svg"));
+}
+
+// Teknik değerleri <dl> içine "etiket / değer" çiftleri olarak yazar (kartta ve detayda 2×2 ızgara)
+function degerleriYaz(dl, urun, ozellikler) {
+  ozellikler.forEach((oz) => {
+    const satir = document.createElement("div");
+    const dt = document.createElement("dt");
+    const dd = document.createElement("dd");
+    dt.textContent = oz.ad;
+    dd.textContent = ozellikDegeri(urun, oz.kod);
+    satir.append(dt, dd);
+    dl.append(satir);
+  });
 }
 
 function ozellikDegeri(urun, kod) {
@@ -202,25 +199,27 @@ function teklifAdresi(urun) {
 
 function urunKarti({ urun, kat }) {
   const kart = document.querySelector("#urun-sablon").content.firstElementChild.cloneNode(true);
-  gorselYerlestir(kart.querySelector("img"), urunGorselleri(urun, kat)[0]);
+  const gorseller = urunGorselleri(urun, kat);
+  const ilkGorsel = kart.querySelector(".kart-gorsel img");
+  gorselYerlestir(ilkGorsel, gorseller[0]);
+  // İkinci fotoğraf varsa üstüne gelince öbür açı görünür (aynı ürünün tekrarı: ekran okuyucuya gösterilmez)
+  if (gorseller[1]) {
+    const ikinci = ilkGorsel.cloneNode();
+    gorselYerlestir(ikinci, gorseller[1]);
+    ikinci.alt = "";
+    ikinci.classList.add("kart-ikinci");
+    ilkGorsel.after(ikinci);
+  }
   kart.querySelector(".urun-kategori").textContent = kat.tekil;
   kart.querySelector(".urun-ad").textContent = urun.model;
+  degerleriYaz(kart.querySelector(".degerler"), urun, URUN_OZELLIKLERI.filter((oz) => oz.kartta));
 
-  const dl = kart.querySelector(".ozellik");
-  URUN_OZELLIKLERI.filter((oz) => oz.kartta).forEach((oz) => {
-    const satir = document.createElement("div");
-    const dt = document.createElement("dt");
-    const dd = document.createElement("dd");
-    dt.textContent = oz.ad;
-    dd.textContent = ozellikDegeri(urun, oz.kod);
-    satir.append(dt, dd);
-    dl.append(satir);
-  });
-
-  // Kalıptaki data-baglanti: "detay" ürün detay sayfasına, "teklif" iletişim formuna gider
+  // Kalıptaki data-baglanti: "detay" ürün detay sayfasına, "teklif" randevu talebine gider.
+  // Görsel de detaya gider; klavyede ve ekran okuyucuda yalnızca "Detaylı Bilgi" butonu sayılır.
   kart.querySelectorAll("[data-baglanti]").forEach((a) => {
     a.href = a.dataset.baglanti === "detay" ? detayAdresi(urun) : teklifAdresi(urun);
-    a.querySelector(".gizli").textContent = `: ${urun.model}`;
+    const gizli = a.querySelector(".gizli");
+    if (gizli) gizli.textContent = `: ${urun.model}`;
   });
   kart.dataset.kategori = kat.kod;
   return kart;
@@ -241,6 +240,7 @@ function urunListesiniKur(liste) {
   // Kartlar bir kez kurulur, filtre yalnızca gizler veya gösterir
   const kartlar = gecerliUrunler().map(urunKarti);
   liste.append(...kartlar);
+  liste.dataset.kuruldu = ""; // yükleme sırasında ayrılan yer (css, "Yükleme sırasında yer ayırma") kalkar
 
   // Filtre butonları yalnızca birden fazla kategori varken gösterilir
   const filtreVar = URUN_KATEGORILERI.length > 1;
@@ -303,13 +303,24 @@ function urunDetayiniKur(alan) {
   alan.querySelector(".urun-kategori").textContent = kat.tekil;
   alan.querySelector(".detay-aciklama").textContent = urun.aciklama || "[Ürün açıklaması]";
 
-  // Galeri: büyük görsel ve önizlemeler. Tek görsel varsa önizleme satırı gizli kalır.
+  // Galeri: büyük görsel ve önizlemeler. Tek görsel varsa önizleme satırı ve sayaç gizli kalır.
+  // Telefonda büyük görselin üstünde parmakla sola/sağa kaydırınca sıradaki görsel gelir.
   const gorseller = urunGorselleri(urun, kat);
-  const buyuk = alan.querySelector(".galeri-buyuk img");
+  const buyukAlan = alan.querySelector(".galeri-buyuk");
+  const buyuk = buyukAlan.querySelector("img");
+  const sayac = buyukAlan.querySelector(".galeri-sayac");
   const kucukler = alan.querySelector(".galeri-kucuk");
+  let butonlar = [];
+  let sira = 0;
+  function gorselGoster(i) {
+    sira = (i + gorseller.length) % gorseller.length;
+    gorselYerlestir(buyuk, gorseller[sira]);
+    butonlar.forEach((b, j) => b.setAttribute("aria-pressed", String(j === sira)));
+    sayac.textContent = `${sira + 1} / ${gorseller.length}`;
+  }
   gorselYerlestir(buyuk, gorseller[0]);
   if (gorseller.length > 1) {
-    const butonlar = gorseller.map((g, i) => {
+    butonlar = gorseller.map((g, i) => {
       const li = document.createElement("li");
       const b = document.createElement("button");
       const img = document.createElement("img");
@@ -322,28 +333,31 @@ function urunDetayiniKur(alan) {
       img.height = 120;
       img.loading = "lazy";
       b.append(img);
-      b.addEventListener("click", () => {
-        gorselYerlestir(buyuk, g);
-        butonlar.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-      });
+      b.addEventListener("click", () => gorselGoster(i));
       li.append(b);
       kucukler.append(li);
       return b;
     });
     kucukler.hidden = false;
+    sayac.hidden = false;
+    sayac.textContent = `1 / ${gorseller.length}`;
+
+    let basX = null;
+    let basY = 0;
+    buyuk.draggable = false; // fareyle sürüklerken tarayıcı görseli taşımaya başlamasın
+    buyukAlan.addEventListener("pointerdown", (e) => { basX = e.clientX; basY = e.clientY; });
+    buyukAlan.addEventListener("pointercancel", () => { basX = null; });
+    buyukAlan.addEventListener("pointerup", (e) => {
+      if (basX === null) return;
+      const dx = e.clientX - basX;
+      const dy = e.clientY - basY;
+      basX = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) gorselGoster(sira + (dx < 0 ? 1 : -1));
+    });
   }
 
   // Öne çıkan değerler ve tam teknik tablo
-  const ozet = alan.querySelector(".detay-ozet");
-  URUN_OZELLIKLERI.filter((oz) => oz.kartta).forEach((oz) => {
-    const satir = document.createElement("div");
-    const dt = document.createElement("dt");
-    const dd = document.createElement("dd");
-    dt.textContent = oz.ad;
-    dd.textContent = ozellikDegeri(urun, oz.kod);
-    satir.append(dt, dd);
-    ozet.append(satir);
-  });
+  degerleriYaz(alan.querySelector(".detay-degerler"), urun, URUN_OZELLIKLERI.filter((oz) => oz.kartta));
   const govde = alan.querySelector(".teknik-tablo tbody");
   URUN_OZELLIKLERI.forEach((oz) => {
     const tr = document.createElement("tr");
