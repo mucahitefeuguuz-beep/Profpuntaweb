@@ -21,6 +21,7 @@
   <script>document.documentElement.classList.add("js");</script>
   <script src="js/urunler.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/punta-sahne.js" defer></script>
 </head>
 <body>
   <a class="atla" href="#icerik">İçeriğe geç</a>
@@ -71,14 +72,14 @@
       <a class="kaydir" href="#neden">Aşağı kaydırın</a>
     </section>
 
-    <!-- 2. GÜVEN ŞERİDİ. [X] yerine rakamı yazmanız yeterli (örnek: 25 veya 1.250).
-         Rakam yazılınca kaydırma sırasında sayarak artar, [X] kalırsa olduğu gibi görünür. -->
+    <!-- 2. GÜVEN ŞERİDİ. Rakamlar kullanıcının verdiği bilgi (26.12.2026). Değiştirmek için rakamı yazmanız yeterli
+         (örnek: 25 veya 1.250); kaydırma sırasında sayarak artar. -->
     <section class="guven koyu" aria-label="Rakamlarla Profcu Punta">
       <ul class="kap guven-liste">
-        <li><strong><span data-sayac>[X]</span></strong> yıllık tecrübe</li>
-        <li><strong><span data-sayac>[X]</span>+</strong> makine teslim edildi</li>
-        <li><strong><span data-sayac>[X]</span>+</strong> firma</li>
-        <li><strong><span data-sayac>[X]</span></strong> il/ülkeye ihracat</li>
+        <li><strong><span data-sayac>10</span></strong> yıllık tecrübe</li>
+        <li><strong><span data-sayac>1.000</span>+</strong> makine teslim edildi</li>
+        <li><strong><span data-sayac>100</span>+</strong> firma</li>
+        <li><strong><span data-sayac>81</span> il</strong> Türkiye geneli sevkiyat, yurt dışına ihracata uygun</li>
       </ul>
     </section>
 
@@ -88,6 +89,16 @@
         <div class="bolum-baslik belir">
           <h2 class="cizgili">Neden Profcu Punta?</h2>
           <p>Makinenizi üreten firma, siparişten servise kadar muhatabınızdır.</p>
+          <!-- Punta sahnesi: <canvas> üzerinde fotogerçekçi punta kaynağı (bakır elektrotlar, pnömatik piston, fırçalanmış
+               çelik saclar, akkor kaynak çekirdeği, kıvılcım parçacıkları). Çizim js/punta-sahne.js, panel css/style.css
+               "Punta sahnesi". JavaScript kapalıyken panel gizli; hareketi azalt açıkken durağan kare. -->
+          <div class="punta-sahne">
+            <canvas class="sahne-tuval" role="img" aria-label="Punta kaynağı animasyonu: bakır elektrotlar üst üste binmiş iki çelik sacı sıkıştırıyor, kaynak anında kıvılcım çıkıyor ve sacın üzerinde kaynak izi kalıyor."></canvas>
+            <button class="sahne-dur" type="button" aria-pressed="false" aria-label="Animasyonu durdur" hidden>
+              <svg class="ikon-dur" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5V19M16 5V19"/></svg>
+              <svg class="ikon-oynat" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L19 12L8 19Z"/></svg>
+            </button>
+          </div>
         </div>
         <ul class="nedenler belir-grup">
           <li>

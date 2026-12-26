@@ -86,9 +86,14 @@
   --kose: 4px;
   --cizgi: 2px;
   --cizgi-uzunluk: 56px;
+  /* Açık bordo: yalnızca koyu zemindeki küçük vurgularda (punta noktası, ikon); düz bordo siyahta görünmez.
+     Takvimde seçili günün geçişindeki tonla aynı. Yazıda kullanılmaz */
+  --bordo-acik: #B3283A;
+  /* Punta sahnesi (ana sayfa, Neden bölümü): koyu grafit panel zemini. Sahnenin kendi renkleri js/punta-sahne.js başında */
+  --sahne-zemin: #11151D;
   --header-yukseklik: 72px;
   /* Konum kartı vurgusu (İletişim): takvimde seçili günün bordo-kırmızısı; düz bordo siyah haritada görünmez */
-  --konum-vurgu: #B3283A;
+  --konum-vurgu: var(--bordo-acik);
   --konum-isik: rgb(179 40 58 / 0.5);
   --konum-isik-hafif: rgb(179 40 58 / 0.3);
   --konum-isik-guclu: rgb(179 40 58 / 0.6);
@@ -580,6 +585,41 @@ h3 { font-size: var(--baslik-3); font-weight: 700; line-height: 1.25; }
 @media (min-width: 900px) {
   .guven-liste { grid-template-columns: repeat(4, 1fr); padding-block: var(--bosluk-6) var(--bosluk-5); }
 }
+
+/* Punta sahnesi (ana sayfa, "Neden Profcu Punta?" başlığının altında): koyu grafit panel, içinde <canvas>.
+   Sahneyi js/punta-sahne.js çizer (ızgara dahil). JavaScript kapalıyken panel gizlenir. */
+.punta-sahne {
+  position: relative;
+  max-width: 30rem;
+  margin-top: var(--bosluk-4);
+  border: 1px solid var(--cizgi-koyu);
+  border-radius: var(--kose);
+  background: var(--sahne-zemin);
+  overflow: hidden;
+}
+html:not(.js) .punta-sahne { display: none; }
+.sahne-tuval { display: block; width: 100%; height: auto; aspect-ratio: 400 / 260; }
+.sahne-dur {
+  position: absolute;
+  right: var(--bosluk-1);
+  bottom: var(--bosluk-1);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--cizgi-koyu);
+  border-radius: var(--kose);
+  background: var(--sahne-zemin);
+  color: var(--beyaz);
+  cursor: pointer;
+  transition: border-color var(--gecis);
+}
+.sahne-dur:hover { border-color: var(--beyaz); }
+.punta-sahne :focus-visible { outline-color: var(--beyaz); }
+.sahne-dur svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.sahne-dur .ikon-oynat { display: none; fill: currentColor; }
+.sahne-dur[aria-pressed="true"] .ikon-dur { display: none; }
+.sahne-dur[aria-pressed="true"] .ikon-oynat { display: block; }
 
 /* Çizim ve ikonlarda ortak dil: ince siyah hat, bordo dolu nokta punta kaynağıdır */
 .nedenler svg, .alanlar svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
