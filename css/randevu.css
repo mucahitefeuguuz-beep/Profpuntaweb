@@ -77,6 +77,27 @@
   .randevu-duzen { max-width: none; }
 }
 
+/* Ürün sayfasından gelindiğinde formun üstündeki "Teklif istenen ürün" satırı: takvim sütunu genişliğinde */
+.randevu-urun {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bosluk-2);
+  max-width: 30rem;
+  margin-bottom: var(--bosluk-3);
+  padding: var(--bosluk-2) var(--bosluk-3);
+  border: 1px solid var(--cam-kenar);
+  border-left: 3px solid var(--cam-kirmizi);
+  border-radius: var(--cam-kose-orta);
+  background: var(--cam-koyu);
+}
+.randevu-urun p { min-width: 0; color: var(--cam-metin-orta); font-size: var(--yazi-kucuk); font-weight: 600; overflow-wrap: anywhere; }
+.randevu-urun strong { display: block; margin-top: 0.125rem; color: var(--beyaz); font-family: "Montserrat", sans-serif; font-size: 1.125rem; font-weight: 700; }
+@media (min-width: 1000px) {
+  .randevu-urun { max-width: calc((100% - var(--bosluk-5)) / 2); }
+}
+.randevu #randevu-baslik:focus { outline: none; }
+
 /* ---------- Cam kart ---------- */
 .cam {
   padding: var(--cam-ic);

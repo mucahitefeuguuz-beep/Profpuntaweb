@@ -443,9 +443,9 @@ h3 { font-size: var(--baslik-3); font-weight: 700; line-height: 1.25; }
   body { padding-bottom: 0; }
 }
 
-/* Sabit e-posta butonu: yalnızca 900 px ve üstünde. Telefonda alt iletişim çubuğunda zaten e-posta var,
-   sabit düğme içeriği kapatmasın diye gizli. Sitede WhatsApp yok (26.12.2026 kullanıcı kararı). */
-.eposta-btn {
+/* Sabit WhatsApp butonu: yalnızca 900 px ve üstünde. Telefonda alt iletişim çubuğunda zaten WhatsApp var,
+   sabit düğme içeriği kapatmasın diye gizli. Renk sitenin bordosu (ayrı bir WhatsApp yeşili eklenmedi). */
+.whatsapp-btn {
   position: fixed;
   right: calc(var(--bosluk-2) + env(safe-area-inset-right));
   bottom: calc(var(--mobil-bar) + var(--bosluk-2) + env(safe-area-inset-bottom));
@@ -460,12 +460,12 @@ h3 { font-size: var(--baslik-3); font-weight: 700; line-height: 1.25; }
   color: var(--beyaz);
   transition: background-color var(--gecis);
 }
-.eposta-btn:hover { background: var(--bordo-koyu); }
-.eposta-btn:focus-visible { outline-color: var(--beyaz); box-shadow: 0 0 0 8px var(--siyah); }
-.eposta-btn svg { width: 28px; height: 28px; }
+.whatsapp-btn:hover { background: var(--bordo-koyu); }
+.whatsapp-btn:focus-visible { outline-color: var(--beyaz); box-shadow: 0 0 0 8px var(--siyah); }
+.whatsapp-btn svg { width: 28px; height: 28px; }
 @media (min-width: 900px) {
-  .eposta-btn { display: grid; right: var(--bosluk-4); bottom: var(--bosluk-4); width: 64px; height: 64px; }
-  .eposta-btn svg { width: 30px; height: 30px; }
+  .whatsapp-btn { display: grid; right: var(--bosluk-4); bottom: var(--bosluk-4); width: 64px; height: 64px; }
+  .whatsapp-btn svg { width: 30px; height: 30px; }
 }
 
 /* ---------- 7. Bileşenler ---------- */
@@ -1132,7 +1132,6 @@ html:not(.js) .punta-sahne { display: none; }
 .detay-degerler { margin-top: var(--bosluk-4); }
 .detay-degerler > div { padding: 1rem 1.125rem; }
 .detay-bilgi .btn-grup { align-items: stretch; }
-.katalog-yok.taslak { display: flex; align-items: center; min-height: var(--dokunma); margin: 0; padding: 0.75rem 1rem; color: var(--metin-ikincil); }
 
 /* Doğrulanmış güvenceler: yerli üretim, servis, yedek parça, teslimat ve eğitim */
 .detay-guvence { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--bosluk-2) var(--bosluk-3); margin-top: var(--bosluk-4); padding-top: var(--bosluk-3); border-top: 1px solid var(--cizgi-acik); font-size: var(--yazi-kucuk); font-weight: 500; }
@@ -1173,7 +1172,6 @@ html:not(.js) .punta-sahne { display: none; }
 }
 @media (min-width: 900px) { .detay-teknik { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--bosluk-6); } }
 
-.detay-teklif-metin { margin-top: var(--bosluk-3); max-width: 46ch; font-size: var(--yazi-buyuk); }
 .benzer-liste { margin-top: var(--bosluk-4); }
 .urun-bulunamadi p { max-width: 52ch; margin-top: var(--bosluk-3); color: var(--metin-ikincil); font-size: var(--yazi-buyuk); }
 .js .yedek-bolum:not(:has(.urun-yedek.goster)) { display: none; }
@@ -1239,40 +1237,9 @@ html:not(.js) .punta-sahne { display: none; }
   .atolye-galeri .genis img, .atolye-galeri .genis .gorsel-yer { aspect-ratio: auto; }
 }
 
-/* ---------- 8. Form ---------- */
-.form {
-  display: grid;
-  gap: var(--bosluk-3);
-  padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
-  border-top: var(--cizgi) solid var(--bordo);
-  border-radius: var(--kose);
-  background: var(--beyaz);
-}
-.form { color: var(--metin); }
-.form .form-not, .form .form-durum { color: var(--metin-ikincil); }
-.form .form-durum { color: var(--metin); }
-.koyu .form :focus-visible { outline-color: var(--bordo); }
-.form label { display: block; margin-bottom: 0.375rem; font-weight: 600; }
-.form input, .form select, .form textarea {
-  width: 100%;
-  min-height: var(--dokunma);
-  padding: 0.75rem 0.875rem;
-  border: 1px solid var(--cizgi-alan);
-  border-radius: var(--kose);
-  background: var(--beyaz);
-  color: var(--metin);
-  font: inherit;
-}
-.form textarea { min-height: 7.5rem; resize: vertical; }
-.form input:focus, .form select:focus, .form textarea:focus {
-  outline: 2px solid var(--bordo);
-  outline-offset: 0;
-  border-color: var(--bordo);
-}
-.form-not { color: var(--metin-ikincil); font-size: var(--yazi-kucuk); }
-.form-durum:not(:empty) { padding: var(--bosluk-2); border-left: 3px solid var(--bordo); background: var(--gri-acik); }
-.form-durum a { color: var(--bordo); font-weight: 600; text-underline-offset: 3px; }
-.form [type="submit"]:disabled { opacity: .7; cursor: progress; }
+/* ---------- 8. Form ----------
+   Sitede ayrı bir form kalmadı (ürün detayındaki teklif formu 26.12.2026'da kaldırıldı).
+   Randevu talebinin alanları css/randevu.css içinde. */
 
 /* ---------- 9. Animasyon ----------
    Kaydırınca belirme, sıralı belirme, punta atma anları ve giriş açılışı yalnızca
@@ -1370,7 +1337,7 @@ html:not(.js) .punta-sahne { display: none; }
   @view-transition { navigation: auto; }
   .header { view-transition-name: header; }
   .mobil-bar { view-transition-name: mobil-bar; }
-  .eposta-btn { view-transition-name: eposta-btn; }
+  .whatsapp-btn { view-transition-name: whatsapp-btn; }
   ::view-transition-old(root) { animation: sayfa-cik 160ms ease-in both; }
   ::view-transition-new(root) { animation: sayfa-gir 360ms cubic-bezier(0.2, 0.7, 0.2, 1) 60ms both; }
 }

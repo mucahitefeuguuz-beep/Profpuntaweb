@@ -37,14 +37,31 @@ const RANDEVU_SURESI = 15000;
   const bilgiKart = form.querySelector(".randevu-bilgi");
   const tamamKart = form.querySelector(".randevu-tamam");
 
-  // Ürün sayfalarındaki "Teklif İste" düğmesi model adını ?urun= ile getirir: kartta ve e-postada görünür
+  // Ürün sayfalarındaki "Teklif İste" ve "Bu ürün için teklif al" model adını ?urun= ile getirir:
+  // formun üstündeki satırda, bilgi kartında ve e-postada görünür. Adresten gelen metin yalnızca
+  // textContent ile yazılır (HTML olarak yorumlanmaz).
   const urun = (new URLSearchParams(location.search).get("urun") || "").trim().slice(0, 120);
+  const urunSatir = document.querySelector("[data-urun-satir]");
+  const konuSatir = form.querySelector("[data-konu]");
   if (urun) {
     form.elements.urun.value = urun;
-    const konu = form.querySelector("[data-konu]");
-    konu.textContent = `Makine: ${urun}`;
-    konu.hidden = false;
+    urunSatir.querySelector("[data-urun-ad]").textContent = urun;
+    urunSatir.hidden = false;
+    konuSatir.textContent = `Teklif istenen ürün: ${urun}`;
+    konuSatir.hidden = false;
   }
+
+  // "Kaldır": ürün talepten çıkar, adres de ürünsüz hale gelir (yenileyince geri gelmesin)
+  urunSatir.querySelector("[data-urun-kaldir]").addEventListener("click", () => {
+    form.elements.urun.value = "";
+    konuSatir.textContent = "";
+    konuSatir.hidden = true;
+    urunSatir.hidden = true;
+    const adres = new URL(location.href);
+    adres.searchParams.delete("urun");
+    history.replaceState(history.state, "", adres);
+    document.querySelector("#randevu-baslik").focus({ preventScroll: true });
+  });
 
   /* ---------- Tarih yardımcıları (Türkçe adlar tarayıcının kendi Intl desteğinden) ---------- */
   const ayAdi = new Intl.DateTimeFormat("tr-TR", { month: "long" });
@@ -453,7 +470,7 @@ const RANDEVU_SURESI = 15000;
       ["Soyad", deger("soyad")],
       ["Telefon", deger("telefon")],
       ["Firma", deger("firma")],
-      ["Makine modeli", deger("urun")],
+      ["Teklif istenen ürün", deger("urun")],
       ["Görüşme türü", tur],
       ["Tarih", tarihMetni],
       ["Saat", saat],

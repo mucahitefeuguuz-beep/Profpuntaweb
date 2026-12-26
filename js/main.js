@@ -4,7 +4,8 @@
    ========================================================== */
 const FIRMA = {
   telefon: "0535 520 51 63",
-  eposta: "info@profcupunta.com", // Teklif formu ve randevu talepleri bu adrese e-posta olarak gelir.
+  whatsapp: "0535 520 51 63", // Sağ alttaki düğme ve telefondaki alt çubuk. Boş bırakılırsa HTML'deki numara kalır.
+  eposta: "info@profcupunta.com", // Randevu ve teklif talepleri bu adrese e-posta olarak gelir.
   adres: "İkitelli OSB Saraçlar Sanayi Sitesi 3. Blok No: 8, Başakşehir / İstanbul",
   sosyal: {
     // Tam adresi yazın. Kullanmadığınız hesabın satırını silin, simgesi gizlenir.
@@ -16,6 +17,9 @@ const FIRMA = {
 
 /* ---------- Yardımcılar ---------- */
 const sec = (secici) => document.querySelectorAll(secici);
+
+// WhatsApp düğmesine basınca mesaj kutusunda hazır gelen metin. Ürün detayında sonuna model adı eklenir.
+const WHATSAPP_MESAJI = "Merhaba, punta kaynak makineleri hakkında bilgi almak istiyorum.";
 
 // "0532 000 00 00", "532..." veya "+90 532..." yazımlarını 90532... biçimine çevirir
 function uluslararasi(numara) {
@@ -31,7 +35,12 @@ function uluslararasi(numara) {
 const baglantilar = {
   telefon: () => `tel:+${uluslararasi(FIRMA.telefon)}`,
   eposta: () => `mailto:${FIRMA.eposta}?subject=${encodeURIComponent("Punta kaynak makineleri hakkında")}`,
+  whatsapp: () => whatsappAdresi(WHATSAPP_MESAJI),
 };
+
+function whatsappAdresi(mesaj) {
+  return `https://wa.me/${uluslararasi(FIRMA.whatsapp)}?text=${encodeURIComponent(mesaj)}`;
+}
 
 sec("[data-iletisim]").forEach((el) => {
   const tur = el.dataset.iletisim;
@@ -378,25 +387,20 @@ function urunDetayiniKur(alan) {
     return li;
   }));
 
-  // PDF katalog: dosya yoksa buton yerine görünür bir taslak notu
-  const katalog = alan.querySelector(".katalog-btn");
-  if (urun.katalog) {
-    katalog.href = urun.katalog;
-    katalog.setAttribute("download", "");
-    katalog.hidden = false;
-  } else {
-    alan.querySelector(".katalog-yok").hidden = false;
-  }
-
   // "Sorunuz mu var?" bağlantısı konusu model adıyla dolu bir e-posta açar; adres yoksa iletişim sayfasına gider
   const eposta = alan.querySelector(".detay-eposta");
   if (FIRMA.eposta) {
     eposta.href = `mailto:${FIRMA.eposta}?subject=${encodeURIComponent(`${urun.model} hakkında`)}`;
   }
 
-  // Teklif formu bu ürünle dolu gelir
-  const urunAlani = document.querySelector("#teklif-formu [name=urun]");
-  if (urunAlani) urunAlani.value = urun.model;
+  // "Bu ürün için teklif al" randevu talebine model adıyla gider (kartlardaki "Teklif İste" ile aynı adres)
+  alan.querySelector(".detay-teklif").href = teklifAdresi(urun);
+
+  // WhatsApp düğmesi ve alt çubuk: hazır mesajın sonuna model adı eklenir
+  if (FIRMA.whatsapp) {
+    const mesaj = `${WHATSAPP_MESAJI} İlgilendiğim model: ${urun.model}`;
+    sec('[data-iletisim="whatsapp"]').forEach((a) => { a.href = whatsappAdresi(mesaj); });
+  }
 
   // Benzer ürünler: önce aynı kategori, yetmezse diğerleri; en fazla 3
   const digerleri = hepsi.filter((x) => x.urun.id !== urun.id);
@@ -432,90 +436,4 @@ if ("IntersectionObserver" in window) {
   sec(IZLENEN).forEach((el) => gozcu.observe(el));
 } else {
   sec(IZLENEN).forEach((el) => el.classList.add("gorundu"));
-}
-
-/* ---------- Teklif formu: talebi e-postayla gönderir ---------- */
-// Site sunucusuz çalıştığı için gönderimi FormSubmit (formsubmit.co, ücretsiz) yapar:
-// form bilgileri FIRMA.eposta adresine tablo halinde bir e-posta olarak gelir, "Yanıtla" müşteriye gider.
-// İLK GÖNDERİMDE FormSubmit bu adrese bir onay e-postası yollar. İçindeki "Activate Form" bağlantısına
-// bir kez tıklanınca formlar çalışmaya başlar. O zamana kadar müşteriye hata ve doğrudan e-posta bağlantısı görünür.
-const form = document.querySelector("#teklif-formu");
-const FORM_SURESI = 15000;
-
-if (form) {
-  // urunler.html'den gelen ?urun=... model adını forma taşı
-  const secilenUrun = new URLSearchParams(location.search).get("urun");
-  if (secilenUrun) form.urun.value = secilenUrun;
-
-  const durum = form.querySelector(".form-durum");
-  const dugme = form.querySelector("[type=submit]");
-  const dugmeMetni = dugme.textContent;
-  const deger = (ad) => (form.elements[ad] ? form.elements[ad].value.trim() : "");
-
-  // Hata olursa müşteri aynı bilgilerle doğrudan e-posta yazabilsin
-  function dogrudanEposta(satirlar) {
-    const konu = `Teklif talebi${deger("urun") ? `: ${deger("urun")}` : ""}`;
-    const link = document.createElement("a");
-    link.href = `mailto:${FIRMA.eposta}?subject=${encodeURIComponent(konu)}&body=${encodeURIComponent(satirlar.join("\n"))}`;
-    link.textContent = FIRMA.eposta;
-    return link;
-  }
-
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-
-    if (!FIRMA.eposta) {
-      durum.textContent = "E-posta adresi henüz tanımlanmadı. js/main.js dosyasındaki FIRMA bölümüne ekleyin.";
-      return;
-    }
-
-    const alanlar = [
-      ["Ad soyad", deger("ad")],
-      ["Telefon", deger("telefon")],
-      ["Firma", deger("firma")],
-      ["Makine modeli", deger("urun")],
-      ["Sac cinsi ve kalınlığı", deger("sac")],
-      ["Parça ve üretim adedi", deger("aciklama")],
-    ].filter(([, d]) => d);
-    const satirlar = ["Merhaba, teklif almak istiyorum.", "", ...alanlar.map(([a, d]) => `${a}: ${d}`), `E-posta: ${deger("eposta")}`];
-
-    const govde = {
-      ...Object.fromEntries(alanlar),
-      email: deger("eposta"), // FormSubmit bu alanı yanıt adresi yapar
-      _subject: `Teklif talebi: ${deger("urun") || "punta kaynak makinesi"} (${deger("ad")})`,
-      _template: "table",
-      _captcha: "false",
-      _honey: deger("_honey"),
-    };
-
-    dugme.disabled = true;
-    dugme.textContent = "Gönderiliyor…";
-    form.setAttribute("aria-busy", "true");
-    durum.textContent = "";
-    const iptal = new AbortController();
-    const zamanlayici = setTimeout(() => iptal.abort(), FORM_SURESI);
-
-    try {
-      const yanit = await fetch(`https://formsubmit.co/ajax/${FIRMA.eposta.trim()}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(govde),
-        signal: iptal.signal,
-      });
-      const sonuc = await yanit.json().catch(() => ({}));
-      if (!yanit.ok || String(sonuc.success) !== "true") throw new Error(sonuc.message || `HTTP ${yanit.status}`);
-
-      form.reset();
-      durum.textContent = "Teşekkürler, talebiniz bize ulaştı. Size yazdığınız e-posta adresinden dönüş yapacağız.";
-    } catch (hata) {
-      console.warn("Teklif formu gönderilemedi:", hata.message);
-      durum.textContent = "Talebiniz gönderilemedi. Bağlantınızı kontrol edip tekrar deneyin ya da bilgilerinizle doğrudan ";
-      durum.append(dogrudanEposta(satirlar), " adresine yazın.");
-    } finally {
-      clearTimeout(zamanlayici);
-      dugme.disabled = false;
-      dugme.textContent = dugmeMetni;
-      form.removeAttribute("aria-busy");
-    }
-  });
 }

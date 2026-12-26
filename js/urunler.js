@@ -18,8 +18,6 @@
    ozellikler  : Değeri birimiyle yazın: "50 kVA", "600 mm". Hangi özelliğin kartta,
                  hangisinin yalnızca detay tablosunda görüneceği URUN_OZELLIKLERI'nde.
    avantajlar  : Detay sayfasındaki avantajlar listesi, her madde bir cümle.
-   katalog     : PDF'in yolu, örnek "katalog/model-1.pdf". Boşsa indirme butonu yerine
-                 "[PDF katalog eklenecek]" yazar.
    ========================================================== */
 
 const URUNLER = [
@@ -37,7 +35,6 @@ const URUNLER = [
       besleme: "[değer]", sogutma: "[değer]", hava: "[değer]", agirlik: "[değer]",
     },
     avantajlar: ["[Avantaj 1]", "[Avantaj 2]", "[Avantaj 3]"],
-    katalog: "",
   },
   {
     id: "model-2",
@@ -54,7 +51,6 @@ const URUNLER = [
       besleme: "[değer]", sogutma: "[değer]", hava: "[değer]", agirlik: "[değer]",
     },
     avantajlar: ["[Avantaj 1]", "[Avantaj 2]", "[Avantaj 3]"],
-    katalog: "",
   },
   {
     id: "model-3",
@@ -71,7 +67,6 @@ const URUNLER = [
       besleme: "[değer]", sogutma: "[değer]", hava: "[değer]", agirlik: "[değer]",
     },
     avantajlar: ["[Avantaj 1]", "[Avantaj 2]", "[Avantaj 3]"],
-    katalog: "",
   },
   {
     id: "model-4",
@@ -88,7 +83,6 @@ const URUNLER = [
       besleme: "[değer]", sogutma: "[değer]", hava: "[değer]", agirlik: "[değer]",
     },
     avantajlar: ["[Avantaj 1]", "[Avantaj 2]", "[Avantaj 3]"],
-    katalog: "",
   },
   /* Fotoğrafı ve bilgisi henüz olmayan modeller. Göstermek için bu yorumun başındaki ve sonundaki işaretleri silin.
   {
@@ -104,7 +98,6 @@ const URUNLER = [
       besleme: "[değer]", sogutma: "[değer]", hava: "[değer]", agirlik: "[değer]",
     },
     avantajlar: ["[Avantaj 1]", "[Avantaj 2]", "[Avantaj 3]"],
-    katalog: "",
   },
   {
     id: "model-6",
@@ -119,7 +112,6 @@ const URUNLER = [
       besleme: "[değer]", sogutma: "[değer]", hava: "[değer]", agirlik: "[değer]",
     },
     avantajlar: ["[Avantaj 1]", "[Avantaj 2]", "[Avantaj 3]"],
-    katalog: "",
   },
   */
 ];

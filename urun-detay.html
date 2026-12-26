@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Ürün detayı | Profcu Punta</title>
-  <meta name="description" content="Ayaklı punta kaynak makinesi: teknik özellikler, avantajlar, PDF katalog ve teklif formu.">
+  <meta name="description" content="Ayaklı punta kaynak makinesi: teknik özellikler, avantajlar ve teklif talebi.">
   <!-- Paylaşım önizlemesi. Alan adı belli olunca og:url, og:image (tam adresle) ve canonical eklenecek -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Profcu Punta">
   <meta property="og:locale" content="tr_TR">
   <meta property="og:title" content="Ürün detayı | Profcu Punta">
-  <meta property="og:description" content="Ayaklı punta kaynak makinesi: teknik özellikler, avantajlar, PDF katalog ve teklif formu.">
+  <meta property="og:description" content="Ayaklı punta kaynak makinesi: teknik özellikler, avantajlar ve teklif talebi.">
   <meta name="twitter:card" content="summary">
   <meta name="theme-color" content="#0E0E0E">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
@@ -64,9 +64,7 @@
               <p class="detay-aciklama"></p>
               <dl class="degerler detay-degerler"></dl>
               <div class="btn-grup">
-                <a class="btn btn-ana" href="#teklif">Bu ürün için teklif al</a>
-                <a class="btn btn-cizgi katalog-btn" href="#" hidden>PDF katalog indir</a>
-                <p class="taslak katalog-yok" hidden>[PDF katalog eklenecek]</p>
+                <a class="btn btn-ana detay-teklif" href="iletisim.html#randevu">Bu ürün için teklif al</a>
               </div>
               <ul class="detay-guvence" aria-label="Profcu Punta güvenceleri">
                 <li>Türkiye'de üretim</li>
@@ -97,53 +95,6 @@
         </div>
       </section>
 
-      <section class="bolum koyu" id="teklif">
-        <div class="kap iki-kolon ustten belir">
-          <div>
-            <h2 class="cizgili">Bu ürün için teklif alın</h2>
-            <p class="detay-teklif-metin">Bilgilerinizi yazın, talebiniz model adıyla birlikte e-postayla bize ulaşsın. Sac cinsi ve kalınlığı, makineyi parçanıza göre netleştirmemize yardımcı olur.</p>
-            <p class="detay-teklif-metin">veya arayın: <a class="kapanis-tel" href="tel:+905355205163" data-iletisim="telefon" data-yaz>0535 520 51 63</a></p>
-          </div>
-          <form class="form" id="teklif-formu">
-            <div>
-              <label for="ad">Ad soyad</label>
-              <input id="ad" name="ad" autocomplete="name" required>
-            </div>
-            <div>
-              <label for="eposta">E-posta</label>
-              <input id="eposta" name="eposta" type="email" autocomplete="email" required>
-            </div>
-            <div>
-              <label for="telefon">Telefon (isteğe bağlı)</label>
-              <input id="telefon" name="telefon" type="tel" autocomplete="tel">
-            </div>
-            <div>
-              <label for="firma">Firma (isteğe bağlı)</label>
-              <input id="firma" name="firma" autocomplete="organization">
-            </div>
-            <div>
-              <label for="urun">Makine modeli</label>
-              <input id="urun" name="urun">
-            </div>
-            <div>
-              <label for="sac">Sac cinsi ve kalınlığı (isteğe bağlı)</label>
-              <input id="sac" name="sac" placeholder="Örnek: galvaniz, 1 mm + 1 mm">
-            </div>
-            <div>
-              <label for="aciklama">Parça ve üretim adedi (isteğe bağlı)</label>
-              <textarea id="aciklama" name="aciklama"></textarea>
-            </div>
-            <!-- Spam tuzağı: insanlar görmez ve doldurmaz, dolu gelirse gönderim yok sayılır -->
-            <div class="gizli" aria-hidden="true">
-              <label for="site">Bu alanı boş bırakın</label>
-              <input id="site" name="_honey" tabindex="-1" autocomplete="off">
-            </div>
-            <button class="btn btn-ana" type="submit">Teklif isteğini gönderin</button>
-            <p class="form-not">Talebiniz e-postayla bize ulaşır. Size yazdığınız e-posta adresinden dönüş yaparız.</p>
-            <p class="form-durum" role="status"></p>
-          </form>
-        </div>
-      </section>
 
       <section class="bolum benzer-bolum" hidden>
         <div class="kap">
@@ -239,16 +190,16 @@
     </div>
   </footer>
 
-  <!-- Sabit e-posta butonu (yalnızca 900 px ve üstünde): adres js/main.js içindeki FIRMA.eposta'dan gelir.
-       Adres girilene kadar teklif formuna gider. -->
-  <a class="eposta-btn" href="mailto:info@profcupunta.com?subject=Punta%20kaynak%20makineleri%20hakk%C4%B1nda" data-iletisim="eposta" aria-label="E-posta gönderin">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
+  <!-- Sabit WhatsApp butonu (yalnızca 900 px ve üstünde): numara ve hazır mesaj js/main.js içindeki FIRMA.whatsapp'tan gelir.
+       Ürün detayında mesaja model adı eklenir. -->
+  <a class="whatsapp-btn" href="https://wa.me/905355205163?text=Merhaba%2C%20punta%20kaynak%20makineleri%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." data-iletisim="whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp'tan yazın">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5 4.9 16.3A8.5 8.5 0 1 1 8 19.4Z"/><path d="M9.1 7.9c.4-.2.8-.1 1 .3l.8 1.7c.1.3.1.6-.2.8l-.6.5c.5 1.1 1.4 2 2.5 2.5l.5-.6c.2-.3.5-.3.8-.2l1.7.8c.4.2.5.6.3 1-.5 1-1.6 1.5-2.7 1.2-2.6-.8-4.6-2.8-5.4-5.4-.3-1.1.2-2.2 1.3-2.6Z" fill="currentColor" stroke="none"/></svg>
   </a>
 
   <!-- Mobilde her zaman görünen iletişim barı -->
   <nav class="mobil-bar" aria-label="Hızlı iletişim">
     <a href="tel:+905355205163" data-iletisim="telefon">Ara</a>
-    <a href="mailto:info@profcupunta.com?subject=Punta%20kaynak%20makineleri%20hakk%C4%B1nda" data-iletisim="eposta">E-posta</a>
+    <a href="https://wa.me/905355205163?text=Merhaba%2C%20punta%20kaynak%20makineleri%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." data-iletisim="whatsapp" target="_blank" rel="noopener">WhatsApp</a>
     <a class="vurgu" href="iletisim.html#randevu">Teklif Al</a>
   </nav>
 </body>
