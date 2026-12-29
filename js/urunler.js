@@ -84,7 +84,6 @@ const URUNLER = [
     },
     avantajlar: ["[Avantaj 1]", "[Avantaj 2]", "[Avantaj 3]"],
   },
-  /* Fotoğrafı ve bilgisi henüz olmayan modeller. Göstermek için bu yorumun başındaki ve sonundaki işaretleri silin.
   {
     id: "model-5",
     model: "[Model 5]",
@@ -92,6 +91,8 @@ const URUNLER = [
     onecikan: false,
     aciklama: "[Ürünün kısa tanıtımı: hangi parçalar ve hangi üretim adedi için uygun]",
     gorseller: [
+      // Orijinali img/orijinal/profcu_ayakli_punta_beyaz_zemin.jpg (1600×1600)
+      { yol: "img/urun5-aci.webp", alt: "Kırmızı gövdeli, uzun kollu, ayak pedallı punta kaynak makinesi, yandan görünüm" },
     ],
     ozellikler: {
       guc: "[değer]", kol: "[değer]", kapasite: "[değer]", kuvvet: "[değer]",
@@ -99,6 +100,7 @@ const URUNLER = [
     },
     avantajlar: ["[Avantaj 1]", "[Avantaj 2]", "[Avantaj 3]"],
   },
+  /* Fotoğrafı ve bilgisi henüz olmayan model. Göstermek için bu yorumun başındaki ve sonundaki işaretleri silin.
   {
     id: "model-6",
     model: "[Model 6]",
