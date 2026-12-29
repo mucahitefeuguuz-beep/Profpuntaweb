@@ -14,11 +14,14 @@
   <meta name="twitter:card" content="summary">
   <meta name="theme-color" content="#0E0E0E">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <!-- Başlık fotoğrafı CSS içinde: tarayıcı erken indirsin (telefonda küçük boy) -->
   <link rel="preload" as="image" href="img/baslik-urunler-k.webp" media="(max-width: 899.98px)">
   <link rel="preload" as="image" href="img/baslik-urunler.webp" media="(min-width: 900px)">
+  <!-- Yazı tipleri erken insin: dört dosya ayrı ayrı gelince sayfa her seferinde yeniden dizilir (telefonda yavaşlık).
+       file:// ile açılınca CORS hatası verdiği için yalnızca sunucuda eklenir. -->
+  <script>document.documentElement.classList.add("js");if(location.protocol!=="file:")["inter-latin","inter-latin-ext","montserrat-latin","montserrat-latin-ext"].forEach(function(f){var l=document.createElement("link");l.rel="preload";l.as="font";l.type="font/woff2";l.crossOrigin="";l.href="fonts/"+f+".woff2";document.head.appendChild(l)});</script>
   <link rel="stylesheet" href="css/style.css">
-  <script>document.documentElement.classList.add("js");</script>
   <script src="js/urunler.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
@@ -151,7 +154,7 @@
       </div>
     </div>
     <div class="kap">
-      <p class="footer-alt"><span>© <span data-yil>2026</span> Profcu Punta. Tüm hakları saklıdır.</span> <a href="kvkk.html">KVKK Aydınlatma Metni</a></p>
+      <p class="footer-alt"><span>© <span data-yil>2026</span> Profcu Punta. Tüm hakları saklıdır.</span> <span class="footer-yasal"><a href="kvkk.html">KVKK Aydınlatma Metni</a> <a href="cerez-politikasi.html">Çerez Politikası</a></span></p>
     </div>
   </footer>
 

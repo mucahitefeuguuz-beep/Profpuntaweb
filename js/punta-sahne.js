@@ -7,8 +7,9 @@
    Sahne 400 × 260 birimlik mantıksal alanda çizilir, cihazın piksel yoğunluğuna (devicePixelRatio) göre
    ölçeklenir. Döngü 3,4 sn: in (hızlı), tok temas, sıkıştır ve kaynat, yumuşak kalk, sac bir adım kayar.
    Hareketi azalt açıkken tek bir durağan kare çizilir. Ekran dışındayken ve durdurulunca çizim durur.
+   Sahne, ekrana 400 px yaklaşınca kurulur (doku ve ilk çizim açılışı yavaşlatmasın, telefonda giriş beklemesin).
    ========================================================== */
-(() => {
+function puntaSahnesiniKur() {
   const sahne = document.querySelector(".punta-sahne");
   const tuval = sahne && sahne.querySelector(".sahne-tuval");
   const ctx = tuval && tuval.getContext && tuval.getContext("2d");
@@ -459,4 +460,16 @@
   if ("ResizeObserver" in window) new ResizeObserver(boyutla).observe(tuval);
   boyutla();
   ayar();
+}
+
+(() => {
+  const sahne = document.querySelector(".punta-sahne");
+  if (!sahne) return;
+  if (!("IntersectionObserver" in window)) { puntaSahnesiniKur(); return; }
+  const io = new IntersectionObserver((girisler) => {
+    if (!girisler.some((g) => g.isIntersecting)) return;
+    io.disconnect();
+    puntaSahnesiniKur();
+  }, { rootMargin: "400px 0px" });
+  io.observe(sahne);
 })();

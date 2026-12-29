@@ -108,10 +108,11 @@
 
 /* ---------- 2. Temel ---------- */
 /* Yazı tipleri sitenin içinde (fonts/): Google'a istek gitmez, ilk çizim beklemez. Inter ve Montserrat
-   değişken yazı tipi, SIL Open Font License 1.1 (fonts/OFL-*.txt). Türkçe ğ, ş, İ latin-ext dosyasındadır. */
-@font-face { font-family: "Inter"; font-style: normal; font-weight: 400 600; font-display: swap; src: url("../fonts/inter-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+   değişken yazı tipi, SIL Open Font License 1.1 (fonts/OFL-*.txt). Türkçe ğ, ş, İ latin-ext dosyasındadır;
+   o dosya yalnızca U+0100-017F'ye indirildi (fontTools, 29.12.2026: 85/71 KB → 15/17 KB). */
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400 600; font-display: swap; src: url("../fonts/inter-latin-ext.woff2") format("woff2"); unicode-range: U+0100-017F; }
 @font-face { font-family: "Inter"; font-style: normal; font-weight: 400 600; font-display: swap; src: url("../fonts/inter-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: "Montserrat"; font-style: normal; font-weight: 500 800; font-display: swap; src: url("../fonts/montserrat-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Montserrat"; font-style: normal; font-weight: 500 800; font-display: swap; src: url("../fonts/montserrat-latin-ext.woff2") format("woff2"); unicode-range: U+0100-017F; }
 @font-face { font-family: "Montserrat"; font-style: normal; font-weight: 500 800; font-display: swap; src: url("../fonts/montserrat-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -190,6 +191,9 @@ h3 { font-size: var(--baslik-3); font-weight: 700; line-height: 1.25; }
 }
 
 .bolum { padding-block: var(--bolum); background: var(--beyaz); }
+/* Ana sayfada ekranın altındaki bölümler görünmeye yaklaşınca dizilir (telefonda açılışı hızlandırır).
+   Giriş, güven şeridi ve "Neden" (Aşağı kaydırın bağlantısının hedefi) her zaman dizilir; auto, ölçülen boyu hatırlar. */
+.ana > .bolum ~ .bolum { content-visibility: auto; contain-intrinsic-size: auto 900px; }
 .bolum.acik { background: var(--gri-acik); }
 .bolum.koyu { background: var(--siyah); color: var(--beyaz); }
 
@@ -417,7 +421,8 @@ h3 { font-size: var(--baslik-3); font-weight: 700; line-height: 1.25; }
   border-top: 1px solid var(--cizgi-koyu);
   font-size: var(--yazi-kucuk);
 }
-/* Yasal bağlantılar (KVKK Aydınlatma Metni): en az 24 px dokunma alanı */
+/* Yasal bağlantılar (KVKK Aydınlatma Metni, Çerez Politikası): yan yana, en az 24 px dokunma alanı */
+.footer-yasal { display: flex; flex-wrap: wrap; gap: 0 var(--bosluk-3); }
 .footer-alt a { display: inline-block; padding-block: 0.25rem; color: inherit; text-underline-offset: 4px; }
 .footer-alt a:hover, .footer-alt a[aria-current="page"] { color: var(--beyaz); }
 
@@ -1175,10 +1180,16 @@ html:not(.js) .punta-sahne { display: none; }
    etiket solda, değer sağda büyük ve hizalı rakamlı. */
 .detay-teknik { display: grid; gap: var(--bosluk-5); }
 .teknik-tablo { width: 100%; margin-top: var(--bosluk-4); border-collapse: collapse; background: var(--beyaz); border: 1px solid var(--cizgi-acik); }
-.teknik-tablo th, .teknik-tablo td { padding: 1rem 1.25rem; text-align: left; vertical-align: baseline; border-bottom: 1px solid var(--cizgi-acik); }
+.teknik-tablo th, .teknik-tablo td { padding: 0.875rem 1rem; text-align: left; vertical-align: baseline; border-bottom: 1px solid var(--cizgi-acik); }
 .teknik-tablo thead th { padding-block: 0.75rem; border-bottom: 2px solid var(--siyah); color: var(--metin-ikincil); font-size: 0.8125rem; font-weight: 600; }
 .teknik-tablo thead th:last-child, .teknik-tablo td { text-align: right; }
-.teknik-tablo tbody th { width: 55%; color: var(--metin-ikincil); font-weight: 500; }
+/* Telefonda değere daha çok yer: "Noktasal direnç (punta) kaynağı" gibi yazılı değerler kelime kelime kırılmasın */
+.teknik-tablo tbody th { width: 40%; color: var(--metin-ikincil); font-weight: 500; }
+.teknik-tablo td { text-wrap: pretty; }
+@media (min-width: 600px) {
+  .teknik-tablo th, .teknik-tablo td { padding: 1rem 1.25rem; }
+  .teknik-tablo tbody th { width: 50%; }
+}
 .teknik-tablo td { font-family: var(--font-baslik); font-size: var(--deger); font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .teknik-tablo tbody tr:last-child > * { border-bottom: 0; }
 

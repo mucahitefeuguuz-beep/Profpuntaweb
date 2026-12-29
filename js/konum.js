@@ -48,7 +48,9 @@
       return p.slice(0, 2).map(([, n, y]) => (/[SWGB]/i.test(y || '') ? -Math.abs(n) : Number(n))).join(',');
     };
     const yer = nokta() || lm.dataset.konum || '';
-    if (yer) kart.setAttribute('aria-label', `Konumu Google Haritalar'da gösterin: ${lm.dataset.konum || yer}`);
+    // Ad, kartta görünen yazıyla başlar (sesli komutla "İstanbul Başakşehir…" denince bulunsun), ardından ne yaptığı gelir
+    const gorunen = [lm.dataset.konum, lm.dataset.koordinat].filter(Boolean).join(' ');
+    if (yer) kart.setAttribute('aria-label', `${gorunen || yer}. Google Haritalar'da gösterin`);
 
     let harita = null;
     const haritaAc = () => {
