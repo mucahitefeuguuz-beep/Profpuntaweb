@@ -31,10 +31,11 @@ function uluslararasi(numara) {
 
 /* ---------- İletişim bilgilerini sayfaya yerleştir ---------- */
 // data-iletisim: bağlantıyı kurar. data-yaz: görünen metni de bilgiyle değiştirir.
+// data-konu: e-posta bağlantısının konusu (yoksa "Punta kaynak makineleri hakkında"; örnek: KVKK sayfası).
 // Bilgi boşsa HTML'deki yazı ve iletisim.html bağlantısı olduğu gibi kalır.
 const baglantilar = {
   telefon: () => `tel:+${uluslararasi(FIRMA.telefon)}`,
-  eposta: () => `mailto:${FIRMA.eposta}?subject=${encodeURIComponent("Punta kaynak makineleri hakkında")}`,
+  eposta: (el) => `mailto:${FIRMA.eposta}?subject=${encodeURIComponent(el.dataset.konu || "Punta kaynak makineleri hakkında")}`,
   whatsapp: () => whatsappAdresi(WHATSAPP_MESAJI),
 };
 
@@ -45,7 +46,7 @@ function whatsappAdresi(mesaj) {
 sec("[data-iletisim]").forEach((el) => {
   const tur = el.dataset.iletisim;
   if (!FIRMA[tur]) return;
-  if (baglantilar[tur]) el.href = baglantilar[tur]();
+  if (baglantilar[tur]) el.href = baglantilar[tur](el);
   if ("yaz" in el.dataset) el.textContent = FIRMA[tur];
 });
 

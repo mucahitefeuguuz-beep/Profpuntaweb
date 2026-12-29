@@ -408,10 +408,18 @@ h3 { font-size: var(--baslik-3); font-weight: 700; line-height: 1.25; }
 .sosyal svg { width: 20px; height: 20px; }
 
 .footer-alt {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--bosluk-1) var(--bosluk-3);
   padding-block: var(--bosluk-3);
   border-top: 1px solid var(--cizgi-koyu);
   font-size: var(--yazi-kucuk);
 }
+/* Yasal bağlantılar (KVKK Aydınlatma Metni): en az 24 px dokunma alanı */
+.footer-alt a { display: inline-block; padding-block: 0.25rem; color: inherit; text-underline-offset: 4px; }
+.footer-alt a:hover, .footer-alt a[aria-current="page"] { color: var(--beyaz); }
 
 @media (min-width: 700px) { .footer-ust { grid-template-columns: 2fr 1fr 1.5fr; } }
 
@@ -1015,6 +1023,23 @@ html:not(.js) .punta-sahne { display: none; }
 .gorsel { width: 100%; border-radius: var(--kose); aspect-ratio: 4 / 3; object-fit: cover; }
 .metin > * + * { margin-top: var(--bosluk-3); }
 .metin p { max-width: 60ch; color: var(--metin-ikincil); }
+
+/* Yasal metin (KVKK Aydınlatma Metni): tek sütun, okunur satır uzunluğu, numaralı ara başlıklar */
+.yasal { max-width: 72ch; }
+.yasal > * + * { margin-top: var(--bosluk-2); }
+.yasal h2 { margin-top: var(--bosluk-5); font-size: var(--baslik-3); font-weight: 700; }
+.yasal-giris { font-size: var(--yazi-buyuk); }
+.yasal ul { padding-left: 1.25rem; list-style: disc; }
+.yasal li + li { margin-top: var(--bosluk-1); }
+.yasal li::marker { color: var(--bordo); }
+.yasal a { color: var(--bordo); font-weight: 600; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.yasal-kimlik { border-top: 1px solid var(--cizgi-acik); }
+.yasal-kimlik > div { display: grid; gap: 0.125rem; padding-block: 0.75rem; border-bottom: 1px solid var(--cizgi-acik); }
+.yasal-kimlik dt { color: var(--metin-ikincil); font-size: var(--yazi-kucuk); }
+.yasal-kimlik dd { font-weight: 600; }
+.yasal-kimlik address { font-style: normal; }
+.yasal-kimlik .taslak { padding: 0; border: 0; color: var(--metin-ikincil); }
+@media (min-width: 600px) { .yasal-kimlik > div { grid-template-columns: 9rem 1fr; gap: var(--bosluk-3); } }
 
 .iletisim-liste { margin-top: var(--bosluk-3); }
 .iletisim-liste li {padding-block: var(--bosluk-2); border-bottom: 1px solid var(--cizgi-acik); }

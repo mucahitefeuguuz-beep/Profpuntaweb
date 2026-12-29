@@ -311,6 +311,7 @@
 
 .randevu-bilgi .btn { width: 100%; }
 .randevu .randevu-bilgi-not { color: var(--cam-metin-orta); font-size: var(--yazi-kucuk); }
+.randevu-bilgi-not a { color: var(--beyaz); font-weight: 600; text-underline-offset: 3px; } /* yeni sekmede açılır: forma yazılanlar kaybolmaz */
 .randevu .randevu-durum:not(:empty) { padding: var(--bosluk-2) var(--bosluk-3); border-left: 3px solid var(--cam-kirmizi); border-radius: var(--cam-kose-kucuk); background: var(--cam-koyu); color: var(--beyaz); }
 .randevu-durum a { color: var(--beyaz); font-weight: 600; text-underline-offset: 3px; }
 .randevu-bilgi [type="submit"]:disabled { opacity: .7; cursor: progress; }
