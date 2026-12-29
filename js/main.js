@@ -9,8 +9,8 @@ const FIRMA = {
   adres: "İkitelli OSB Saraçlar Sanayi Sitesi 3. Blok No: 8, Başakşehir / İstanbul",
   sosyal: {
     // Tam adresi yazın. Kullanmadığınız hesabın satırını silin, simgesi gizlenir.
-    instagram: "",
-    linkedin: "",
+    instagram: "https://www.instagram.com/profcupunta/",
+    linkedin: "https://www.linkedin.com/in/cahit-u%C4%9Fuz-0054b9459/",
     youtube: "",
   },
 };
