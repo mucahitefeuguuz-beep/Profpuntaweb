@@ -635,9 +635,9 @@ html:not(.js) .punta-sahne { display: none; }
 .sahne-dur[aria-pressed="true"] .ikon-oynat { display: block; }
 
 /* Çizim ve ikonlarda ortak dil: ince siyah hat, bordo dolu nokta punta kaynağıdır */
-.nedenler svg, .alanlar svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
-.nedenler circle, .alanlar .punta { fill: var(--bordo); stroke: none; }
-.nedenler circle, .alanlar .punta circle { transform-box: fill-box; transform-origin: center; }
+.nedenler svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.nedenler circle { fill: var(--bordo); stroke: none; }
+.nedenler circle { transform-box: fill-box; transform-origin: center; }
 
 /* Neden Profcu Punta: geniş ekranda başlık solda sabit durur, sağda 6 madde ince çizgilerle alt alta.
    Üstüne gelince maddenin sol kenarında bordo çizgi uzar, ikondaki punta noktası parlar. */
@@ -692,20 +692,6 @@ html:not(.js) .punta-sahne { display: none; }
   margin-right: 0.5em;
   border-radius: 50%;
   background: var(--bordo);
-}
-.alanlar { display: grid; }
-.alanlar li { display: grid; grid-template-columns: 112px 1fr; gap: var(--bosluk-3); align-items: center; padding-block: var(--bosluk-3); border-top: 1px solid var(--cizgi-acik); }
-.alanlar p { margin-top: 0.25rem; color: var(--metin-ikincil); }
-@media (min-width: 700px) {
-  .alanlar { grid-template-columns: repeat(6, 1fr); gap: var(--bosluk-5) var(--bosluk-4); }
-  .alanlar li { grid-column: span 2; grid-template-columns: 1fr; align-items: start; align-content: start; gap: var(--bosluk-3); padding: 0; border: 0; }
-  .alanlar li:nth-child(n + 4) { grid-column: span 3; }
-  .alanlar svg { max-width: 260px; }
-}
-@media (min-width: 1100px) {
-  .alanlar { grid-template-columns: repeat(5, 1fr); gap: var(--bosluk-4); }
-  .alanlar li, .alanlar li:nth-child(n + 4) { grid-column: auto; }
-  .alanlar h3 { font-size: 1.125rem; }
 }
 
 /* Çalışma süreci: üst üste iki sac ve adımları birleştiren kaynak çekirdekleri */
@@ -1298,10 +1284,6 @@ html:not(.js) .punta-sahne { display: none; }
   .js .guven-liste:not(.gorundu) li::before { transform: scale(0); }
   .js .guven-liste.gorundu li::after { animation: cizgi-x 500ms cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i, 0) * 220ms) both; }
   .js .guven-liste.gorundu li::before { animation: punta-at 900ms ease-out calc(var(--i, 0) * 220ms + 120ms) both; }
-
-  /* Uygulama alanları: çizimlerdeki punta noktaları tek tek, kıvılcım gibi parlayarak belirir */
-  .js .alanlar:not(.gorundu) .punta circle { transform: scale(0); }
-  .js .alanlar.gorundu .punta circle { animation: punta-svg 800ms ease-out calc(var(--i, 0) * 45ms + 200ms) both; }
 
   /* Çalışma süreci: her adımın dairesi sırayla kaynaklanır, ardından bir sonraki adıma sac çizilir */
   .js .surec:not(.gorundu) li::before { transform: scaleY(0); }

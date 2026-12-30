@@ -9,5 +9,6 @@ img/orijinal/
 konum-karti-birebir/
 # React kaynağı yayına gitmez; derlenmiş hali js/ana-vitrin.js
 vitrin-kaynak/
+components/
 assetsrefs/
 assets/refs/

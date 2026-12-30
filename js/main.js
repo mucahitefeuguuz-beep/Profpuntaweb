@@ -422,13 +422,11 @@ function urunDetayiniKur(alan) {
 // Ürün kartları yukarıda kurulduktan sonra çalışır, böylece onlar da sırayla belirir.
 // Görünür olan öğeye "gorundu" eklenir; hareketin kendisi css/style.css, "9. Animasyon" içindedir.
 // --i: öğenin sırası. Kartlar ve maddeler, güven şeridindeki noktalar ve süreç adımları bu sırayla belirir.
-const IZLENEN = ".belir, .belir-grup, .guven-liste, .alanlar, .surec";
+const IZLENEN = ".belir, .belir-grup, .guven-liste, .surec";
 
 sec(".belir-grup, .guven-liste, .surec").forEach((grup) => {
   [...grup.children].forEach((el, i) => el.style.setProperty("--i", i));
 });
-// Uygulama alanları: bütün çizimlerdeki punta noktaları tek bir sıra halinde atılır
-sec(".alanlar .punta circle").forEach((nokta, i) => nokta.style.setProperty("--i", i));
 
 if ("IntersectionObserver" in window) {
   const gozcu = new IntersectionObserver((girdiler) => {

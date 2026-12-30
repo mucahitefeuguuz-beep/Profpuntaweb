@@ -1,6 +1,7 @@
 // Ana sayfanın React bölümünü derler. Çalıştırma: bu klasörde "npm run build".
 //   1. src/istemci.jsx  → ../js/ana-vitrin.js (tek dosya; hosting'e yalnızca bu gider)
-//   2. Aynı bileşenlerin hazır HTML'i → ../index.html, "ana-vitrin" işaretleri arasına
+//   2. Aynı bileşenlerin hazır HTML'i → ../index.html, "ana-vitrin" ve "alan-destesi" işaretleri arasına
+// Kart destesi bileşeni site kökündedir: ../components/CardStack.tsx
 // Başka hiçbir sayfaya dokunmaz.
 import { build } from "esbuild";
 import { readFile, rm, stat, writeFile } from "node:fs/promises";
@@ -11,7 +12,8 @@ import vm from "node:vm";
 
 const burasi = import.meta.dirname;
 const site = path.join(burasi, "..");
-const ortak = { bundle: true, jsx: "automatic", define: { "process.env.NODE_ENV": '"production"' }, logLevel: "warning" };
+// nodePaths: ../components/ bu klasörün dışında olduğu için paketleri buradan bulur
+const ortak = { bundle: true, jsx: "automatic", nodePaths: [path.join(burasi, "node_modules")], define: { "process.env.NODE_ENV": '"production"' }, logLevel: "warning" };
 
 const cikti = path.join(site, "js/ana-vitrin.js");
 const gecici = path.join(burasi, ".sunucu-gecici.mjs");
@@ -44,6 +46,7 @@ html = arasinaYaz(html, "hero-on-yukleme", [
   `  <link rel="preload" as="image" href="${medya.gorsel}" media="(min-width: 900px)" fetchpriority="high">`,
 ].join("\n"));
 html = arasinaYaz(html, "ana-vitrin", `    <div id="ana-vitrin" data-imza="${sonuc.imza}">${sonuc.html}</div>`);
+html = arasinaYaz(html, "alan-destesi", `      <div id="alan-destesi" data-imza="${sonuc.alan.imza}">${sonuc.alan.html}</div>`);
 await writeFile(sayfa, html);
 
 const js = await readFile(cikti);

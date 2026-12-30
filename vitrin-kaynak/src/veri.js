@@ -40,6 +40,14 @@ export function modelleriHazirla(urunler, kategoriler, ozellikler) {
   });
 }
 
+// Uygulama alanı kartlarındaki "45 kVA, 250 mm kol" satırı: { "model-2": "…" }. Bilinmeyen değer yazılmaz.
+export function alanDegerleri(urunler) {
+  return Object.fromEntries(urunler.map(({ id, ozellikler: oz = {} }) => [
+    id,
+    [/kVA/.test(oz.guc) && oz.guc, /\d.*mm/.test(oz.kol) && `${oz.kol} kol`].filter(Boolean).join(", "),
+  ]));
+}
+
 // Hazır HTML'in hangi veriyle üretildiğini gösteren kısa imza (index.html, data-imza)
 export function imza(veri) {
   const metin = JSON.stringify(veri);

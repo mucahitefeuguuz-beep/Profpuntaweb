@@ -2,8 +2,7 @@
    ANA SAYFA ALT BÖLÜMLERİ VE LOGO - yalnızca index.html yükler
    1. Neden: kaydırılan veya üstüne gelinen maddenin karesini vitrinde gösterir
    2. Süreç: ray kaydırdıkça bordo dolar
-   3. Uygulama alanları: modelin güç ve kol boyunu js/urunler.js'ten yazar
-   4. Logo: basınca yazısı simgeye katlanır, yeniden basınca açılır
+   3. Logo: basınca yazısı simgeye katlanır, yeniden basınca açılır
    Görünüm css/ana-sayfa.css içindedir. Bu dosya çalışmazsa içerik eksiksiz ve ray dolu görünür.
    ========================================================== */
 (() => {
@@ -78,19 +77,7 @@
     azalt.addEventListener("change", () => dispatchEvent(new Event("resize")));
   }
 
-  /* ---------- 3. Uygulama alanlarındaki model değerleri ---------- */
-  if (typeof URUNLER !== "undefined") {
-    document.querySelectorAll(".alan-deger").forEach((el) => {
-      const oz = URUNLER.find((u) => u.id === el.dataset.model)?.ozellikler;
-      if (!oz) return;
-      const deger = [/kVA/.test(oz.guc) && oz.guc, /\d.*mm/.test(oz.kol) && `${oz.kol} kol`].filter(Boolean).join(", ");
-      if (!deger) return;
-      el.textContent = deger;
-      el.hidden = false;
-    });
-  }
-
-  /* ---------- 4. Üst menüdeki logo ---------- */
+  /* ---------- 3. Üst menüdeki logo ---------- */
   const logo = document.querySelector(".logo-dugme");
   logo?.addEventListener("click", () => {
     const acik = logo.getAttribute("aria-expanded") !== "true";

@@ -67,7 +67,8 @@ Odak halkası açık zeminde siyah veya bordo, koyu zeminde beyazdır. Turuncu y
 
 ### Üst menü
 
-- Her zaman beyaz; saydamlaşmaz. Kaydırınca yalnızca altında ince gri çizgi belirir.
+- Her zaman beyaz; saydamlaşmaz. Kaydırınca altında ince gri çizgi belirir; masaüstünde 12 px incelir ve logo 0,9'a iner. İncelme yalnızca `clip-path` ve `transform` ile yapılır, yükseklik değişmez (CLS 0). Telefonda incelmez.
+- Logo açılışta maske içinden aşağıdan girer; üstüne gelince veya klavyeyle seçilince altında 2 px `#5A141E` çizgi soldan açılır. Üçü de 550 ms, `cubic-bezier(0.22, 1, 0.36, 1)`. Hareket azaltmada giriş, incelme ve ölçek yoktur.
 - Masaüstünde 92 px: solda `img/logo-koyu.webp` (siyah yazılı logo), yanında menü; sağda siyah **Teklif Al**, üstünde küçük gri konum ve telefon.
 - Ana sayfada logo bir düğmedir: basınca PROFCU / PUNTA MAKİNE yazısı sağdan sola simgeye katlanır, yeniden basınca açılır (500 ms, `cubic-bezier(0.22, 1, 0.36, 1)`). Logonun yeri hep tam genişlikte kalır, linkler oynamaz. Ana sayfaya dönüş "Ana Sayfa" linkindedir; diğer sayfalarda logo ana sayfaya gider.
 - Telefonda 68 px, menü beyaz tam ekran açılır.
@@ -82,16 +83,17 @@ Odak halkası açık zeminde siyah veya bordo, koyu zeminde beyazdır. Turuncu y
 - Fotoğraf her zaman vardır ve LCP öğesidir. Video sayfa yüklendikten sonra iner; oynayana kadar ve hata olursa fotoğraf görünür.
 - Video varken duraklat düğmesi zorunludur.
 - Hareket azaltma veya veri tasarrufu açıksa video indirilmez.
-- Karartma yazı bloğuna bağlıdır; başlığın kontrastı en az 4,5:1 olmalıdır.
+- Karartma hafiftir ve yalnızca yazı bloğunun arkasındadır; başlığın kontrastı en az 4,5:1 olmalıdır. Cam kutu veya tüm ekranı kaplayan perde yoktur.
+- Yazının sol payı `clamp(1.25rem, 5vw, 4.5rem)`; geniş ekranda logonun hizasına oturur. Alt cümle makinenin donanımını söyler: fikstür, bakır-pirinç iletkenlik, punta mühendisliği.
 
 ## 5. Geçiş ve sticky vitrin
 
-**Kütüphane:** framer-motion `useScroll` + `useTransform`. React yalnızca hero, makine dizisi ve satır listesinde vardır.
+**Kütüphane:** framer-motion `useScroll` + `useTransform`. React yalnızca hero, makine dizisi, satır listesi ve Uygulama alanları destesinde vardır.
 
 ### Yapı
 
-- Kaynak: `vitrin-kaynak/src/`. `npm run build` (esbuild) iki çıktı verir: `js/ana-vitrin.js` ve `index.html` içindeki hazır HTML.
-- Site kökü düz statik kalır, `public_html` içine olduğu gibi yüklenir. `vitrin-kaynak/` yüklenmez.
+- Kaynak: `vitrin-kaynak/src/` ve `components/`. `npm run build` (esbuild) iki çıktı verir: `js/ana-vitrin.js` ve `index.html` içindeki hazır HTML.
+- Site kökü düz statik kalır, `public_html` içine olduğu gibi yüklenir. `vitrin-kaynak/` ve `components/` yüklenmez.
 - Hazır HTML sayesinde içerik JavaScript olmadan da görünür. `js/urunler.js` değişirse sayfa derlemeden de güncel veriyi gösterir; hazır HTML'in yenilenmesi için derleme çalıştırılır.
 - Dış kapsayıcı kaydırma mesafesini verir: hero için 60vh, dizi için model başına 42vh.
 - Kaydırma sırasında React state güncellenmez, değerler `MotionValue` olarak kalır.
@@ -142,21 +144,29 @@ Makine siyahın üstüne doğrudan konmaz. **Siyah pencerenin içinde her zaman 
 
 ## 7. Alt bölümler
 
-Ortak dil: seçili öğenin çizgisi bordo olur ve soldan uzar. Görünüm `css/ana-sayfa.css`, davranış `js/ana-bolumler.js` (React yok).
+Ortak dil: seçili öğenin çizgisi bordo olur ve soldan uzar. Görünüm `css/ana-sayfa.css`, davranış `js/ana-bolumler.js`. React yalnızca Uygulama alanları destesindedir.
 
 ### Neden Profcu Punta
 
 - Maddeler solda, tek büyük dikey vitrin sağda sabit. Siyah çerçeve ve içinde açık gri panel, önizleme penceresiyle aynı dildedir.
 - Kaydırılan maddenin başlığı siyah olur, diğerleri griye çekilir; vitrin o maddenin karesine geçer.
 - Fareyle üstüne gelinen satır tersine döner (altı maddede de): zemin `#0B0B0D`, başlık ve ikon çizgisi `#FFFFFF`, açıklama `#E5E7EB`, üst ve alt çizgi `#5A141E`. Süre 650 ms, `cubic-bezier(0.22, 1, 0.36, 1)`. Yalnızca `(hover: hover) and (pointer: fine)`; dokunmatikte yoktur, hareket azaltmada anında değişir. Siyah satırın karesi her zaman vitrindedir.
+- Aynı anda (550 ms, aynı eğri) başlık 6 px sağa kayar, alttaki 2 px `#5A141E` çizgi soldan uzar, vitrindeki kare `scale(1.03)` büyür. **Tetikleyici yalnızca soldaki metin satırıdır; görselin üstüne gelmek hiçbir şeyi oynatmaz.** Hareket azaltmada kayma ve büyüme yoktur. Vitrin paneli köşelidir (0 px).
 - **Bu vitrinde makine fotoğrafı kullanılmaz.** Beş görsel vardır (`assets/media/why-*.webp`): sac levhalar (yerli üretim ve özel üretim), alet çantası (servis), bakır elektrotlar (yedek parça), sevkiyat sandığı (teslimat), eldivenli eller (eğitim).
 - Görseller yapay zekâyla üretildi (fal.ai, Nano Banana 2), alt yazısı "Temsili görsel" ile biter. Işık dili ortaktır: açık gri galeri zemini, kömür gölge, tek ince bordo çizgi. Yüz, makine gövdesi ve yazı bulunmaz.
 - Telefonda vitrin üst menünün altında sabit kalır, maddeler altından akar.
 
 ### Uygulama alanları
 
-- Çizimler korunur. Fareyle veya klavye odağıyla koyu yarı saydam perde alttan kalkar, çizim beyaza döner; bordo çizgi, kısa teknik not ve model bağlantısı açılır.
-- Dokunmatikte perde yoktur: not ve bağlantı hep görünür, ilk dokunuş modele gider.
+- Beş kartlık yelpaze destesi. Bileşen `components/CardStack.tsx`, içerik ve çizimler `vitrin-kaynak/src/UygulamaAlanlari.jsx`. Metin değişince `npm run build` gerekir.
+- Öndeki kart siyahtır, ayırıcı çizgisi açık bordo olur. Arkadaki kartlar beyaz, ince gri çerçevelidir ve çizimi gösterir. Gölge ve yuvarlak köşe yoktur.
+- Kart öne gelince çizim yerini fotoğrafa bırakır. Beş fotoğraf vardır (`assets/media/alan-*.webp`, yapay zekâ): takviye sacı, çamaşır makinesi sac gövdesi, dolap, tel sepet, kafes kiriş. Işık dili ortaktır: antrasit metal, soğuk gri üst ışık, tek ince bordo kontur.
+- Fotoğraf 16:10'dur; konu ortada ve üstte, altı koyu ve boş olur, altı ve üstü maskeyle kartın siyahına karışır. Sağ üstte "Temsili görsel" yazar. Fotoğraf `UygulamaAlanlari.jsx` içindeki `foto` satırından gelir; satır silinirse kart önde de çizimi gösterir (beyaz çizgi, sırayla atılan punta noktaları).
+- Kart; tıklama, sürükleme, alttaki noktalar veya sol/sağ ok tuşlarıyla değişir. Kendiliğinden dönmez.
+- Arkadaki karta basmak onu öne getirir; öndeki kartın tamamı model sayfasına bağlantıdır. Sürükleme bağlantıyı açmaz, dikey kaydırmayı engellemez.
+- Klavyede yalnızca öndeki kartın bağlantısı sekme sırasındadır. JavaScript yoksa kartlar yan yana dizilir, hepsi okunur.
+- React bu bölüme yaklaşınca bağlanır; sayfanın açılışını yavaşlatmaz.
+- Döndürme ve yay hareketi yalnızca bu bölümde vardır. Hareket azaltmada kartlar anında yer değiştirir.
 - Güç ve kol boyu `js/urunler.js` dosyasından gelir. Notlar ürün açıklamalarına dayanır, yeni teknik iddia eklenmez.
 
 ### Çalışma süreci
@@ -199,12 +209,12 @@ Ortak dil: seçili öğenin çizgisi bordo olur ve soldan uzar. Görünüm `css/
 - [ ] Mobilde LCP ≤ 2,5 sn, CLS ≤ 0,1
 - [ ] JavaScript yüklenmezse başlık, düğmeler ve ürünler sayfasına bağlantı görünür
 - [ ] Teklif, telefon ve WhatsApp bağlantıları çalışıyor
-- [ ] Uygulama kartlarının notu fareyle, klavyeyle ve dokunmatikte okunabiliyor
+- [ ] Uygulama kartlarının beşi de fareyle, klavyeyle ve dokunmatikte öne getirilip okunabiliyor
 - [ ] Diğer sayfalar bozulmadı
 
 ## 11. Kararlar
 
-1. React + framer-motion yalnızca ana sayfadaki hero ve vitrinde; site statik kalır.
+1. React + framer-motion yalnızca ana sayfadaki hero, vitrin ve Uygulama alanları destesinde; site statik kalır.
 2. Hero'da koyu makro metal görseli (`assets/media/hero-profcu-dark-macro.webp`, telefonda `-mobil`); video kapalı, sonra `js/hero-medya.js` üzerinden açılır. Eski kıvılcım fotoğrafı `img/giris.webp` ve `img/giris-k.webp` yedekte durur.
 3. Satır listesinde beş model; uygulama alanları ayrı bölüm.
 4. Siyah önizlemenin içinde açık gri panel.

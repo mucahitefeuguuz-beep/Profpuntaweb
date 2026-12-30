@@ -61,8 +61,8 @@ export function Hero({ medya }) {
         </m.div>
         <HeroVideo medya={medya} />
         <div className="kap hero-metin">
-          <h1><span>Parçanıza göre üretilen</span> <span>punta kaynak makineleri</span></h1>
-          <p>Kol boyu, elektrot ve bağlama düzenini kaynatacağınız parçaya göre belirliyoruz.</p>
+          <h1><span>Hassasiyetle kurulan</span> <span>punta sistemleri</span></h1>
+          <p>Parçaya özel fikstür, bakır-pirinç iletkenlik ve punta mühendisliği.</p>
           <div className="btn-grup">
             <a className="btn btn-ana" href="iletisim.html#randevu">Ücretsiz Teklif Al</a>
             <a className="btn btn-cizgi" href="urunler.html">Ürünleri İncele</a>
