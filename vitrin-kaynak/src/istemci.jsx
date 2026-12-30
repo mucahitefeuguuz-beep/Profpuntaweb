@@ -18,7 +18,7 @@ if (typeof URUNLER !== "undefined") {
     const veri = { medya: HERO_MEDYA, modeller: modelleriHazirla(URUNLER, URUN_KATEGORILERI, URUN_OZELLIKLERI) };
     bagla("ana-vitrin", veri, <AnaVitrin {...veri} />);
   }
-  // Kart destesi ekranın çok altındadır: bölüme yaklaşınca bağlanır, sayfanın açılışını yavaşlatmaz.
+  // Uygulama alanları kartları ekranın çok altındadır: bölüme yaklaşınca bağlanır, sayfanın açılışını yavaşlatmaz.
   // Bölümün kendisi izlenir; içi content-visibility yüzünden ekran dışındayken görünmez sayılır.
   const bolum = document.getElementById("uygulama-alanlari");
   if (bolum) {

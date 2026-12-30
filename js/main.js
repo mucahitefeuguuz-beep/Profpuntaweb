@@ -43,12 +43,15 @@ function whatsappAdresi(mesaj) {
   return `https://wa.me/${uluslararasi(FIRMA.whatsapp)}?text=${encodeURIComponent(mesaj)}`;
 }
 
-sec("[data-iletisim]").forEach((el) => {
-  const tur = el.dataset.iletisim;
-  if (!FIRMA[tur]) return;
-  if (baglantilar[tur]) el.href = baglantilar[tur](el);
-  if ("yaz" in el.dataset) el.textContent = FIRMA[tur];
-});
+function iletisimYerlestir() {
+  sec("[data-iletisim]").forEach((el) => {
+    const tur = el.dataset.iletisim;
+    if (!FIRMA[tur]) return;
+    if (baglantilar[tur]) el.href = baglantilar[tur](el);
+    if ("yaz" in el.dataset) el.textContent = FIRMA[tur];
+  });
+}
+iletisimYerlestir();
 
 sec("[data-sosyal]").forEach((el) => {
   const adres = FIRMA.sosyal[el.dataset.sosyal];
@@ -67,39 +70,39 @@ sec("[data-sosyal]").forEach((el) => {
 sec("[data-yil]").forEach((el) => { el.textContent = new Date().getFullYear(); });
 
 /* ---------- Mobil menü ---------- */
-const menuBtn = document.querySelector(".menu-btn");
-const menu = document.querySelector(".menu");
+// Öğeler her seferinde yeniden aranır: ana sayfada header React bölümünün içindedir ve baştan çizilebilir
+const menuAcik = () => document.querySelector(".menu").classList.contains("acik");
 
 function menuAyarla(acik) {
-  menu.classList.toggle("acik", acik);
+  const menuBtn = document.querySelector(".menu-btn");
+  document.querySelector(".menu").classList.toggle("acik", acik);
   document.body.classList.toggle("menu-acik", acik);
   menuBtn.setAttribute("aria-expanded", String(acik));
   menuBtn.setAttribute("aria-label", acik ? "Menüyü kapat" : "Menüyü aç");
 }
 
-menuBtn.addEventListener("click", () => menuAyarla(!menu.classList.contains("acik")));
-menu.addEventListener("click", (e) => { if (e.target.closest("a")) menuAyarla(false); });
+document.addEventListener("click", (e) => {
+  if (e.target.closest(".menu-btn")) menuAyarla(!menuAcik());
+  else if (e.target.closest(".menu a")) menuAyarla(false);
+});
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && menu.classList.contains("acik")) {
+  if (e.key === "Escape" && menuAcik()) {
     menuAyarla(false);
-    menuBtn.focus();
+    document.querySelector(".menu-btn").focus();
   }
 });
 window.matchMedia("(min-width: 900px)").addEventListener("change", () => menuAyarla(false));
 
 /* ---------- Header: kaydırınca incelir (yalnızca geniş ekranda görünür bir fark yaratır) ---------- */
-const header = document.querySelector(".header");
-if (header) {
-  let bekliyor = false;
-  const headerAyarla = () => {
-    header.classList.toggle("kucuk", window.scrollY > 24);
-    bekliyor = false;
-  };
-  window.addEventListener("scroll", () => {
-    if (!bekliyor) { bekliyor = true; requestAnimationFrame(headerAyarla); }
-  }, { passive: true });
-  headerAyarla();
-}
+let headerBekliyor = false;
+const headerAyarla = () => {
+  document.querySelector(".header")?.classList.toggle("kucuk", window.scrollY > 24);
+  headerBekliyor = false;
+};
+window.addEventListener("scroll", () => {
+  if (!headerBekliyor) { headerBekliyor = true; requestAnimationFrame(headerAyarla); }
+}, { passive: true });
+headerAyarla();
 
 /* ---------- Güven şeridi: rakamlar görününce sayarak artar ---------- */
 // Hedef sayı HTML'den okunur ("25", "1.250"). [X] gibi sayı olmayan metne dokunulmaz.

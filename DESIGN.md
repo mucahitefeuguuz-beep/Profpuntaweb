@@ -15,15 +15,15 @@ Karanlık bir kaynak sahnesiyle açılan, kaydırdıkça aydınlık bir galeriye
 | Anduril | Tam ekran sahne, az ve büyük yazı, kendinden emin sessizlik | Askeri dil, HUD süsleri, sahte teknik veri |
 | Flex-N-Gate | Bölümlerin birbirine bağlandığı akıcı geçiş hissi | Yerleşimin, metnin veya görsellerin kopyası |
 | Galeri mimarisi | Beyaz ve açık gri yüzey, geniş boşluk, tek odak nesne | Kart kalabalığı, gölge, süs amaçlı degrade |
-| Vitra | Beyaz üst menü, logo ve menü solda yan yana, sağ üstte küçük gri satır, menünün hemen altında tam genişlik görsel | Yazı tipi, ikonlar, metin |
+| Vitra | Logo ve menü solda yan yana, sağ üstte küçük gri satır, menünün hemen altında tam genişlik görsel | Yazı tipi, ikonlar, metin |
 
 Referanslar yalnızca his içindir; logo, görsel, video veya metinleri kullanılmaz. Ekran görüntüleri `assetsrefs/` klasöründedir; git'e ve yayına gitmez.
 
 ## 2. Sayfa akışı
 
-1. **Üst menü:** beyaz
-2. **Hero:** koyu, tam genişlik sahne; kaydırınca küçülür ve çevresinde beyaz galeri görünür
-3. **Makine dizisi (sticky):** beş makine açık gri zeminde sırayla yan yana gelir
+1. **Üst menü:** koyu
+2. **Hero:** koyu, tam genişlik sahne; kaydırınca yerinde durur, sonraki bölüm perde gibi üstüne biner
+3. **Makine dizisi (sticky):** hero'yu örten perde. Koyu başlık bandıyla gelir, altındaki beyaz sahnede beş makine sırayla yan yana dizilir
 4. **Satır listesi:** tüm modeller, hover'da siyah önizleme ("Öne çıkan ürünler" kartlarının yerine)
 5. **Rakamlar:** siyah bant
 6. **Neden Profcu Punta** (beyaz), **Uygulama alanları** (açık gri), **Çalışma süreci** (beyaz), **SSS** (açık gri): kurallar bölüm 7'de
@@ -37,10 +37,12 @@ Ağırlık sırası: **1. beyaz, 2. siyah, 3. bordo.** Bordo hiçbir bölümün 
 
 | Rol | Değer | Nerede |
 |---|---|---|
-| Ana zemin | `#FFFFFF` | Üst menü, galeri duvarı, liste, bölümlerin çoğu |
+| Ana zemin | `#FFFFFF` | Galeri duvarı, liste, bölümlerin çoğu |
 | İkinci açık zemin | `#F4F4F4` | Galeri zemini, sırayla gelen bölümler, küçük görsel zemini |
 | Önizleme paneli | `#F4F4F4` → `#E8E8E9` | Siyah pencerenin içindeki açık gri panel |
 | Siyah | `#0E0E0E` | Metin, düğmeler, hero, önizleme penceresi, rakam bandı, kapanış, footer |
+| Koyu mimari | `#0B0B0D`, `#181B20` | Üst menü ve hero geçişi; telefon menüsünün paneli |
+| Mat bordo | `#5A141E` | Üst menüde seçili ve üstüne gelinen linkin alt çizgisi, Teklif Al, hero'daki ana düğme |
 | İkincil metin | `#55565A` | Açıklamalar, teknik değerler |
 | İnce çizgi | `#DCDCDE` | Satır ve bölüm ayraçları |
 | Bordo | `#7A1F2B` | Yalnızca aşağıdaki detaylar |
@@ -49,7 +51,7 @@ Bordonun izinli olduğu yerler:
 
 - **Seçili çizgi:** menüde bulunulan sayfa, listede seçili satır, makine dizisinin altında uzayan çizgi
 - **Vurgu:** çizimlerde ve ikonlarda punta noktası
-- **Düğme detayı:** ana düğme siyahtır (koyu zeminde beyaz); altında 3 px bordo çizgi durur, üstüne gelince düğmeyi doldurur
+- **Düğme detayı:** üst menü ve hero dışında ana düğme siyahtır (koyu zeminde beyaz); altında 3 px bordo çizgi durur, üstüne gelince düğmeyi doldurur
 
 Odak halkası açık zeminde siyah veya bordo, koyu zeminde beyazdır. Turuncu yalnızca fotoğraf, video ve kaynak animasyonundan gelir.
 
@@ -67,40 +69,46 @@ Odak halkası açık zeminde siyah veya bordo, koyu zeminde beyazdır. Turuncu y
 
 ### Üst menü
 
-- Her zaman beyaz; saydamlaşmaz. Kaydırınca altında ince gri çizgi belirir; masaüstünde 12 px incelir ve logo 0,9'a iner. İncelme yalnızca `clip-path` ve `transform` ile yapılır, yükseklik değişmez (CLS 0). Telefonda incelmez.
-- Logo açılışta maske içinden aşağıdan girer; üstüne gelince veya klavyeyle seçilince altında 2 px `#5A141E` çizgi soldan açılır. Üçü de 550 ms, `cubic-bezier(0.22, 1, 0.36, 1)`. Hareket azaltmada giriş, incelme ve ölçek yoktur.
-- Masaüstünde 92 px: solda `img/logo-koyu.webp` (siyah yazılı logo), yanında menü; sağda siyah **Teklif Al**, üstünde küçük gri konum ve telefon.
-- Ana sayfada logo bir düğmedir: basınca PROFCU / PUNTA MAKİNE yazısı sağdan sola simgeye katlanır, yeniden basınca açılır (500 ms, `cubic-bezier(0.22, 1, 0.36, 1)`). Logonun yeri hep tam genişlikte kalır, linkler oynamaz. Ana sayfaya dönüş "Ana Sayfa" linkindedir; diğer sayfalarda logo ana sayfaya gider.
-- Telefonda 68 px, menü beyaz tam ekran açılır.
-- Diğer sayfalarda üst menü onaya kadar siyah kalır.
+- Ana sayfada menü, hero'nun `section`'ı içindedir ve görselin üstünde durur (`components/ResponsiveHeroBanner.tsx`). En üstte şeffaftır; arkasında yukarıdan inen koyu bir geçiş vardır, çizgi yoktur. Sayfa kayınca veya telefonda menü açılınca düz `#0B0B0D` olur, altına ince `#2B2C30` çizgi gelir ve ekranın üstünde kalır.
+- Bulanıklık (blur) ve yuvarlak kapsül yoktur. Masaüstünde kaydırınca 12 px incelir ve logo 0,9'a iner. İncelme yalnızca `clip-path` ve `transform` ile yapılır, yükseklik değişmez (CLS 0). Telefonda incelmez.
+- Linklerin zemini ve kutusu yoktur. Açık gri (`#C4C6CB`) durur; seçili ve üstüne gelinen link beyaza döner, altında soldan 2 px `#5A141E` çizgi açılır. Bu bordo koyu zeminde soluktur (kontrast 1,45:1): yazı rengi olarak kullanılmaz ve tek başına durum bildirmez.
+- Logo açılışta maske içinden aşağıdan girer. Altında çizgi yoktur; klavyeyle seçilince beyaz odak çerçevesi görünür. Giriş ve incelme 550 ms, `cubic-bezier(0.22, 1, 0.36, 1)`. Hareket azaltmada giriş, incelme ve ölçek yoktur.
+- Masaüstünde 92 px: solda `img/logo.webp` (beyaz yazılı logo, `aria-label="PROFCU"`); linkler ortada, hero yazısıyla aynı eksende; `#5A141E` köşeli **Teklif Al** linklerden ayrı, sağ kenarda. Konum ve telefon yalnızca telefon menüsünün altında görünür.
+- Telefonda 68 px, menü `#181B20` tam ekran panel olarak açılır. Menüyü `js/main.js` yönetir, React'i beklemez.
+- Diğer sayfaların siyah üst menüsüne henüz dokunulmadı.
 
 ## 4. Hero sahnesi
 
 - **Medya tek yerden yönetilir: `js/hero-medya.js`.** Videoya geçmek için dosya `assets/media/` altına konur ve `video` satırına yolu yazılır; başka değişiklik gerekmez.
-- Yükseklik: ekran eksi üst menü (`svh`, `vh` yedeğiyle). Yazı sol altta.
-- İçerik: başlık, tek cümle, **Ücretsiz Teklif Al** ve **Ürünleri İncele**.
+- Yükseklik: tam ekran (`svh`, `vh` yedeğiyle); fotoğraf sayfanın en üstünden, menünün arkasından başlar. Yazı ortada.
+- İçerik (`components/ResponsiveHeroBanner.tsx`): iki satır başlık, tek cümle, **Ücretsiz Teklif Al** ve **Ürünleri İncele**. Köşeler 0 px. İş ortağı logoları yoktur; gerçek referans gelmeden eklenmez.
+- Başlığın üstünde rozet yoktur (kullanıcı kaldırttı). Başlık, cümle ve düğmeler açılışta sırayla belirir (`animate-fade-slide-in-*`, 700 ms, 100 ms arayla). Hareket azaltmada baştan yerindedir.
 - Video sessiz, 8–15 saniye. Masaüstünde en fazla 4 MB, mobilde en fazla 1,5 MB.
 - Fotoğraf her zaman vardır ve LCP öğesidir. Video sayfa yüklendikten sonra iner; oynayana kadar ve hata olursa fotoğraf görünür.
 - Video varken duraklat düğmesi zorunludur.
 - Hareket azaltma veya veri tasarrufu açıksa video indirilmez.
-- Karartma hafiftir ve yalnızca yazı bloğunun arkasındadır; başlığın kontrastı en az 4,5:1 olmalıdır. Cam kutu veya tüm ekranı kaplayan perde yoktur.
-- Yazının sol payı `clamp(1.25rem, 5vw, 4.5rem)`; geniş ekranda logonun hizasına oturur. Alt cümle makinenin donanımını söyler: fikstür, bakır-pirinç iletkenlik, punta mühendisliği.
+- Görselin tamamını koyu bir geçiş kaplar (`#0B0B0D`, üstte %15, ortada %58, altta %76). Yazıların kontrastı en az 4,5:1 olmalıdır; görsel değişirse yeniden ölçülür.
+- Alt cümle makinenin donanımını söyler: fikstür, bakır-pirinç iletkenlik, punta mühendisliği.
 
 ## 5. Geçiş ve sticky vitrin
 
-**Kütüphane:** framer-motion `useScroll` + `useTransform`. React yalnızca hero, makine dizisi, satır listesi ve Uygulama alanları destesinde vardır.
+**Kütüphane:** framer-motion `useScroll` + `useTransform`. React yalnızca hero, makine dizisi, satır listesi ve Uygulama alanları kartlarında vardır.
 
 ### Yapı
 
 - Kaynak: `vitrin-kaynak/src/` ve `components/`. `npm run build` (esbuild) iki çıktı verir: `js/ana-vitrin.js` ve `index.html` içindeki hazır HTML.
 - Site kökü düz statik kalır, `public_html` içine olduğu gibi yüklenir. `vitrin-kaynak/` ve `components/` yüklenmez.
 - Hazır HTML sayesinde içerik JavaScript olmadan da görünür. `js/urunler.js` değişirse sayfa derlemeden de güncel veriyi gösterir; hazır HTML'in yenilenmesi için derleme çalıştırılır.
-- Dış kapsayıcı kaydırma mesafesini verir: hero için 60vh, dizi için model başına 42vh.
+- Dış kapsayıcı kaydırma mesafesini verir: dizi için model başına 42vh. Hero perdesi sayfaya mesafe eklemez.
 - Kaydırma sırasında React state güncellenmez, değerler `MotionValue` olarak kalır.
 
 ### Hareket
 
-- Hero çıkışı: sahne `scale` 1 → 0,86, içindeki medya 1 → 1,12; galeri duvarı kenarlardan görünür.
+- Hero çıkışı (perde): sahne ekranın üstüne yapışır, `.vitrin-perde` kaydırma kadar yükselip onu örter. Medya `scale` 1 → 1,06; koyuluk ortalama 0,55 → 0,72 (ek siyah katman 0 → 0,37). Sahnenin kendisi ölçeklenmez.
+- Perdenin zemini `#0B0B0D`, üst çizgisi 1px `#5A141E`, köşesi 0. Makine sahnesi beyaz kalır: fotoğrafların zemini beyazdır, siyahta koyu gövde kaybolur.
+- Katman sırası: hero sahnesi 10, perde 20, üst menü 50. `.hero` bölümüne `z-index`, `transform` veya `isolation` verilmez; verilirse menü perdenin altında kalır.
+- Perde, hareket azaltma açıkken ve 34em'den (544 px) alçak ekranda kapalıdır; sayfa normal akar. Alçak ekranda perde, hero düğmelerini görünmeden örterdi.
+- Klavye odağı perdenin altında kalan bir hero düğmesine gelirse sayfa başa döner.
 - Makineler: `opacity` ve 40 px `y`; altlarındaki bordo çizgi `scaleX` ile uzar. Döndürme, zıplama ve parlama yok.
 - Yalnızca `transform`, `opacity` ve `clip-path` canlandırılır.
 - Kaydırma ele geçirilmez: scroll-jacking ve zorunlu snap yok.
@@ -109,12 +117,12 @@ Odak halkası açık zeminde siyah veya bordo, koyu zeminde beyazdır. Turuncu y
 
 - Sticky öğenin hiçbir üst kapsayıcısında `overflow: hidden`, `auto` veya `scroll` bulunmaz.
 - Taşma kırpılacaksa `overflow: clip` kullanılır ya da kırpma sticky öğenin **içindeki** katmana verilir.
-- Sticky kuralının medya sorgusu `css/ana-sayfa.css` ile `vitrin-kaynak/src/kancalar.js` içinde aynı olmalıdır.
+- Sticky kurallarının medya sorguları `css/ana-sayfa.css` ile `vitrin-kaynak/src/kancalar.js` içinde aynı olmalıdır (hero: `PERDE`, dizi: `HAREKETLI`).
 - Sticky öğenin kapsayıcısı ondan uzun olmalıdır; flex veya grid içindeyse `align-self: start` gerekebilir.
 
 ### Mobil
 
-- 900 px altında sabitleme yoktur ve makine dizisi gösterilmez; makineler satır listesinde küçük görselleriyle durur, aynı liste iki kez uzamaz.
+- Hero perdesi telefonda da çalışır. Makine dizisi 900 px altında sabitlenmez ve gösterilmez; makineler satır listesinde küçük görselleriyle durur, aynı liste iki kez uzamaz.
 
 ## 6. Satır listesi
 
@@ -150,7 +158,7 @@ Ortak dil: seçili öğenin çizgisi bordo olur ve soldan uzar. Görünüm `css/
 
 - Maddeler solda, tek büyük dikey vitrin sağda sabit. Siyah çerçeve ve içinde açık gri panel, önizleme penceresiyle aynı dildedir.
 - Kaydırılan maddenin başlığı siyah olur, diğerleri griye çekilir; vitrin o maddenin karesine geçer.
-- Fareyle üstüne gelinen satır tersine döner (altı maddede de): zemin `#0B0B0D`, başlık ve ikon çizgisi `#FFFFFF`, açıklama `#E5E7EB`, üst ve alt çizgi `#5A141E`. Süre 650 ms, `cubic-bezier(0.22, 1, 0.36, 1)`. Yalnızca `(hover: hover) and (pointer: fine)`; dokunmatikte yoktur, hareket azaltmada anında değişir. Siyah satırın karesi her zaman vitrindedir.
+- Fareyle üstüne gelinen veya klavyeyle seçilen satırda koyu perde aşağıdan yukarı süpürür (altı maddede de): `#181B20`'den `#0B0B0D`'ye, 240 ms, `cubic-bezier(0.22, 1, 0.36, 1)`; ayrılınca aynı yoldan iner. Başlık ve ikon çizgisi `#FFFFFF`, açıklama `#E5E7EB`, alt çizgi `#5A141E`; hepsi perdeyle aynı anda değişir. Köşeler 0 px. Yalnızca `(hover: hover) and (pointer: fine)`; dokunmatikte yoktur, hareket azaltmada anında değişir. Koyu satırın karesi her zaman vitrindedir.
 - Aynı anda (550 ms, aynı eğri) başlık 6 px sağa kayar, alttaki 2 px `#5A141E` çizgi soldan uzar, vitrindeki kare `scale(1.03)` büyür. **Tetikleyici yalnızca soldaki metin satırıdır; görselin üstüne gelmek hiçbir şeyi oynatmaz.** Hareket azaltmada kayma ve büyüme yoktur. Vitrin paneli köşelidir (0 px).
 - **Bu vitrinde makine fotoğrafı kullanılmaz.** Beş görsel vardır (`assets/media/why-*.webp`): sac levhalar (yerli üretim ve özel üretim), alet çantası (servis), bakır elektrotlar (yedek parça), sevkiyat sandığı (teslimat), eldivenli eller (eğitim).
 - Görseller yapay zekâyla üretildi (fal.ai, Nano Banana 2), alt yazısı "Temsili görsel" ile biter. Işık dili ortaktır: açık gri galeri zemini, kömür gölge, tek ince bordo çizgi. Yüz, makine gövdesi ve yazı bulunmaz.
@@ -158,15 +166,14 @@ Ortak dil: seçili öğenin çizgisi bordo olur ve soldan uzar. Görünüm `css/
 
 ### Uygulama alanları
 
-- Beş kartlık yelpaze destesi. Bileşen `components/CardStack.tsx`, içerik ve çizimler `vitrin-kaynak/src/UygulamaAlanlari.jsx`. Metin değişince `npm run build` gerekir.
-- Öndeki kart siyahtır, ayırıcı çizgisi açık bordo olur. Arkadaki kartlar beyaz, ince gri çerçevelidir ve çizimi gösterir. Gölge ve yuvarlak köşe yoktur.
-- Kart öne gelince çizim yerini fotoğrafa bırakır. Beş fotoğraf vardır (`assets/media/alan-*.webp`, yapay zekâ): takviye sacı, çamaşır makinesi sac gövdesi, dolap, tel sepet, kafes kiriş. Işık dili ortaktır: antrasit metal, soğuk gri üst ışık, tek ince bordo kontur.
-- Fotoğraf 16:10'dur; konu ortada ve üstte, altı koyu ve boş olur, altı ve üstü maskeyle kartın siyahına karışır. Sağ üstte "Temsili görsel" yazar. Fotoğraf `UygulamaAlanlari.jsx` içindeki `foto` satırından gelir; satır silinirse kart önde de çizimi gösterir (beyaz çizgi, sırayla atılan punta noktaları).
-- Kart; tıklama, sürükleme, alttaki noktalar veya sol/sağ ok tuşlarıyla değişir. Kendiliğinden dönmez.
-- Arkadaki karta basmak onu öne getirir; öndeki kartın tamamı model sayfasına bağlantıdır. Sürükleme bağlantıyı açmaz, dikey kaydırmayı engellemez.
-- Klavyede yalnızca öndeki kartın bağlantısı sekme sırasındadır. JavaScript yoksa kartlar yan yana dizilir, hepsi okunur.
-- React bu bölüme yaklaşınca bağlanır; sayfanın açılışını yavaşlatmaz.
-- Döndürme ve yay hareketi yalnızca bu bölümde vardır. Hareket azaltmada kartlar anında yer değiştirir.
+- **Beş fotoğraf da her zaman tam görünür.** Kart kartın üstüne binmez; fotoğraf kırpılmaz, örtülmez, saydamlaşmaz ve üstüne gelince büyüyüp taşmaz.
+- Bileşen `components/CardStack.tsx`, içerik `vitrin-kaynak/src/UygulamaAlanlari.jsx`. Metin değişince `npm run build` gerekir.
+- 1200 px ve üstü: beşi tek sırada. 700-1199 px: üstte iki büyük, altta üç küçük. Bu genişliklerde not, güç ve model bağlantısı beş kartta da açıktır.
+- Telefon (700 px altı): alt alta. Kapalı kartta küçük ama tam fotoğraf, ad ve açıklama; dokunulan kart siyah açılır.
+- Üstüne gelince veya klavyeyle seçilince yalnızca yazı alanı koyulaşır: "Neden" satırlarındaki perdenin aynısı (`#181B20` → `#0B0B0D`, 240 ms, üstte 1px `#5A141E`). Fotoğraf değişmez. Gölge ve yuvarlak köşe yoktur (0 px).
+- Beş fotoğraf (`assets/media/alan-*.webp`, 16:10, yapay zekâ): takviye sacı, çamaşır makinesi sac gövdesi, dolap, tel sepet, kafes kiriş. Işık dili ortaktır: antrasit metal, soğuk gri üst ışık, tek ince bordo kontur. Bölüm başlığının altında "Görseller temsilidir" yazar.
+- Fotoğrafa basınca ayrı bir pencerede büyür (`<dialog>`); açılıp kapanınca kartlarda hiçbir şey değişmez.
+- JavaScript yoksa beş kart ayrıntılarıyla açık durur. React bu bölüme yaklaşınca bağlanır; sayfanın açılışını yavaşlatmaz.
 - Güç ve kol boyu `js/urunler.js` dosyasından gelir. Notlar ürün açıklamalarına dayanır, yeni teknik iddia eklenmez.
 
 ### Çalışma süreci
@@ -209,13 +216,13 @@ Ortak dil: seçili öğenin çizgisi bordo olur ve soldan uzar. Görünüm `css/
 - [ ] Mobilde LCP ≤ 2,5 sn, CLS ≤ 0,1
 - [ ] JavaScript yüklenmezse başlık, düğmeler ve ürünler sayfasına bağlantı görünür
 - [ ] Teklif, telefon ve WhatsApp bağlantıları çalışıyor
-- [ ] Uygulama kartlarının beşi de fareyle, klavyeyle ve dokunmatikte öne getirilip okunabiliyor
+- [ ] Uygulama alanlarında beş fotoğraf da her genişlikte tam görünüyor; üstüne gelince hiçbiri kaybolmuyor
 - [ ] Diğer sayfalar bozulmadı
 
 ## 11. Kararlar
 
-1. React + framer-motion yalnızca ana sayfadaki hero, vitrin ve Uygulama alanları destesinde; site statik kalır.
+1. React + framer-motion yalnızca ana sayfadaki hero, vitrin ve Uygulama alanları kartlarında; site statik kalır.
 2. Hero'da koyu makro metal görseli (`assets/media/hero-profcu-dark-macro.webp`, telefonda `-mobil`); video kapalı, sonra `js/hero-medya.js` üzerinden açılır. Eski kıvılcım fotoğrafı `img/giris.webp` ve `img/giris-k.webp` yedekte durur.
 3. Satır listesinde beş model; uygulama alanları ayrı bölüm.
 4. Siyah önizlemenin içinde açık gri panel.
-5. Önce ana sayfa. Diğer sayfalara beyaz üst menü ve yeni palet, onaydan sonra.
+5. Önce ana sayfa. Diğer sayfalara yeni üst menü ve palet, onaydan sonra.

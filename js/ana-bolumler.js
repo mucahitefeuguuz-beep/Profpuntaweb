@@ -32,7 +32,7 @@
     const genis = matchMedia("(min-width: 900px)");
     let kaydirilan = 0;
     let gosterilen = 0;
-    let uzerindeki = -1; // farenin altındaki madde; varken kaydırma vitrini başka kareye geçirmez
+    let uzerindeki = -1; // farenin altındaki veya klavyeyle seçilen madde; varken kaydırma vitrini başka kareye geçirmez
 
     const goster = (sira) => {
       if (sira === gosterilen) return;
@@ -46,13 +46,12 @@
       kaydirilan = Math.max(maddeler.findLastIndex((m) => m.getBoundingClientRect().top <= cizgi), 0);
       goster(uzerindeki < 0 ? kaydirilan : uzerindeki);
     });
+    const birak = () => { uzerindeki = -1; goster(kaydirilan); };
     maddeler.forEach((madde, i) => {
       madde.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") goster(uzerindeki = i); });
-      madde.addEventListener("pointerleave", (e) => {
-        if (e.pointerType !== "mouse") return;
-        uzerindeki = -1;
-        goster(kaydirilan);
-      });
+      madde.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") birak(); });
+      madde.addEventListener("focus", () => { if (madde.matches(":focus-visible")) goster(uzerindeki = i); });
+      madde.addEventListener("blur", birak);
     });
   }
 
@@ -78,10 +77,9 @@
   }
 
   /* ---------- 3. Üst menüdeki logo ---------- */
-  const logo = document.querySelector(".logo-dugme");
-  logo?.addEventListener("click", () => {
-    const acik = logo.getAttribute("aria-expanded") !== "true";
-    logo.setAttribute("aria-expanded", acik);
-    logo.setAttribute("aria-label", `Profcu Punta Makine: logo yazısını ${acik ? "gizle" : "göster"}`);
+  // Durumu ekran okuyucuya aria-expanded bildirir; adı hep "PROFCU" kalır
+  document.addEventListener("click", (e) => {
+    const logo = e.target.closest(".logo-dugme");
+    logo?.setAttribute("aria-expanded", logo.getAttribute("aria-expanded") !== "true");
   });
 })();

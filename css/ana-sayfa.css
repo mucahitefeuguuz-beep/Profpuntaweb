@@ -14,6 +14,11 @@
   --baslik-hero: clamp(2.125rem, 0.9rem + 3.9vw, 5.25rem);
   --baslik-2: clamp(1.875rem, 1.2rem + 2.6vw, 3.5rem);
   --egri: cubic-bezier(0.2, 0.7, 0.2, 1);
+  /* Koyu mimari: üst menü ve hero */
+  --header-zemin: #0B0B0D;
+  --header-cizgi: #2B2C30;
+  --antrasit: #181B20;
+  --bordo-mat: #5A141E;
   background: var(--beyaz);
 }
 @media (min-width: 900px) { .ana-sayfa { --header-yukseklik: 92px; } }
@@ -21,24 +26,34 @@
 /* Galeri dili: büyük ama ince başlık */
 .ana-sayfa h1, .ana-sayfa h2 { font-weight: 500; letter-spacing: -0.035em; }
 .ana-sayfa h3 { font-weight: 600; }
-.ana-sayfa .header :focus-visible,
 .ana-sayfa .mobil-bar :focus-visible { outline-color: var(--siyah); }
 
-/* ---------- 2. Header: beyaz; logo ve menü solda yan yana, sağ üstte küçük gri satır ---------- */
+/* ---------- 2. Header: hero'nun içinde, görselin üstünde (components/ResponsiveHeroBanner.tsx) ----------
+   En üstte şeffaftır; yazılar okunsun diye arkasında yukarıdan inen koyu bir geçiş vardır. Sayfa kayınca (.kucuk)
+   veya telefonda menü açılınca düz koyu olur. JavaScript yoksa hep düz koyudur. Bulanıklık ve yuvarlak kapsül yok.
+   Linklerin zemini yoktur: açık gri durur; seçili ve üstüne gelinen link beyaza döner, altında ince bordo çizgi açılır.
+   Bordo (#5A141E) siyah zeminde soluk kalır (kontrast 1.45:1), bu yüzden durumu asıl yazının rengi anlatır. */
 .ana-sayfa .header,
 .ana-sayfa .header.kucuk {
+  position: fixed;
+  inset: 0 0 auto;
   margin-bottom: 0;
-  background: var(--beyaz);
-  color: var(--siyah);
-  border-bottom-color: transparent;
+  background: linear-gradient(rgb(11 11 13 / 0.72), rgb(11 11 13 / 0)) border-box no-repeat var(--header-zemin);
+  color: var(--beyaz);
+  border-bottom-color: var(--header-cizgi);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
+  transition: background-color 300ms ease, border-color 300ms ease;
 }
-.ana-sayfa .header.kucuk { border-bottom-color: var(--cizgi-acik); }
-.ana-sayfa .header { transition: border-color var(--gecis); }
+.js .ana-sayfa .header:not(.kucuk) { background-color: rgb(11 11 13 / 0); border-bottom-color: transparent; }
+.js .ana-sayfa.menu-acik .header { background-color: var(--header-zemin); border-bottom-color: var(--header-cizgi); }
+.ana-sayfa .header :focus-visible { outline-color: var(--beyaz); }
 .ana-sayfa .menu a:not(.btn) { font-family: var(--font-metin); font-weight: 400; }
-.ana-sayfa .menu-btn[aria-expanded="true"] span::before,
-.ana-sayfa .menu-btn[aria-expanded="true"] span::after { background: var(--siyah); }
+.ana-sayfa .menu li a { color: #C4C6CB; transition: color 260ms ease; }
+.ana-sayfa .menu li a:is(:hover, :focus-visible, [aria-current]) { color: var(--beyaz); }
+.ana-sayfa .hero .menu .btn { gap: 0.5rem; border-radius: 0; background: var(--bordo-mat); color: var(--beyaz); }
+.ana-sayfa .hero .menu .btn:hover { background: var(--bordo); }
+.ana-sayfa .hero .btn svg { flex-shrink: 0; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: square; }
 /* Logo düğmesi: yazı sağdan sola kapanıp simgenin arkasına kayar. Düğme hep tam logo genişliğinde kalır,
    bu yüzden menü linkleri oynamaz. --kesim: simge ile yazının arasındaki boşluğun ortası (720 pikselde 123). */
 .logo-dugme { --kesim: 17.1%; --katlanma: 500ms cubic-bezier(0.22, 1, 0.36, 1); position: relative; padding: 0; border: 0; background: none; cursor: pointer; }
@@ -52,71 +67,54 @@
   .logo-dugme[aria-expanded="true"]:hover .logo-yazi img { opacity: 0.7; translate: -3px 0; }
   .logo-dugme[aria-expanded="false"]:hover .logo-simge { opacity: 0.7; }
 }
-/* Açılış: logo maskenin içinde aşağıdan yerine oturur. Üstüne gelince veya klavyeyle seçilince alttaki bordo çizgi
-   soldan açılır; logo katlıysa çizgi yalnızca simge kadardır. */
-.logo-dugme { --logo-gecis: 550ms cubic-bezier(0.22, 1, 0.36, 1); --cizgi-boy: 1; }
-.logo-dugme[aria-expanded="false"] { --cizgi-boy: 0.171; }
+/* Açılış: logo maskenin içinde aşağıdan yerine oturur */
+.logo-dugme { --logo-gecis: 550ms cubic-bezier(0.22, 1, 0.36, 1); }
 .logo-maske { display: block; overflow: hidden; }
 .logo-ic { position: relative; display: block; }
-.logo-dugme::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 -6px;
-  height: 2px;
-  background: #5A141E;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform var(--logo-gecis);
-}
 .logo-dugme:focus-visible { outline-offset: 7px; }
-.logo-dugme:focus-visible::after { transform: scaleX(var(--cizgi-boy)); }
-@media (hover: hover) and (pointer: fine) { .logo-dugme:hover::after { transform: scaleX(var(--cizgi-boy)); } }
 @media (prefers-reduced-motion: no-preference) { .logo-ic { animation: logo-giris var(--logo-gecis) both; } }
 @keyframes logo-giris { from { opacity: 0; transform: translateY(40%); } }
 .header-kisa a { display: inline-flex; align-items: center; gap: 0.375rem; }
 .header-kisa svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
 
 @media (max-width: 899.98px) {
-  .ana-sayfa .menu { background: var(--beyaz); }
-  .ana-sayfa .menu li { border-bottom-color: var(--cizgi-acik); }
+  .ana-sayfa .menu { background: var(--antrasit); }
+  .ana-sayfa .menu li { border-bottom-color: var(--header-cizgi); }
+  .ana-sayfa .menu li:has([aria-current]) { border-bottom: 2px solid var(--bordo-mat); }
+  .ana-sayfa .menu li a[aria-current] { padding-left: 0; box-shadow: none; }
   .ana-sayfa .header-kisa { display: grid; margin-top: var(--bosluk-3); }
-  .ana-sayfa .header-kisa a:not(.btn) { display: flex; min-height: var(--dokunma); padding: 0; color: var(--metin-ikincil); font-size: var(--yazi-normal); }
+  .ana-sayfa .header-kisa a:not(.btn) { display: flex; min-height: var(--dokunma); padding: 0; color: var(--metin-koyu-zemin); font-size: var(--yazi-normal); }
 }
 @media (min-width: 900px) {
-  .ana-sayfa .header-ic { position: relative; justify-content: flex-start; align-items: flex-end; gap: var(--bosluk-4); padding-bottom: 1rem; }
   .ana-sayfa .header.kucuk .header-ic { min-height: var(--header-yukseklik); }
   .ana-sayfa .header .logo img,
   .ana-sayfa .header.kucuk .logo img { height: 40px; transform: none; }
-  .ana-sayfa .menu { flex: 1; gap: var(--bosluk-4); }
-  .ana-sayfa .menu ul { gap: clamp(1.25rem, 2vw, 2rem); }
-  .ana-sayfa .menu li a { padding: 0.375rem 0; font-size: 1.0625rem; }
-  .ana-sayfa .menu li a::after { background: var(--siyah); }
-  .ana-sayfa .menu a[aria-current]::after { background: var(--bordo); }
-  .ana-sayfa .menu .btn { min-height: 40px; margin-left: auto; padding: 0.5rem 1.25rem; }
-  .header-kisa { position: absolute; top: 0.375rem; right: var(--kenar); display: flex; gap: var(--bosluk-3); }
-  .ana-sayfa .header-kisa a:not(.btn) { display: inline-flex; min-height: 24px; padding: 0; color: var(--metin-ikincil); font-size: 0.8125rem; }
-  .ana-sayfa .header-kisa a::after { display: none; }
-  .ana-sayfa .header-kisa a:hover { color: var(--siyah); }
-  .header-kisa svg { width: 15px; height: 15px; }
+  /* Logo solda, linkler sayfanın ortasında (hero yazısıyla aynı eksen), Teklif Al tek başına sağda */
+  .ana-sayfa .header-ic { position: relative; }
+  .ana-sayfa .menu ul { position: absolute; inset: 0; width: fit-content; margin: auto; gap: clamp(0rem, 2.2vw - 1.25rem, 1rem); }
+  .ana-sayfa .menu li a { display: flex; align-items: center; min-height: 44px; padding: 0 0.75rem; font-size: 1.0625rem; }
+  .ana-sayfa .menu li a::after { inset: auto 0.75rem 5px; height: 2px; background: var(--bordo-mat); }
+  .ana-sayfa .hero .menu .btn { min-height: 40px; padding: 0.5rem 1.125rem; }
+  .header-kisa { display: none; }
 }
 /* Kaydırınca header 12 px incelir, logo 0.9'a iner (.kucuk sınıfını js/main.js verir). Yükseklik değişmez: alt kenar
    clip-path ile kapanır, içerik transform ile kayar; bu yüzden sayfa ve sticky bölümler hiç oynamaz (CLS 0). */
 @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
-  .ana-sayfa .header { --incelme: 550ms cubic-bezier(0.22, 1, 0.36, 1); clip-path: inset(0 0 0 0); transition: clip-path var(--incelme); }
+  .ana-sayfa .header { --incelme: 550ms cubic-bezier(0.22, 1, 0.36, 1); clip-path: inset(0 0 0 0); transition: clip-path var(--incelme), background-color 300ms ease; }
   .ana-sayfa .header.kucuk { clip-path: inset(0 0 12px 0); border-bottom-color: transparent; }
   .ana-sayfa .header::after {
     content: "";
     position: absolute;
     inset: auto 0 -1px;
     height: 1px;
-    background: var(--cizgi-acik);
+    background: var(--header-cizgi);
     opacity: 0;
     transition: transform var(--incelme), opacity var(--incelme);
   }
   .ana-sayfa .header.kucuk::after { opacity: 1; transform: translateY(-12px); }
   .ana-sayfa .header-ic { transition: transform var(--incelme); }
-  .ana-sayfa .header.kucuk .header-ic { transform: translateY(-4px); }
-  .logo-dugme { transform-origin: 0 100%; transition: transform var(--logo-gecis); }
+  .ana-sayfa .header.kucuk .header-ic { transform: translateY(-6px); }
+  .logo-dugme { transform-origin: 0 50%; transition: transform var(--logo-gecis); }
   .header.kucuk .logo-dugme { transform: scale(0.9); }
 }
 
@@ -137,58 +135,66 @@
 }
 
 /* ---------- 4. Hero ----------
-   Fotoğraf veya video header'ın hemen altında tam genişlikte; yazı sol altta.
-   Geniş ekranda sahne sabit kalırken kaydırmayla küçülür ve çevresinde beyaz galeri görünür.
+   Menü, fotoğraf veya video ve yazı tek section içinde (components/ResponsiveHeroBanner.tsx). Fotoğraf sayfanın en
+   üstünden başlar, menü onun üstünde durur; yazının üst boşluğunda menünün yüksekliği hesaba katılır.
+   Kaydırınca sahne yerinde kalır, görsel hafifçe büyüyüp koyulaşır ve alttaki bölüm perde gibi üstüne biner.
    Hiçbir üst kapsayıcıda overflow: hidden yok (sticky bozulur); kırpma sahnenin içinde yapılır. */
-.hero { position: relative; }
+.hero { position: relative; --sahne: calc(100vh - var(--mobil-bar)); }
+@supports (height: 100svh) { .hero { --sahne: calc(100svh - var(--mobil-bar)); } }
+@media (min-width: 900px) { .hero { --sahne: 100vh; } @supports (height: 100svh) { .hero { --sahne: 100svh; } } }
 .hero-sahne {
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  min-height: calc(100vh - var(--header-yukseklik) - var(--mobil-bar));
-  min-height: calc(100svh - var(--header-yukseklik) - var(--mobil-bar));
+  justify-content: center;
+  min-height: var(--sahne);
   overflow: hidden;
+  outline: none; /* "İçeriğe geç" hedefi; kendisi tıklanmaz */
   background: var(--siyah);
   color: var(--beyaz);
 }
-.hero-medya { position: absolute; inset: 0; transform-origin: 70% 50%; }
+.hero-medya { position: absolute; inset: 0; }
+.hero-medya, .hero-video { transform-origin: 70% 50%; }
 .hero-medya img, .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
 .hero-video { opacity: 0; transition: opacity 500ms ease; }
 .hero-video[data-basladi] { opacity: 1; }
-/* Karartma hafiftir ve yalnızca yazı bloğunun arkasındadır: görsel zaten koyu, metal katmanlar yazının altında da seçilir.
-   Daha parlak bir görsel veya video konursa kontrast yeniden ölçülmeli (en az 4.5:1).
-   Sol pay: ekran daraldıkça yazı kenara yapışmasın diye --kenar'dan geniştir; 1500 px üstünde logonun hizasına oturur. */
-.hero-metin {
-  --pay: calc(clamp(1.25rem, 5vw, 4.5rem) - max(0px, (100% - var(--genislik) - 2 * var(--kenar)) / 2));
-  position: relative;
-  isolation: isolate;
-  padding: var(--bosluk-6) max(var(--kenar), var(--pay)) var(--bosluk-4);
-}
-.hero-metin::before {
-  content: "";
-  position: absolute;
-  inset: -1.5rem calc(50% - 50vw) 0;
-  z-index: -1;
-  background: linear-gradient(transparent, rgb(14 14 14 / 0.54) 5rem, rgb(14 14 14 / 0.72));
-}
-.hero h1 { font-size: var(--baslik-hero); line-height: 1.02; }
+/* Koyu geçiş görselin tamamını kaplar, alta doğru koyulaşır; metal katmanlar yazının arkasında seçilir.
+   Daha parlak bir görsel veya video konursa kontrast yeniden ölçülmeli (en az 4.5:1). */
+.hero-perde { position: absolute; inset: 0; background: linear-gradient(rgb(11 11 13 / 0.15), rgb(11 11 13 / 0.58) 38%, rgb(11 11 13 / 0.76)); pointer-events: none; }
+.hero-karartma { position: absolute; inset: 0; background: var(--header-zemin); opacity: 0; pointer-events: none; } /* kaydırdıkça artar: Hero.jsx */
+.hero-metin { position: relative; padding-block: calc(var(--header-yukseklik) + var(--bosluk-3)) var(--bosluk-5); text-align: center; }
+.hero-rozet { display: inline-flex; align-items: center; gap: 0.75rem; margin-bottom: var(--bosluk-3); padding: 0.375rem 0.875rem 0.375rem 0.375rem; border: 1px solid rgb(255 255 255 / 0.2); background: rgb(11 11 13 / 0.6); font-size: var(--yazi-kucuk); line-height: 1.4; text-align: left; }
+.hero-rozet span { flex-shrink: 0; padding: 0.25rem 0.625rem; background: var(--bordo-mat); font-weight: 600; }
+.hero h1 { font-size: var(--baslik-hero); line-height: 1.05; }
 .hero h1 span { display: block; }
-.hero p { max-width: 44rem; text-wrap: balance; margin-top: var(--bosluk-3); color: var(--beyaz); font-size: var(--yazi-buyuk); }
-.hero .btn-grup { flex-flow: row wrap; margin-top: var(--bosluk-3); }
-.hero .btn { min-height: 52px; }
-@media (max-width: 519.98px) { .hero .btn { flex: 1 1 auto; padding-inline: 1rem; } }
+.hero p { max-width: 42rem; margin: var(--bosluk-3) auto 0; color: #E5E7EB; font-size: var(--yazi-buyuk); text-wrap: balance; }
+.hero-metin .btn-grup { flex-flow: row wrap; justify-content: center; margin-top: var(--bosluk-4); }
+.hero-metin .btn { gap: 0.625rem; min-height: 52px; border-radius: 0; }
+.ana-sayfa .hero-metin .btn-ana { background: var(--bordo-mat); color: var(--beyaz); }
+.ana-sayfa .hero-metin .btn-ana:hover { background: var(--bordo); }
+.hero .btn-cizgi { border-color: rgb(255 255 255 / 0.5); }
+@media (max-width: 519.98px) { .hero-metin .btn { flex: 1 1 auto; padding-inline: 1rem; } }
+
+/* Açılış: rozet, başlık, açıklama ve düğmeler sırayla yukarı kayarak belirir. Hareket azaltmada hepsi baştan yerindedir. */
+@media (prefers-reduced-motion: no-preference) {
+  .animate-fade-slide-in-1, .animate-fade-slide-in-2, .animate-fade-slide-in-3, .animate-fade-slide-in-4 { animation: fade-slide-in 700ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .animate-fade-slide-in-1 { animation-delay: 80ms; }
+  .animate-fade-slide-in-2 { animation-delay: 180ms; }
+  .animate-fade-slide-in-3 { animation-delay: 280ms; }
+  .animate-fade-slide-in-4 { animation-delay: 380ms; }
+}
+@keyframes fade-slide-in { from { opacity: 0; transform: translateY(24px); } }
 
 .hero-dur {
   position: absolute;
-  top: var(--bosluk-2);
+  top: calc(var(--header-yukseklik) + var(--bosluk-2));
   right: var(--kenar);
   display: grid;
   place-items: center;
   width: 44px;
   height: 44px;
+  z-index: 1;
   border: 1px solid var(--beyaz);
-  border-radius: 50%;
   background: rgb(14 14 14 / 0.6);
   color: var(--beyaz);
   cursor: pointer;
@@ -196,26 +202,26 @@
 .hero-dur svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 @media (min-width: 900px) {
-  .hero-sahne { min-height: calc(100vh - var(--header-yukseklik)); min-height: calc(100svh - var(--header-yukseklik)); }
   .hero-medya img, .hero-video { object-position: 100% 40%; }
-  /* Sağdaki metal katmanlar parlak kalsın: karartma başlığın bittiği yerden sonra söner */
-  .hero-metin::before { -webkit-mask-image: linear-gradient(90deg, #000 66%, transparent 88%); mask-image: linear-gradient(90deg, #000 66%, transparent 88%); }
-  .hero-metin { padding-bottom: var(--bosluk-5); }
 }
-@media (min-width: 900px) and (max-width: 1279.98px) {
-  .hero-metin::before { -webkit-mask-image: linear-gradient(90deg, #000 78%, transparent); mask-image: linear-gradient(90deg, #000 78%, transparent); }
-}
-/* Sorgu, vitrin-kaynak/src/kancalar.js içindeki HAREKETLI ile aynı olmalı */
-@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
-  .js .hero { height: calc(160vh - var(--header-yukseklik)); }
-  .js .hero-sahne { position: sticky; top: var(--header-yukseklik); transform-origin: 50% 60%; }
+/* Perde: sahne ekranın üstüne yapışır, sonraki bölüm (.vitrin-perde) onun üstüne biner.
+   ::after yapışma mesafesini verir, eksi boşluk perdeyi yine sahnenin hemen altından başlatır: sayfa uzamaz, kaymaz.
+   Katmanlar: sahne 10, perde 20, menü 50. .hero'ya z-index veya transform verilmez, yoksa menü perdenin altında kalır.
+   Sorgu, vitrin-kaynak/src/kancalar.js içindeki PERDE ile aynı olmalı. */
+@media (min-height: 34em) and (prefers-reduced-motion: no-preference) {
+  .js .hero:has(+ .vitrin-perde) { margin-bottom: calc(-1 * var(--sahne)); }
+  .js .hero:has(+ .vitrin-perde)::after { content: ""; display: block; height: var(--sahne); }
+  .js .hero-sahne { position: sticky; top: 0; z-index: 10; }
+  .js .vitrin-perde { min-height: 100vh; }
 }
 
-/* ---------- 5. Makine dizisi: beyaz duvar, açık gri zemin ----------
+/* ---------- 5. Makine dizisi: koyu başlık bandı, beyaz duvar, açık gri zemin ----------
+   Bölümün zemini ve üst çizgisi hero'nun üstüne binen perdedir. Makine sahnesi beyaz kalır: fotoğrafların zemini beyaz.
    Geniş ekranda makineler kaydırdıkça yan yana gelir. 900 px altında yalnızca başlık görünür;
    makineler hemen alttaki satırlarda fotoğraflarıyla durur (aynı liste iki kez uzamaz). */
-.dizi-ust { padding-block: var(--bosluk-6) var(--bosluk-3); }
-.dizi-ust p { max-width: 34rem; margin-top: var(--bosluk-2); color: var(--metin-ikincil); font-size: var(--yazi-buyuk); }
+.vitrin-perde { position: relative; z-index: 20; border-top: 1px solid var(--bordo-mat); background: var(--header-zemin); }
+.dizi-ust { padding-block: var(--bosluk-6) var(--bosluk-4); color: var(--beyaz); }
+.dizi-ust p { max-width: 34rem; margin-top: var(--bosluk-2); color: var(--metin-koyu-zemin); font-size: var(--yazi-buyuk); }
 .dizi-salon { display: none; }
 
 @media (min-width: 900px) {
@@ -255,7 +261,8 @@
 /* Hareket azaltmada sahne sabitlenmez; makineler bir arada, normal akışta durur */
 @media (min-width: 900px) { .dizi-sabit { display: grid; grid-template-rows: auto clamp(22rem, 62vh, 40rem); } }
 @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
-  .js .dizi { height: calc(100vh + var(--adet) * 42vh); }
+  /* Üst boşluk menünün arkasında kalır: perde sahneyi tam kapattığı anda vitrin de yerine oturur */
+  .js .dizi { height: calc(100vh + var(--adet) * 42vh); padding-top: var(--header-yukseklik); }
   .js .dizi-sabit {
     position: sticky;
     top: var(--header-yukseklik);
@@ -266,7 +273,7 @@
 }
 
 /* ---------- 6. Satır listesi ve önizleme ---------- */
-.modeller { padding-block: var(--bosluk-3) var(--bolum); }
+.modeller { padding-block: var(--bosluk-3) var(--bolum); background: var(--beyaz); }
 .satir-alan { position: relative; --pencere: clamp(19rem, 32vw, 28rem); }
 .satirlar { border-top: 1px solid var(--siyah); }
 .satirlar li { border-bottom: 1px solid var(--cizgi-acik); }
@@ -354,18 +361,30 @@
 /* 7a. Neden Profcu Punta: maddeler + tek büyük vitrin (siyah çerçeve, içinde açık gri panel; önizlemeyle aynı dil) */
 .neden { display: grid; gap: var(--bosluk-4); }
 .neden .bolum-baslik { margin-bottom: var(--bosluk-4); }
+/* Satır, metin hizası bozulmadan iki yana --tasma kadar taşar; perde bu alanın içinde kırpılır. Alttaki gri çizgi
+   kenarlık değil zemindir: yalnızca metin genişliğindedir ve perde onu da örter. */
 .maddeler li {
+  --pay: var(--bosluk-4);
+  --tasma: min(var(--kenar), 1.5rem);
   position: relative;
   display: grid;
   grid-template-columns: 40px 1fr;
   column-gap: var(--bosluk-3);
-  padding-block: var(--bosluk-4);
-  border-bottom: 1px solid var(--cizgi-acik);
+  margin-inline: calc(-1 * var(--tasma));
+  padding: var(--pay) var(--tasma) calc(var(--pay) + 1px);
+  overflow: hidden;
+  overflow: clip; /* hidden'dan farkı: metin seçerken satırın içi kaymaz */
+  isolation: isolate;
+  border-radius: 0;
+  background: linear-gradient(var(--cizgi-acik) 0 0) 50% 100% / calc(100% - 2 * var(--tasma)) 1px no-repeat;
 }
+.maddeler li > * { position: relative; z-index: 10; }
+.maddeler li:focus-visible { outline-offset: -3px; }
 .maddeler li::after {
   content: "";
   position: absolute;
-  inset: auto 0 -1px;
+  inset: auto var(--tasma) 0;
+  z-index: 10;
   height: 2px;
   background: var(--bordo);
   transform: scaleX(0);
@@ -380,35 +399,36 @@
 .maddeler h3, .maddeler svg { transition: color 260ms ease; }
 .js .maddeler li:not([data-aktif]) :is(h3, svg) { color: #717277; }
 
-/* Fareyle üstüne gelinen satır siyaha döner. Siyah alan ve üst çizgi ::before'dadır: metin hizası bozulmadan
-   iki yana taşar. Alt çizgi (::after) soldan uzar. Tetikleyici yalnızca soldaki metin satırıdır; vitrinin kendi hover'ı yoktur.
-   Dokunmatikte bu blok hiç çalışmaz; "hareketi azalt" açıkken renk anında değişir (style.css), kayma ve büyüme olmaz. */
+/* Üstüne gelinen veya klavyeyle seçilen satırda koyu perde aşağıdan yukarı süpürür (::before); ayrılınca aynı yoldan iner.
+   Metin rengi, alt çizgi ve başlığın kayması perdeyle aynı sürede ve eğridedir. Fare tetikleyicisi yalnızca soldaki
+   satırdır; vitrinin kendi hover'ı yoktur. Dokunmatikte bu blok hiç çalışmaz; "hareketi azalt" açıkken style.css
+   geçişleri kapatır, perde ve renk anında yerindedir. */
 @media (hover: hover) and (pointer: fine) {
-  .neden { --yumusak: cubic-bezier(0.22, 1, 0.36, 1); --tasma: calc(-1 * min(var(--kenar), 1.5rem)); }
-  .maddeler li { --donus: 650ms var(--yumusak); isolation: isolate; }
+  .maddeler li { --perde: 240ms cubic-bezier(0.22, 1, 0.36, 1); }
   .maddeler li::before {
     content: "";
     position: absolute;
-    inset: -1px var(--tasma);
-    z-index: -1;
-    border-top: 2px solid rgb(90 20 30 / 0);
-    background-color: rgb(11 11 13 / 0);
-    transition: background-color var(--donus), border-color var(--donus);
+    inset: 0;
+    z-index: -1; /* klavye çerçevesi perdenin üstünde kalsın */
+    background: linear-gradient(#181B20, #0B0B0D);
+    transform: translateY(101%);
+    transition: transform var(--perde);
   }
-  .maddeler li::after { transition: transform 550ms var(--yumusak), inset 550ms var(--yumusak), background-color var(--donus); }
-  .maddeler p { transition: color var(--donus); }
-  .maddeler h3 { transition: color var(--donus), transform 550ms var(--yumusak); }
-  .maddeler svg { transition: color var(--donus), stroke var(--donus); }
-  .maddeler circle { transition: fill var(--donus); }
+  .maddeler li::after { transition: transform var(--perde), inset var(--perde), background-color var(--perde); }
+  .maddeler p { transition: color var(--perde); }
+  .maddeler h3 { transition: color var(--perde), transform var(--perde); }
+  .maddeler svg { transition: color var(--perde); }
+  .maddeler circle { transition: fill var(--perde); }
 
-  .maddeler li:hover::before { background-color: #0B0B0D; border-color: #5A141E; }
-  .maddeler li:hover::after { inset-inline: var(--tasma); background-color: #5A141E; transform: scaleX(1); }
-  .ana .maddeler li:hover :is(h3, svg) { color: #FFFFFF; }
-  .maddeler li:hover p { color: #E5E7EB; }
-  .maddeler li:hover circle { fill: var(--bordo-acik); }
+  .maddeler li:is(:hover, :focus-visible)::before { transform: none; }
+  .maddeler li:is(:hover, :focus-visible)::after { inset-inline: 0; background-color: #5A141E; transform: scaleX(1); }
+  .ana .maddeler li:is(:hover, :focus-visible) :is(h3, svg) { color: #FFFFFF; }
+  .maddeler li:is(:hover, :focus-visible) p { color: #E5E7EB; }
+  .maddeler li:is(:hover, :focus-visible) circle { fill: var(--bordo-acik); }
+  .maddeler li:focus-visible { outline: 2px solid var(--beyaz); outline-offset: -8px; }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .maddeler li:hover h3 { transform: translateX(6px); }
+  .maddeler li:is(:hover, :focus-visible) h3 { transform: translateX(6px); }
 }
 
 .neden-vitrin {
@@ -439,8 +459,8 @@
 .neden-panel img[data-aktif] { opacity: 1; transform: none; }
 /* Kare yalnızca soldaki bir metin satırının üstündeyken hafifçe büyür */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .neden .neden-panel img[data-aktif] { transition: opacity 420ms ease, transform 550ms var(--yumusak); }
-  .neden:has(.maddeler li:hover) .neden-panel img[data-aktif] { transform: scale(1.03); }
+  .neden .neden-panel img[data-aktif] { transition: opacity 420ms ease, transform 550ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .neden:has(.maddeler li:is(:hover, :focus-visible)) .neden-panel img[data-aktif] { transform: scale(1.03); }
 }
 .neden-yazi { display: grid; align-items: center; min-height: 2.75rem; font-size: var(--yazi-kucuk); line-height: 1.35; }
 .neden-yazi span { grid-area: 1 / 1; opacity: 0; transition: opacity 300ms ease; }
@@ -459,80 +479,95 @@ html:not(.js) .neden-vitrin { position: relative; top: 0; }
   }
   .neden-yazi { min-height: 3.5rem; font-size: var(--yazi-normal); }
   .maddeler { border-top: 1px solid var(--siyah); }
-  .maddeler li { padding-block: 2.75rem; }
+  .maddeler li { --pay: 2.75rem; }
 }
 
-/* 7b. Uygulama alanları: kart destesi (components/CardStack.tsx). Yelpazenin konumu ve açısı bileşenden gelir,
-   burada ölçü ve görünüm vardır. Öndeki kart siyaha döner; arkadakiler beyazdır, tıklanınca öne gelir. */
-.ana-sayfa { --alan-en: min(30rem, 78vw); --alan-boy: 30.5rem; }
-@media (min-width: 700px) { .ana-sayfa { --alan-boy: 28rem; } }
-
-/* Kenara taşan kartlar ekranda kırpılır, sayfa yana kaymaz */
-.yigin { position: relative; isolation: isolate; overflow: hidden; overflow: clip visible; }
-.yigin-sahne { display: flex; align-items: flex-end; justify-content: center; position: relative; height: calc(var(--yigin-boy) + 3.5rem); }
-.yigin-kart { position: absolute; bottom: 1rem; width: var(--yigin-en); height: var(--yigin-boy); cursor: pointer; user-select: none; -webkit-user-select: none; }
-.yigin-kart[data-aktif] { cursor: grab; }
-.yigin-kart[data-aktif]:active, .yigin-kart[data-aktif]:active a { cursor: grabbing; }
-.yigin-ic { height: 100%; }
-
-/* Noktalar: çizimlerdeki punta noktasıyla aynı dil. Dokunma alanı 44 piksel yüksek */
-.yigin-alt { display: flex; align-items: center; justify-content: center; margin-top: var(--bosluk-3); }
-.yigin-nokta { display: grid; place-items: center; width: 32px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
-.yigin-nokta::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--cizgi-alan); transition: background-color 240ms ease, transform 240ms ease; }
-.yigin-nokta[aria-current]::before { background: var(--bordo); transform: scale(1.4); }
-.yigin-link { display: grid; place-items: center; width: 44px; height: 44px; }
-.yigin-link svg { width: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
-
-/* renderCard verilmezse: fotoğraf, altında koyu geçiş ve başlık */
-.yigin-foto { position: relative; display: flex; align-items: flex-end; height: 100%; overflow: hidden; border-radius: var(--kose); background: var(--siyah); color: var(--beyaz); }
-.yigin-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.yigin-foto div { position: relative; width: 100%; padding: var(--bosluk-5) 1.25rem 1.25rem; background: linear-gradient(transparent, rgb(14 14 14 / 0.8)); }
-
-/* Kartın içi */
-.alan-kart { position: relative; display: flex; flex-direction: column; height: 100%; padding: 1.25rem; border: 1px solid var(--cizgi-acik); border-radius: var(--kose); background: var(--beyaz); }
-.alan-kart > svg { flex: 1 1 0; min-height: 0; width: 100%; margin-bottom: 1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
-.alan-kart .punta { fill: var(--bordo); stroke: none; }
-.alan-kart .punta circle { transform-box: fill-box; transform-origin: center; }
+/* 7b. Uygulama alanları: beş kart yan yana (components/CardStack.tsx). Beş fotoğraf da her zaman tam görünür:
+   kart kartın üstüne binmez, fotoğraf kırpılmaz ve büyüyüp taşmaz. Üstüne gelince yalnızca yazı alanı koyulaşır.
+   1200 px ve üstü: beşi tek sırada. 700-1199 px: iki büyük, üç küçük. Telefon: alt alta, seçilenin ayrıntısı açılır. */
+.yigin { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.alan-kart { position: relative; display: flex; flex-direction: column; height: 100%; background: var(--beyaz); }
+.alan-foto { position: relative; display: block; flex-shrink: 0; width: 100%; aspect-ratio: 16 / 10; padding: 0; border: 0; background: var(--siyah); color: var(--beyaz); cursor: zoom-in; }
+.alan-foto:disabled { cursor: inherit; }
+.alan-foto:focus-visible { outline-color: var(--beyaz); outline-offset: -5px; }
+.alan-foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.alan-foto svg { position: absolute; right: 0.5rem; bottom: 0.5rem; box-sizing: border-box; width: 32px; height: 32px; padding: 7px; background: rgb(11 11 13 / 0.6); fill: none; stroke: currentColor; stroke-width: 2; transition: background-color 240ms ease, opacity 240ms ease; }
+.alan-foto:disabled svg { display: none; }
+.alan-metin { position: relative; isolation: isolate; display: flex; flex: 1; flex-direction: column; padding: 1.125rem 1rem 1rem; overflow: hidden; }
+.alan-kart h3 { font-size: 1.125rem; overflow-wrap: break-word; }
 .alan-kart p { margin-top: 0.25rem; color: var(--metin-ikincil); font-size: 0.9375rem; line-height: 1.5; }
-.alan-ek { margin-top: 0.875rem; padding-top: 0.75rem; border-top: 2px solid var(--cizgi-acik); }
+.alan-ek { display: flex; flex: 1; flex-direction: column; align-items: flex-start; margin-top: 0.875rem; padding-top: 0.75rem; border-top: 1px solid var(--cizgi-acik); }
 .alan-kart .alan-ek p:first-child { margin-top: 0; color: inherit; }
-.alan-kart .alan-deger { font-size: var(--yazi-kucuk); font-variant-numeric: tabular-nums; }
-.alan-kart a { display: inline-block; margin-top: 0.5rem; padding-block: 0.25rem; font-weight: 600; font-size: 0.9375rem; line-height: 1.4; text-decoration-thickness: 1px; text-underline-offset: 5px; }
-.alan-kart a::after { content: ""; position: absolute; inset: 0; } /* öndeki kartın tamamı bağlantıdır */
-.alan-kart a:focus-visible { outline: 0; }
-.alan-kart:has(a:focus-visible) { outline: 3px solid var(--bordo); outline-offset: 3px; }
+.alan-kart .alan-deger { margin-bottom: 0.5rem; font-size: var(--yazi-kucuk); font-variant-numeric: tabular-nums; }
+.alan-kart a { margin-top: auto; padding-block: 0.25rem; font-weight: 600; font-size: 0.9375rem; line-height: 1.4; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 
-/* Fotoğraflı kart: arkadayken çizim, öne gelince fotoğraf. Altı ve üstü maskeyle kartın siyahına karışır, yazı koyu zeminde kalır */
-.alan-kart[data-foto] { isolation: isolate; }
-.alan-foto { position: absolute; inset: 0 0 auto; z-index: -1; height: 58%; overflow: hidden; border-radius: 3px 3px 0 0; opacity: 0; }
-.alan-foto img { width: 100%; height: 100%; object-fit: cover; -webkit-mask-image: linear-gradient(transparent, rgb(0 0 0 / 0.2) 11%, #000 32%, #000 60%, transparent); mask-image: linear-gradient(transparent, rgb(0 0 0 / 0.2) 11%, #000 32%, #000 60%, transparent); }
-.alan-foto span { position: absolute; top: 0.625rem; right: 0.875rem; color: var(--metin-koyu-zemin); font-size: 0.75rem; }
-.yigin-kart[data-aktif] .alan-foto { opacity: 1; }
-.yigin-kart[data-aktif] .alan-kart[data-foto] > svg { opacity: 0; }
-@media (min-width: 700px) { .alan-foto { height: 67%; } } /* 480 piksel genişlikte tam 16:10 */
-
-.yigin-kart[data-aktif] .alan-kart { border-color: var(--siyah); background: var(--siyah); color: var(--beyaz); }
-.yigin-kart[data-aktif] .alan-kart > p, .yigin-kart[data-aktif] .alan-deger { color: var(--metin-koyu-zemin); }
-.yigin-kart[data-aktif] .alan-ek { border-top-color: var(--bordo-acik); }
-.yigin-kart[data-aktif] g[fill] { fill: #303030; }
-.yigin-kart[data-aktif] .punta circle { --bordo: var(--bordo-acik); fill: var(--bordo-acik); }
-@media (hover: hover) and (pointer: fine) {
-  .yigin-kart:not([data-aktif]):hover .alan-kart { border-color: var(--siyah); }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .alan-kart { transition: background-color 320ms ease, color 320ms ease, border-color 320ms ease; }
-  .alan-kart[data-foto] > svg { transition: opacity 240ms ease; }
-  .alan-foto { transition: opacity 480ms ease; }
-  .alan-foto img { transform: scale(1.06); transition: transform 900ms var(--egri); }
-  .yigin-kart[data-aktif] .alan-foto img { transform: none; }
-  /* Öne gelen kartın puntaları sırayla atılır */
-  .yigin-kart[data-aktif] .punta circle { animation: punta-svg 800ms ease-out calc(var(--i, 0) * 45ms + 200ms) both; }
+/* Fare ve klavye: "Neden" satırlarındaki koyu perdenin aynısı yazının arkasından yükselir; fotoğraf olduğu gibi kalır */
+@media (min-width: 700px) and (hover: hover) and (pointer: fine) {
+  .alan-kart { --perde: 240ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .alan-metin::before { content: ""; position: absolute; inset: 0; z-index: -1; border-top: 1px solid #5A141E; background: linear-gradient(#181B20, #0B0B0D); transform: translateY(101%); transition: transform var(--perde); }
+  .alan-metin, .alan-kart p, .alan-ek { transition: color var(--perde), border-color var(--perde); }
+  .alan-foto:not(:focus-visible) svg { opacity: 0; }
+  .alan-kart:hover .alan-foto svg { opacity: 1; }
+  .alan-foto:hover svg { background: var(--bordo-mat); }
+  .alan-kart:is(:hover, :has(:focus-visible)) .alan-metin { color: #FFFFFF; }
+  .alan-kart:is(:hover, :has(:focus-visible)) .alan-metin::before { transform: none; }
+  .alan-kart:is(:hover, :has(:focus-visible)) p { color: #E5E7EB; }
+  .alan-kart:is(:hover, :has(:focus-visible)) .alan-ek { border-top-color: #5A141E; }
+  .alan-kart a:focus-visible { outline-color: var(--beyaz); }
 }
 
-/* JavaScript yoksa deste açılamaz: kartlar yan yana, hepsi okunur ve bağlantıları çalışır */
-html:not(.js) .yigin-sahne { flex-wrap: wrap; gap: var(--bosluk-2); height: auto; }
-html:not(.js) .yigin-kart { position: static; transform: none !important; }
-html:not(.js) .yigin-alt { display: none; }
+@media (min-width: 700px) {
+  .yigin { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .yigin-kart { grid-column: span 2; }
+  .yigin-kart:nth-child(-n + 2) { grid-column: span 3; }
+}
+@media (min-width: 1200px) {
+  .yigin { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .yigin-kart:nth-child(n) { grid-column: auto; }
+}
+
+/* Telefon: kapalı kartta küçük ama tam fotoğraf, ad ve açıklama; açılan kart siyahtır, fotoğrafı kart enindedir.
+   JavaScript yoksa veya js/ana-vitrin.js inmezse kartlar açılamaz: hepsi ayrıntısıyla açık durur. */
+.yigin-ac { padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
+@media (max-width: 699.98px) {
+  .yigin { gap: 0.625rem; }
+  .yigin-kart { scroll-margin-block: calc(var(--header-yukseklik) + 0.75rem) calc(var(--mobil-bar) + 0.75rem); }
+  .js:not(.reactsiz) .yigin-kart[data-aktif] .alan-kart { background: var(--siyah); color: var(--beyaz); }
+  .js:not(.reactsiz) .yigin-kart[data-aktif] p { color: var(--metin-koyu-zemin); }
+  .js:not(.reactsiz) .yigin-kart[data-aktif] .alan-ek { border-top-color: var(--bordo-acik); }
+  .js:not(.reactsiz) .yigin-kart[data-aktif] :focus-visible { outline-color: var(--beyaz); }
+  .js:not(.reactsiz) .yigin-kart:not([data-aktif]) .alan-kart { flex-direction: row; align-items: center; }
+  .js:not(.reactsiz) .yigin-kart:not([data-aktif]) .alan-foto { width: clamp(6.5rem, 36vw, 9rem); }
+  .js:not(.reactsiz) .yigin-kart:not([data-aktif]) .alan-metin { position: static; padding: 0.75rem 0.875rem; }
+  .js:not(.reactsiz) .yigin-kart:not([data-aktif]) h3 { font-size: 1.0625rem; line-height: 1.25; }
+  .js:not(.reactsiz) .yigin-kart:not([data-aktif]) p { font-size: var(--yazi-kucuk); line-height: 1.4; }
+  .js:not(.reactsiz) .yigin-kart:not([data-aktif]) .alan-ek { display: none; }
+  .yigin-ac[aria-expanded="false"]::after { content: ""; position: absolute; inset: 0; } /* kartın tamamı açar */
+}
+@media (max-width: 699.98px) and (prefers-reduced-motion: no-preference) {
+  .js .yigin-kart[data-aktif] .alan-kart { animation: alan-buyu 240ms ease; }
+}
+html:is(:not(.js), .reactsiz) .alan-foto { pointer-events: none; }
+html:is(:not(.js), .reactsiz) .alan-foto svg { display: none; }
+
+/* Büyük görsel penceresi */
+.alan-buyuk { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: clamp(1rem, 4vw, 3.5rem); border: 0; background: var(--header-zemin); color: var(--beyaz); }
+.alan-buyuk[open] { display: grid; place-items: center; }
+.alan-buyuk::backdrop { background: none; }
+.alan-buyuk figure { display: grid; gap: 0.875rem; width: min(100%, 100rem, (100dvh - 10rem) * 1.6); margin: 0; }
+.alan-buyuk img { width: 100%; height: auto; }
+.alan-buyuk figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1.5rem; }
+.alan-buyuk figcaption strong { font-family: var(--font-baslik); font-weight: 600; }
+.alan-buyuk figcaption span { color: var(--metin-koyu-zemin); font-size: var(--yazi-kucuk); }
+.alan-buyuk button { position: absolute; top: 1rem; right: 1rem; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid rgb(255 255 255 / 0.35); background: var(--siyah); color: var(--beyaz); cursor: pointer; }
+.alan-buyuk button:hover { border-color: var(--bordo-mat); background: var(--bordo-mat); }
+.alan-buyuk :focus-visible { outline-color: var(--beyaz); }
+.alan-buyuk svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; }
+html:has(.alan-buyuk[open]) { overflow: hidden; }
+body:has(.alan-buyuk[open]) { padding-right: var(--cubuk, 0); }
+body:has(.alan-buyuk[open]) .header { right: var(--cubuk, 0); }
+@media (prefers-reduced-motion: no-preference) { .alan-buyuk { animation: alan-buyu 240ms ease both; } }
+@keyframes alan-buyu { from { opacity: 0; } }
 
 /* 7c. Çalışma süreci: basamaklı ray. Her adım bir öncekinden --adim kadar içeride başlar.
    --d: dikey parçanın, --y: basamağın (yatay parça) dolu kısmı, 0-1 arası; js/ana-bolumler.js yazar, varsayılan dolu. */

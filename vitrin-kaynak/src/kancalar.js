@@ -15,5 +15,7 @@ export function useMedya(sorgu) {
 
 // css/ana-sayfa.css içindeki sticky kurallarıyla aynı sorgu: ikisi birlikte değişmeli
 export const HAREKETLI = "(min-width: 900px) and (prefers-reduced-motion: no-preference)";
+// Hero perdesi (css 4. bölüm, aynı sorgu). Alçak ekranda kapalıdır: perde, hero'nun düğmeleri görünmeden üstünü örterdi.
+export const PERDE = "(min-height: 34em) and (prefers-reduced-motion: no-preference)";
 export const AZALT = "(prefers-reduced-motion: reduce)";
 export const FARELI = "(min-width: 900px) and (hover: hover) and (pointer: fine)";

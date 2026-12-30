@@ -1,7 +1,7 @@
 // Ana sayfanın React bölümünü derler. Çalıştırma: bu klasörde "npm run build".
 //   1. src/istemci.jsx  → ../js/ana-vitrin.js (tek dosya; hosting'e yalnızca bu gider)
 //   2. Aynı bileşenlerin hazır HTML'i → ../index.html, "ana-vitrin" ve "alan-destesi" işaretleri arasına
-// Kart destesi bileşeni site kökündedir: ../components/CardStack.tsx
+// Kart bileşeni site kökündedir: ../components/CardStack.tsx
 // Başka hiçbir sayfaya dokunmaz.
 import { build } from "esbuild";
 import { readFile, rm, stat, writeFile } from "node:fs/promises";
