@@ -15,25 +15,29 @@
    gorseller   : İlki kartta ve galeride büyük görünür, diğerleri önizleme olur.
                  { yol: "img/dosya.webp", alt: "Görseli anlatan cümle" }
                  Liste boşsa kategorinin çizimi kullanılır.
-   ozellikler  : Değeri birimiyle yazın: "50 kVA", "600 mm". Hangi özelliğin kartta,
+   ozellikler  : Değeri birimiyle yazın: "50 kVA", "600 mm". Bilinmiyorsa "[değer]" (taslak görünür);
+                 bu üründe yoksa null (o satır hiç görünmez). Hangi özelliğin kartta,
                  hangisinin yalnızca detay tablosunda görüneceği URUN_OZELLIKLERI'nde.
    avantajlar  : Detay sayfasındaki avantajlar listesi, her madde bir cümle.
    ========================================================== */
 
 const URUNLER = [
+  // Değerler kullanıcının verdiği bilgiler (29.12.2026). [değer] / [birim]: bilgi gelince yazılır.
+  // null: o özellik bu üründe yok, kartta ve tabloda o satır hiç görünmez (ör. alın kaynağında kol boyu).
   {
     id: "model-1",
-    model: "[Model 1]",
+    model: "PROFCU 60 kVA Dik Punta Kaynak Makinesi",
     kategori: "ayakli",
     onecikan: true,
     aciklama: "[Ürünün kısa tanıtımı: hangi parçalar ve hangi üretim adedi için uygun]",
     gorseller: [
-      { yol: "img/urun1-aci.webp", alt: "Kırmızı kumanda panolu, antrasit gövdeli pnömatik ayaklı punta kaynak makinesi, yandan görünüm" },
+      { yol: "img/urun1-aci.webp", alt: "PROFCU 60 kVA dik punta kaynak makinesi: kırmızı kumanda panosu, antrasit gövde, yandan görünüm" },
     ],
     ozellikler: {
-      guc: "[değer]", calisma: "[değer]", sogutma: "[değer]", kontrol: "[değer]",
-      tip: "[değer]", yontem: "[değer]", kol: "[değer]", kapasite: "[değer]",
-      kuvvet: "[değer]", besleme: "[değer]", hava: "[değer]", agirlik: "[değer]",
+      guc: "60 kVA", calisma: "Pnömatik", sogutma: "Su soğutmalı", kontrol: "[değer]",
+      tip: "Elektronik punta kaynak makinesi", yontem: "Noktasal direnç (punta) kaynağı",
+      kol: "200–1000 mm", kapasite: "100 [birim]", elektrot: "Zirkonyum ve berilyum",
+      besleme: "380 V", hava: "8 bar", agirlik: "255 kg",
     },
     avantajlar: ["[Avantaj 1]", "[Avantaj 2]", "[Avantaj 3]"],
   },
@@ -47,11 +51,11 @@ const URUNLER = [
       { yol: "img/urun2-aci.webp", alt: "PROFCU dik tip, tek kafalı pnömatik punta kaynak makinesi, yandan görünüm" },
       { yol: "img/urun2-on.webp", alt: "PROFCU dik tip, tek kafalı pnömatik punta kaynak makinesi, önden görünüm" },
     ],
-    // Kullanıcının verdiği bilgiler (29.12.2026). Boş kalanlar [değer]: bilgi gelince yazılır.
     ozellikler: {
-      guc: "30 kVA", calisma: "Pnömatik", sogutma: "Su soğutmalı", kontrol: "Dijital",
+      guc: "45 kVA", calisma: "Pnömatik", sogutma: "Su soğutmalı", kontrol: "Dijital",
       tip: "Elektronik punta kaynak makinesi", yontem: "Noktasal direnç (punta) kaynağı",
-      kol: "[değer]", kapasite: "[değer]", kuvvet: "[değer]", besleme: "[değer]", hava: "[değer]", agirlik: "[değer]",
+      kol: "250 mm", kapasite: "100 [birim]", elektrot: "Zirkonyum ve berilyum",
+      besleme: "380 V", hava: "8 bar", agirlik: "250 kg",
     },
     avantajlar: [
       "Elektrot baskısı hava pistonuyla kontrollü olarak sağlanır.",
@@ -69,34 +73,35 @@ const URUNLER = [
       { yol: "img/urun3-aci.webp", alt: "PROFCU çift pistonlu alın punta kaynak makinesi: iki dikey ve bir yatay silindir, yandan görünüm" },
       { yol: "img/urun3-on.webp", alt: "PROFCU çift pistonlu alın punta kaynak makinesi: iki dikey silindir ve bakır çeneler, önden görünüm" },
     ],
-    // Kullanıcının verdiği bilgiler (29.12.2026; güç kullanıcının onayıyla 80 kVA). Boş kalanlar [değer].
     ozellikler: {
-      guc: "80 kVA", calisma: "Çoklu pnömatik", sogutma: "Su soğutmalı", kontrol: "Mikroişlemcili",
+      guc: "60 kVA", calisma: "Çoklu pnömatik", sogutma: "Su soğutmalı", kontrol: "Tristör kontrollü",
       tip: "Pnömatik alın punta kaynak makinesi", yontem: "Alın kaynağı (uç uca)",
-      kol: "[değer]", kapasite: "[değer]", kuvvet: "[değer]", besleme: "[değer]", hava: "[değer]", agirlik: "[değer]",
+      kol: null, kapasite: "100 [birim]", elektrot: "Zirkonyum ve berilyum",
+      besleme: "380 V", hava: "6–8 bar", agirlik: "250 kg",
     },
     avantajlar: [
       "Parçalar 2 dikey silindirle sabitlenir, 1 yatay silindirle birbirine bastırılır.",
       "Bakır çeneler ve kablo sistemi su ile soğutulur.",
-      "Kaynak, dijital mikroişlemcili / elektronik kontrol panelinden yönetilir.",
+      "Kaynak, mikroişlemcili ve tristör kontrollü panelden yönetilir.",
     ],
   },
   {
     id: "model-4",
-    model: "[Model 4]",
+    model: "PROFCU Özel Izgara Kaynak Makinesi",
     kategori: "ayakli",
     onecikan: true,
     aciklama: "[Ürünün kısa tanıtımı: hangi parçalar ve hangi üretim adedi için uygun]",
     gorseller: [
-      { yol: "img/urun4-aci.webp", alt: "Beş elektrot kafalı, çelik çerçeve gövdeli punta kaynak makinesi, yandan görünüm" },
-      { yol: "img/urun4-on.webp", alt: "Beş elektrot kafalı, çelik çerçeve gövdeli punta kaynak makinesi, önden görünüm" },
+      { yol: "img/urun4-aci.webp", alt: "PROFCU özel ızgara kaynak makinesi: beş elektrot kafalı, çelik çerçeve gövde, yandan görünüm" },
+      { yol: "img/urun4-on.webp", alt: "PROFCU özel ızgara kaynak makinesi: beş elektrot kafalı, çelik çerçeve gövde, önden görünüm" },
     ],
     ozellikler: {
-      guc: "[değer]", calisma: "[değer]", sogutma: "[değer]", kontrol: "[değer]",
-      tip: "[değer]", yontem: "[değer]", kol: "[değer]", kapasite: "[değer]",
-      kuvvet: "[değer]", besleme: "[değer]", hava: "[değer]", agirlik: "[değer]",
+      guc: "120 kVA", calisma: "Pnömatik", sogutma: "Su soğutmalı", kontrol: "Dijital, tristör kontrollü",
+      tip: "Özel üretim", yontem: "DC kaynak",
+      kol: "Özel", kapasite: "100 [birim]", elektrot: "Zirkonyum ve berilyum",
+      besleme: "[değer]", hava: "[değer]", agirlik: "450 kg",
     },
-    avantajlar: ["[Avantaj 1]", "[Avantaj 2]", "[Avantaj 3]"],
+    avantajlar: ["Kaynak, dijital mikroişlemcili ve tristör kontrollü panelden yönetilir.", "[Avantaj 2]", "[Avantaj 3]"],
   },
   {
     id: "model-5",
@@ -108,17 +113,18 @@ const URUNLER = [
       // Orijinali img/orijinal/profcu_ayakli_punta_beyaz_zemin.jpg (1600×1600)
       { yol: "img/urun5-aci.webp", alt: "Kırmızı gövdeli PROFCU pedallı punta kaynak makinesi: uzun kollar ve ayak pedalı, yandan görünüm" },
     ],
-    // Kullanıcının verdiği bilgiler (29.12.2026; güç kullanıcının onayıyla 30 kVA). Boş kalanlar [değer].
     ozellikler: {
-      guc: "30 kVA", calisma: "Ayak pedalı", sogutma: "Su soğutmalı", kontrol: "Dijital",
+      guc: "10 / 20 / 30 kVA", calisma: "Ayak pedalı", sogutma: "Su soğutmalı", kontrol: "Dijital, 5 kademeli",
       tip: "Mekanik / pedallı punta kaynak makinesi", yontem: "Noktasal direnç (punta) kaynağı",
-      kol: "[değer]", kapasite: "[değer]", kuvvet: "[değer]", besleme: "[değer]", hava: "Gerekmez (pnömatik yok)", agirlik: "[değer]",
+      kol: "450–1000 mm", kapasite: "100 [birim]", elektrot: "Zirkonyum, ayak basmalı",
+      besleme: "380 V", hava: "Gerekmez; isteğe göre pnömatik yapılır", agirlik: "180 kg",
     },
     avantajlar: [
       "Elektrot baskısı operatörün ayak pedalıyla mekanik olarak sağlanır; basınçlı hava gerekmez.",
+      "İsteğe göre pnömatik baskılı olarak da yapılır.",
       "Kollar ve elektrot tutucular su ile soğutulur; yoğun kullanımda aşırı ısınmayı önler.",
       "Uzun erişimli pirinç/bakır alaşımlı kaynak kolları ve değiştirilebilir bakır elektrot uçları.",
-      "Zaman ve akım, sağ yan paneldeki dijital / elektronik kontrol ünitesinden ayarlanır.",
+      "Kaynak, sağ yan paneldeki 5 kademeli dijital mikroişlemcili kontrol ünitesinden ayarlanır.",
     ],
   },
   /* Fotoğrafı ve bilgisi henüz olmayan model. Göstermek için bu yorumun başındaki ve sonundaki işaretleri silin.
@@ -133,7 +139,7 @@ const URUNLER = [
     ozellikler: {
       guc: "[değer]", calisma: "[değer]", sogutma: "[değer]", kontrol: "[değer]",
       tip: "[değer]", yontem: "[değer]", kol: "[değer]", kapasite: "[değer]",
-      kuvvet: "[değer]", besleme: "[değer]", hava: "[değer]", agirlik: "[değer]",
+      elektrot: "[değer]", besleme: "[değer]", hava: "[değer]", agirlik: "[değer]",
     },
     avantajlar: ["[Avantaj 1]", "[Avantaj 2]", "[Avantaj 3]"],
   },
@@ -161,7 +167,7 @@ const URUN_OZELLIKLERI = [
   { kod: "yontem", ad: "Kaynak yöntemi" },
   { kod: "kol", ad: "Kol boyu" },
   { kod: "kapasite", ad: "Kaynak kapasitesi" },
-  { kod: "kuvvet", ad: "Elektrot kuvveti" },
+  { kod: "elektrot", ad: "Elektrot malzemesi" },
   { kod: "besleme", ad: "Besleme gerilimi" },
   { kod: "hava", ad: "Çalışma hava basıncı" },
   { kod: "agirlik", ad: "Ağırlık" },

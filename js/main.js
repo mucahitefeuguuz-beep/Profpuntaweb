@@ -185,7 +185,7 @@ function gorselYerlestir(img, gorsel) {
 
 // Teknik değerleri <dl> içine "etiket / değer" çiftleri olarak yazar (kartta ve detayda 2×2 ızgara)
 function degerleriYaz(dl, urun, ozellikler) {
-  ozellikler.forEach((oz) => {
+  ozellikler.filter((oz) => ozellikVar(urun, oz.kod)).forEach((oz) => {
     const satir = document.createElement("div");
     const dt = document.createElement("dt");
     const dd = document.createElement("dd");
@@ -196,6 +196,10 @@ function degerleriYaz(dl, urun, ozellikler) {
   });
 }
 
+// Değer null ise o özellik bu üründe yoktur: satır hiç yazılmaz (boşsa "[değer]" taslağı görünür)
+function ozellikVar(urun, kod) {
+  return !(urun.ozellikler && urun.ozellikler[kod] === null);
+}
 function ozellikDegeri(urun, kod) {
   return (urun.ozellikler && urun.ozellikler[kod]) || "[değer]";
 }
@@ -369,7 +373,7 @@ function urunDetayiniKur(alan) {
   // Öne çıkan değerler ve tam teknik tablo
   degerleriYaz(alan.querySelector(".detay-degerler"), urun, URUN_OZELLIKLERI.filter((oz) => oz.kartta));
   const govde = alan.querySelector(".teknik-tablo tbody");
-  URUN_OZELLIKLERI.forEach((oz) => {
+  URUN_OZELLIKLERI.filter((oz) => ozellikVar(urun, oz.kod)).forEach((oz) => {
     const tr = document.createElement("tr");
     const th = document.createElement("th");
     const td = document.createElement("td");
