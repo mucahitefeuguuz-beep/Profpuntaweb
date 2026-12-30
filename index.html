@@ -12,29 +12,36 @@
   <meta property="og:title" content="Profcu Punta | Ayaklı Punta Kaynak Makineleri">
   <meta property="og:description" content="Profcu Punta, sanayi için ayaklı punta kaynak makineleri üretir. Parçanıza uygun makine için teklif alın.">
   <meta name="twitter:card" content="summary">
-  <meta name="theme-color" content="#0E0E0E">
+  <meta name="theme-color" content="#FFFFFF">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-  <!-- Giriş görseli ilk ekranda: tarayıcı erken indirsin (1100 px altında elektrot kırpımı) -->
-  <link rel="preload" as="image" href="img/giris-k.webp" media="(max-width: 1099.98px)" fetchpriority="high">
-  <link rel="preload" as="image" href="img/giris.webp" media="(min-width: 1100px)" fetchpriority="high">
+  <!-- hero-on-yukleme:basla (vitrin-kaynak/derle.mjs yazar, elle değiştirmeyin; görseller js/hero-medya.js'ten gelir) -->
+  <link rel="preload" as="image" href="assets/media/hero-profcu-dark-macro-mobil.webp" media="(max-width: 899.98px)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/media/hero-profcu-dark-macro.webp" media="(min-width: 900px)" fetchpriority="high">
+  <!-- hero-on-yukleme:bitir -->
   <!-- Yazı tipleri erken insin: dört dosya ayrı ayrı gelince sayfa her seferinde yeniden dizilir (telefonda yavaşlık).
        file:// ile açılınca CORS hatası verdiği için yalnızca sunucuda eklenir. -->
   <script>document.documentElement.classList.add("js");if(location.protocol!=="file:")["inter-latin","inter-latin-ext","montserrat-latin","montserrat-latin-ext"].forEach(function(f){var l=document.createElement("link");l.rel="preload";l.as="font";l.type="font/woff2";l.crossOrigin="";l.href="fonts/"+f+".woff2";document.head.appendChild(l)});</script>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/ana-sayfa.css">
   <script src="js/urunler.js" defer></script>
+  <script src="js/hero-medya.js" defer></script>
   <script src="js/main.js" defer></script>
-  <script src="js/punta-sahne.js" defer></script>
+  <!-- Hero ve vitrin hareketleri (React) sayfa yüklendikten sonra iner: içerik zaten hazır HTML'de, ilk açılış yavaşlamaz -->
+  <script>addEventListener("load",function(){var s=document.createElement("script");s.src="js/ana-vitrin.js";document.head.appendChild(s)})</script>
+  <script src="js/ana-bolumler.js" defer></script>
 </head>
-<body>
+<body class="ana-sayfa">
   <a class="atla" href="#icerik">İçeriğe geç</a>
 
-  <!-- HEADER: dört sayfada da aynıdır -->
+  <!-- HEADER: ana sayfada beyaz (css/ana-sayfa.css). Menü maddeleri diğer sayfalarla aynıdır; onlarda header şimdilik siyah.
+       Logoya basınca yazısı simgeye katlanır, yeniden basınca açılır (js/ana-bolumler.js). Aynı resim iki kez durur: biri simgeyi, biri yazıyı gösterir. -->
   <header class="header">
     <div class="kap header-ic">
-      <a class="logo" href="index.html" aria-label="Profcu Punta ana sayfa">
-        <img src="img/logo.webp" width="630" height="128" alt="">
-      </a>
+      <button class="logo logo-dugme" type="button" aria-expanded="true" aria-label="Profcu Punta Makine: logo yazısını gizle">
+        <img class="logo-simge" src="img/logo-koyu.webp" width="720" height="146" alt="">
+        <span class="logo-yazi"><img src="img/logo-koyu.webp" width="720" height="146" alt=""></span>
+      </button>
       <button class="menu-btn" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="menu"><span></span></button>
       <nav class="menu" id="menu" aria-label="Ana menü">
         <ul>
@@ -44,36 +51,20 @@
           <li><a href="iletisim.html">İletişim</a></li>
         </ul>
         <a class="btn btn-ana" href="iletisim.html#randevu">Teklif Al</a>
+        <div class="header-kisa">
+          <a href="iletisim.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C12 21 19 14.5 19 9.5A7 7 0 0 0 5 9.5C5 14.5 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.4"/></svg>İkitelli OSB, İstanbul</a>
+          <a href="tel:+905355205163" data-iletisim="telefon" data-yaz>0535 520 51 63</a>
+        </div>
       </nav>
     </div>
   </header>
 
   <main id="icerik" class="ana">
-    <!-- 1. GİRİŞ. Görsel: img/giris.webp (1100 px ve üstü) ve img/giris-k.webp (altı, elektrot kırpımı).
-         Orijinal: img/orijinal/banner-masaustu.png. 1100 px ve üstünde görsel bölümün tamamını kaplar, yazı solda;
-         altında yazı üstte, görsel altta ayrı durur (css/style.css, "Giriş"). -->
-    <section class="koyu giris">
-      <div class="kap giris-ic">
-        <div class="giris-metin">
-          <ul class="giris-ust" aria-label="Profcu Punta güvenceleri">
-            <li>Yerli üretim</li>
-            <li>Satış sonrası servis</li>
-            <li>Yedek parça</li>
-          </ul>
-          <h1><span>Parçanıza Göre Üretilen</span> <span>Punta Kaynak Makineleri</span></h1>
-          <p>Kol boyu, elektrot ve bağlama düzenini kaynatacağınız parçaya göre belirliyoruz.</p>
-          <div class="btn-grup">
-            <a class="btn btn-ana" href="iletisim.html#randevu">Ücretsiz Teklif Al</a>
-            <a class="btn btn-cizgi" href="urunler.html">Ürünleri İncele</a>
-          </div>
-        </div>
-      </div>
-      <picture class="giris-foto">
-        <source media="(min-width: 1100px)" srcset="img/giris.webp" width="1920" height="1000">
-        <img src="img/giris-k.webp" width="900" height="808" alt="Punta kaynağı: bakır elektrot sacı sıkıştırırken etrafa kıvılcımlar saçılıyor" fetchpriority="high">
-      </picture>
-      <a class="kaydir" href="#neden">Aşağı kaydırın</a>
-    </section>
+    <!-- 1. HERO VE VİTRİN (React + framer-motion). Kaynak: vitrin-kaynak/src. Aşağıdaki hazır HTML'i "npm run build" yazar;
+         JavaScript kapalıyken de görünür. Medya: js/hero-medya.js. Modeller: js/urunler.js. -->
+    <!-- ana-vitrin:basla (elle değiştirmeyin) -->
+    <div id="ana-vitrin" data-imza="czfvrb"><section class="hero koyu"><div class="hero-sahne" style="transform:none"><div class="hero-medya" style="transform:none"><picture><source media="(min-width: 900px)" srcSet="assets/media/hero-profcu-dark-macro.webp"/><img src="assets/media/hero-profcu-dark-macro-mobil.webp" width="1152" height="1536" alt="Temsili görsel: işlenmiş koyu gri metal katmanların yakın çekimi, birinin üstünde ince bordo bir çizgi" fetchPriority="high"/></picture></div><div class="kap hero-metin"><h1><span>Parçanıza göre üretilen</span> <span>punta kaynak makineleri</span></h1><p>Kol boyu, elektrot ve bağlama düzenini kaynatacağınız parçaya göre belirliyoruz.</p><div class="btn-grup"><a class="btn btn-ana" href="iletisim.html#randevu">Ücretsiz Teklif Al</a><a class="btn btn-cizgi" href="urunler.html">Ürünleri İncele</a></div></div></div></section><section class="dizi" style="--adet:5" aria-labelledby="modeller-baslik"><div class="dizi-sabit"><div class="kap dizi-ust"><h2 id="modeller-baslik">Ayaklı punta kaynak makineleri</h2><p>Makine sabit durur, operatör parçayı elektrotların arasına getirir.</p></div><div class="dizi-salon" aria-hidden="true"><div class="kap"><div class="dizi-sira"><ul class="dizi-makineler"><li style="opacity:1;transform:none"><a href="urun-detay.html?id=model-1" tabindex="-1"><img src="img/urun1-aci.webp" width="600" height="1000" alt="" loading="lazy" decoding="async"/><span class="dizi-etiket"><span class="dizi-ad">60 kVA Dik Punta</span><span class="dizi-guc">60 kVA</span></span></a></li><li style="opacity:1;transform:none"><a href="urun-detay.html?id=model-2" tabindex="-1"><img src="img/urun2-aci.webp" width="600" height="1000" alt="" loading="lazy" decoding="async"/><span class="dizi-etiket"><span class="dizi-ad">Dik Tip Punta</span><span class="dizi-guc">45 kVA</span></span></a></li><li style="opacity:1;transform:none"><a href="urun-detay.html?id=model-3" tabindex="-1"><img src="img/urun3-aci.webp" width="600" height="1000" alt="" loading="lazy" decoding="async"/><span class="dizi-etiket"><span class="dizi-ad">Çift Pistonlu Alın Punta</span><span class="dizi-guc">60 kVA</span></span></a></li><li style="opacity:1;transform:none"><a href="urun-detay.html?id=model-4" tabindex="-1"><img src="img/urun4-aci.webp" width="600" height="1000" alt="" loading="lazy" decoding="async"/><span class="dizi-etiket"><span class="dizi-ad">Özel Izgara</span><span class="dizi-guc">120 kVA</span></span></a></li><li style="opacity:1;transform:none"><a href="urun-detay.html?id=model-5" tabindex="-1"><img src="img/urun5-aci.webp" width="600" height="1000" alt="" loading="lazy" decoding="async"/><span class="dizi-etiket"><span class="dizi-ad">Pedallı Punta</span><span class="dizi-guc">10 / 20 / 30 kVA</span></span></a></li></ul><span class="dizi-dikis" style="transform:none"></span></div></div></div></div></section><section class="modeller" aria-label="Model listesi"><div class="kap"><div class="satir-alan"><ul class="satirlar"><li><a class="satir" href="urun-detay.html?id=model-1"><span class="satir-ad"><span class="gizli">PROFCU </span>60 kVA Dik Punta<span class="gizli"> Kaynak Makinesi</span></span><span class="satir-degerler"><span>60 kVA</span> <span>Pnömatik</span></span><span class="satir-gorsel"><img src="img/urun1-aci.webp" width="600" height="1000" alt="" loading="lazy" decoding="async"/></span></a></li><li><a class="satir" href="urun-detay.html?id=model-2"><span class="satir-ad"><span class="gizli">PROFCU </span>Dik Tip Punta<span class="gizli"> Kaynak Makinesi</span></span><span class="satir-degerler"><span>45 kVA</span> <span>Pnömatik</span></span><span class="satir-gorsel"><img src="img/urun2-aci.webp" width="600" height="1000" alt="" loading="lazy" decoding="async"/></span></a></li><li><a class="satir" href="urun-detay.html?id=model-3"><span class="satir-ad"><span class="gizli">PROFCU </span>Çift Pistonlu Alın Punta<span class="gizli"> Kaynak Makinesi</span></span><span class="satir-degerler"><span>60 kVA</span> <span>Çoklu pnömatik</span></span><span class="satir-gorsel"><img src="img/urun3-aci.webp" width="600" height="1000" alt="" loading="lazy" decoding="async"/></span></a></li><li><a class="satir" href="urun-detay.html?id=model-4"><span class="satir-ad"><span class="gizli">PROFCU </span>Özel Izgara<span class="gizli"> Kaynak Makinesi</span></span><span class="satir-degerler"><span>120 kVA</span> <span>Pnömatik</span></span><span class="satir-gorsel"><img src="img/urun4-aci.webp" width="600" height="1000" alt="" loading="lazy" decoding="async"/></span></a></li><li><a class="satir" href="urun-detay.html?id=model-5"><span class="satir-ad"><span class="gizli">PROFCU </span>Pedallı Punta<span class="gizli"> Kaynak Makinesi</span></span><span class="satir-degerler"><span>10 / 20 / 30 kVA</span> <span>Ayak pedalı</span></span><span class="satir-gorsel"><img src="img/urun5-aci.webp" width="600" height="1000" alt="" loading="lazy" decoding="async"/></span></a></li></ul><div class="onizleme-ray"></div></div><p class="modeller-tumu"><a href="urunler.html">Tüm teknik değerleri ürünler sayfasında inceleyin</a></p></div></section></div>
+    <!-- ana-vitrin:bitir -->
 
     <!-- 2. GÜVEN ŞERİDİ. Rakamlar kullanıcının verdiği bilgi (26.12.2026). Değiştirmek için rakamı yazmanız yeterli
          (örnek: 25 veya 1.250); kaydırma sırasında sayarak artar. -->
@@ -86,83 +77,81 @@
       </ul>
     </section>
 
-    <!-- 3. NEDEN PROFCU PUNTA. Geniş ekranda başlık solda sabit, maddeler sağda alt alta. -->
+    <!-- 3. NEDEN PROFCU PUNTA. Maddeler solda, tek büyük vitrin sağda sabit; kaydırdıkça veya üstüne gelince vitrin
+         o maddenin karesine geçer (js/ana-bolumler.js). Burada makine fotoğrafı kullanılmaz.
+         Beş görsel vardır (assets/media/why-*.webp); sac levhalar 1. ve 4. maddede ortaktır. Yapay zekâyla
+         üretildikleri için alt yazıda "Temsili görsel" yazar. Görsellerin ve alt yazıların sırası maddelerle aynı olmalı. -->
     <section class="bolum" id="neden">
-      <div class="kap neden-duzen">
-        <div class="bolum-baslik belir">
-          <h2 class="cizgili">Neden Profcu Punta?</h2>
-          <p>Makinenizi üreten firma, siparişten servise kadar muhatabınızdır.</p>
-          <!-- Punta sahnesi: <canvas> üzerinde fotogerçekçi punta kaynağı (bakır elektrotlar, pnömatik piston, fırçalanmış
-               çelik saclar, akkor kaynak çekirdeği, kıvılcım parçacıkları). Çizim js/punta-sahne.js, panel css/style.css
-               "Punta sahnesi". JavaScript kapalıyken panel gizli; hareketi azalt açıkken durağan kare. -->
-          <div class="punta-sahne">
-            <canvas class="sahne-tuval" role="img" aria-label="Punta kaynağı animasyonu: bakır elektrotlar üst üste binmiş iki çelik sacı sıkıştırıyor, kaynak anında kıvılcım çıkıyor ve sacın üzerinde kaynak izi kalıyor."></canvas>
-            <button class="sahne-dur" type="button" aria-pressed="false" aria-label="Animasyonu durdur" hidden>
-              <svg class="ikon-dur" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5V19M16 5V19"/></svg>
-              <svg class="ikon-oynat" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L19 12L8 19Z"/></svg>
-            </button>
+      <div class="kap neden">
+        <div class="neden-metin">
+          <div class="bolum-baslik">
+            <h2>Neden Profcu Punta?</h2>
+            <p>Makinenizi üreten firma, siparişten servise kadar muhatabınızdır.</p>
           </div>
+          <ul class="maddeler">
+            <li data-aktif>
+              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 42V23L15 29V23L25 29V23L33 28V7H41V42Z"/><circle cx="23" cy="36" r="3.5"/></svg>
+              <h3>Yerli üretim</h3>
+              <p>Makineler Türkiye'de üretilir. Sorunuzu doğrudan üreticisine sorarsınız.</p>
+            </li>
+            <li>
+              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 27V22A15 15 0 0 1 39 22V27M6 26H14V38H6ZM34 26H42V38H34ZM38 38V39A4 4 0 0 1 34 43H28"/><circle cx="25" cy="43" r="3.5"/></svg>
+              <h3>Satış sonrası servis</h3>
+              <p>Makine çalışmaya başladıktan sonra da bakım ve arıza için bize ulaşırsınız.</p>
+            </li>
+            <li>
+              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 5H32V21L28 30H20L16 21ZM16 21H32M5 33H43M5 43H43"/><circle cx="24" cy="38" r="3.5"/></svg>
+              <h3>Yedek parça garantisi</h3>
+              <p>Elektrot, kol ve kumanda parçalarını makineyi üreten firmadan temin edersiniz.</p>
+            </li>
+            <li>
+              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 16H29L41 28V43H7ZM7 4V10M41 4V10M7 7H41"/><circle cx="18" cy="31" r="3.5"/></svg>
+              <h3>Firmaya özel üretim</h3>
+              <p>Kol boyu, elektrot ve bağlama düzeni kaynatacağınız parçaya göre belirlenir.</p>
+            </li>
+            <li>
+              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 36H4V11H28V36H19M28 19H37L44 27V36H41M31 36H28"/><path d="M19 36A5 5 0 0 1 9 36A5 5 0 0 1 19 36M41 36A5 5 0 0 1 31 36A5 5 0 0 1 41 36"/><circle cx="16" cy="23" r="3.5"/></svg>
+              <h3>Hızlı teslimat</h3>
+              <p>Teslim tarihini teklif aşamasında netleştirir, üretimi bu tarihe göre planlarız.</p>
+            </li>
+            <li>
+              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 7H43V33H5ZM24 33V43M15 43H33M12 26L20 18L26 22L33 15"/><circle cx="34" cy="14" r="3.5"/></svg>
+              <h3>Eğitim desteği</h3>
+              <p>Operatörünüz ayarı, kullanımı ve günlük bakımı makinenin başında öğrenir.</p>
+            </li>
+          </ul>
         </div>
-        <ul class="nedenler belir-grup">
-          <li>
-            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 42V23L15 29V23L25 29V23L33 28V7H41V42Z"/><circle cx="23" cy="36" r="3.5"/></svg>
-            <h3>Yerli üretim</h3>
-            <p>Makineler Türkiye'de üretilir. Sorunuzu doğrudan üreticisine sorarsınız.</p>
-          </li>
-          <li>
-            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 27V22A15 15 0 0 1 39 22V27M6 26H14V38H6ZM34 26H42V38H34ZM38 38V39A4 4 0 0 1 34 43H28"/><circle cx="25" cy="43" r="3.5"/></svg>
-            <h3>Satış sonrası servis</h3>
-            <p>Makine çalışmaya başladıktan sonra da bakım ve arıza için bize ulaşırsınız.</p>
-          </li>
-          <li>
-            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 5H32V21L28 30H20L16 21ZM16 21H32M5 33H43M5 43H43"/><circle cx="24" cy="38" r="3.5"/></svg>
-            <h3>Yedek parça garantisi</h3>
-            <p>Elektrot, kol ve kumanda parçalarını makineyi üreten firmadan temin edersiniz.</p>
-          </li>
-          <li>
-            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 16H29L41 28V43H7ZM7 4V10M41 4V10M7 7H41"/><circle cx="18" cy="31" r="3.5"/></svg>
-            <h3>Firmaya özel üretim</h3>
-            <p>Kol boyu, elektrot ve bağlama düzeni kaynatacağınız parçaya göre belirlenir.</p>
-          </li>
-          <li>
-            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 36H4V11H28V36H19M28 19H37L44 27V36H41M31 36H28"/><path d="M19 36A5 5 0 0 1 9 36A5 5 0 0 1 19 36M41 36A5 5 0 0 1 31 36A5 5 0 0 1 41 36"/><circle cx="16" cy="23" r="3.5"/></svg>
-            <h3>Hızlı teslimat</h3>
-            <p>Teslim tarihini teklif aşamasında netleştirir, üretimi bu tarihe göre planlarız.</p>
-          </li>
-          <li>
-            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 7H43V33H5ZM24 33V43M15 43H33M12 26L20 18L26 22L33 15"/><circle cx="34" cy="14" r="3.5"/></svg>
-            <h3>Eğitim desteği</h3>
-            <p>Operatörünüz ayarı, kullanımı ve günlük bakımı makinenin başında öğrenir.</p>
-          </li>
-        </ul>
+        <div class="neden-vitrin" aria-hidden="true">
+          <div class="neden-panel">
+            <img src="assets/media/why-yerli-uretim.webp" width="928" height="1152" alt="" loading="lazy" decoding="async" data-aktif>
+            <img src="assets/media/why-satis-sonrasi-servis.webp" width="928" height="1152" alt="" loading="lazy" decoding="async">
+            <img src="assets/media/why-yedek-parca.webp" width="928" height="1152" alt="" loading="lazy" decoding="async">
+            <img src="assets/media/why-yerli-uretim.webp" width="928" height="1152" alt="" loading="lazy" decoding="async">
+            <img src="assets/media/why-hizli-teslimat.webp" width="928" height="1152" alt="" loading="lazy" decoding="async">
+            <img src="assets/media/why-egitim-destegi.webp" width="928" height="1152" alt="" loading="lazy" decoding="async">
+          </div>
+          <p class="neden-yazi">
+            <span data-aktif>Sac levhalar ve ölçüm kumpası. Temsili&nbsp;görsel</span>
+            <span>Servis alet çantası. Temsili&nbsp;görsel</span>
+            <span>Bakır elektrotlar. Temsili&nbsp;görsel</span>
+            <span>Sac levhalar ve ölçüm kumpası. Temsili&nbsp;görsel</span>
+            <span>Sevkiyat sandığında parçalar. Temsili&nbsp;görsel</span>
+            <span>Sac numunede punta izi kontrolü. Temsili&nbsp;görsel</span>
+          </p>
+        </div>
       </div>
     </section>
 
-    <!-- 4. ÖNE ÇIKAN ÜRÜNLER. Kartlar js/urunler.js listesinden gelir: onecikan: true olan ilk 3 ürün. -->
-    <section class="bolum koyu grafit">
+    <!-- 4. UYGULAMA ALANLARI. Çizimlerdeki bordo noktalar punta kaynağının yeridir. Fareyle veya klavyeyle üstüne gelince
+         koyu perde, teknik not ve model bağlantısı açılır; dokunmatikte not ve bağlantı hep görünür.
+         data-model: js/urunler.js içindeki id. Güç ve kol boyu oradan yazılır (js/ana-bolumler.js). -->
+    <section class="bolum acik" id="uygulama-alanlari">
       <div class="kap">
-        <div class="bolum-baslik belir">
-          <h2 class="cizgili">Öne çıkan ürünler</h2>
-          <p>Ayaklı punta makinesinde makine sabit durur, operatör parçayı elektrotların arasına getirir.</p>
-        </div>
-        <ul class="kartlar belir-grup" id="vitrin"></ul>
-        <!-- JavaScript kapalıysa veya ürün listesi yüklenemezse görünür -->
-        <div class="urun-yedek">
-          <p>Modellerimizi ve teknik özelliklerini ürünler sayfasında inceleyebilirsiniz.</p>
-          <div class="btn-grup"><a class="btn btn-ana" href="urunler.html">Ürünleri İncele</a></div>
-        </div>
-        <a class="btn btn-cizgi vitrin-tumu" href="urunler.html">Tüm modelleri inceleyin</a>
-      </div>
-    </section>
-
-    <!-- 5. UYGULAMA ALANLARI. Çizimlerdeki bordo noktalar punta kaynağının yeridir. -->
-    <section class="bolum">
-      <div class="kap">
-        <div class="bolum-baslik belir">
-          <h2 class="cizgili">Uygulama alanları</h2>
+        <div class="bolum-baslik">
+          <h2>Uygulama alanları</h2>
           <p class="punta-aciklama">Çizimlerde punta kaynağının atıldığı yerler işaretlidir.</p>
         </div>
-        <ul class="alanlar belir">
+        <ul class="alanlar">
           <li>
             <svg viewBox="0 0 200 150" aria-hidden="true">
               <g fill="#fff">
@@ -172,7 +161,14 @@
               </g>
               <g class="punta"><circle cx="34" cy="115" r="4.5"/><circle cx="46" cy="101" r="4.5"/><circle cx="146" cy="115" r="4.5"/><circle cx="162" cy="101" r="4.5"/></g>
             </svg>
-            <div><h3>Otomotiv yan sanayi</h3><p>Braket, takviye sacı ve gövde parçaları</p></div>
+            <div class="alan-metin"><h3>Otomotiv yan sanayi</h3><p>Braket, takviye sacı ve gövde parçaları</p></div>
+            <div class="alan-perde">
+              <div>
+                <p class="alan-not">Parçalar üst üste bindirilir. Elektrot baskısını hava pistonu kontrollü olarak verir.</p>
+                <p class="alan-deger" data-model="model-2" hidden></p>
+                <a href="urun-detay.html?id=model-2">Dik Tip Punta modelini inceleyin</a>
+              </div>
+            </div>
           </li>
           <li>
             <svg viewBox="0 0 200 150" aria-hidden="true">
@@ -181,7 +177,14 @@
               <circle cx="86" cy="98" r="25"/><circle cx="86" cy="98" r="17"/>
               <g class="punta"><circle cx="142" cy="46" r="4.5"/><circle cx="142" cy="70" r="4.5"/><circle cx="142" cy="94" r="4.5"/><circle cx="142" cy="116" r="4.5"/></g>
             </svg>
-            <div><h3>Beyaz eşya</h3><p>Gövde sacları, arka kapak ve iç taşıyıcılar</p></div>
+            <div class="alan-metin"><h3>Beyaz eşya</h3><p>Gövde sacları, arka kapak ve iç taşıyıcılar</p></div>
+            <div class="alan-perde">
+              <div>
+                <p class="alan-not">Geniş saclarda elektrotun kenardan ne kadar içeri ulaşacağını kol boyu belirler.</p>
+                <p class="alan-deger" data-model="model-1" hidden></p>
+                <a href="urun-detay.html?id=model-1">60 kVA Dik Punta modelini inceleyin</a>
+              </div>
+            </div>
           </li>
           <li>
             <svg viewBox="0 0 200 150" aria-hidden="true">
@@ -189,14 +192,28 @@
               <path d="M54 26H98V118H54ZM102 26H146V118H102ZM92 66V80M108 66V80M64 38H88M64 45H88M112 38H136M112 45H136M54 130V140M146 130V140"/>
               <g class="punta"><circle cx="56" cy="20" r="4.5"/><circle cx="100" cy="20" r="4.5"/><circle cx="144" cy="20" r="4.5"/><circle cx="56" cy="124" r="4.5"/><circle cx="100" cy="124" r="4.5"/><circle cx="144" cy="124" r="4.5"/></g>
             </svg>
-            <div><h3>Metal mobilya</h3><p>Dolap, raf, çekmece ve masa ayakları</p></div>
+            <div class="alan-metin"><h3>Metal mobilya</h3><p>Dolap, raf, çekmece ve masa ayakları</p></div>
+            <div class="alan-perde">
+              <div>
+                <p class="alan-not">İnce ve orta kalınlıkta sac için. Baskıyı ayak pedalı verir, basınçlı hava gerekmez.</p>
+                <p class="alan-deger" data-model="model-5" hidden></p>
+                <a href="urun-detay.html?id=model-5">Pedallı Punta modelini inceleyin</a>
+              </div>
+            </div>
           </li>
           <li>
             <svg viewBox="0 0 200 150" aria-hidden="true">
               <path d="M20 33H180M20 61H180M20 89H180M20 117H180M40 15V135M70 15V135M100 15V135M130 15V135M160 15V135"/>
               <g class="punta"><circle cx="40" cy="33" r="4.5"/><circle cx="70" cy="33" r="4.5"/><circle cx="100" cy="33" r="4.5"/><circle cx="130" cy="33" r="4.5"/><circle cx="160" cy="33" r="4.5"/><circle cx="40" cy="61" r="4.5"/><circle cx="70" cy="61" r="4.5"/><circle cx="100" cy="61" r="4.5"/><circle cx="130" cy="61" r="4.5"/><circle cx="160" cy="61" r="4.5"/><circle cx="40" cy="89" r="4.5"/><circle cx="70" cy="89" r="4.5"/><circle cx="100" cy="89" r="4.5"/><circle cx="130" cy="89" r="4.5"/><circle cx="160" cy="89" r="4.5"/><circle cx="40" cy="117" r="4.5"/><circle cx="70" cy="117" r="4.5"/><circle cx="100" cy="117" r="4.5"/><circle cx="130" cy="117" r="4.5"/><circle cx="160" cy="117" r="4.5"/></g>
             </svg>
-            <div><h3>Tel ve hasır</h3><p>Tel ızgara, sepet, raf ve çit panelleri</p></div>
+            <div class="alan-metin"><h3>Tel ve hasır</h3><p>Tel ızgara, sepet, raf ve çit panelleri</p></div>
+            <div class="alan-perde">
+              <div>
+                <p class="alan-not">Kesişen teller, yan yana duran beş elektrot kafasıyla kaynatılır.</p>
+                <p class="alan-deger" data-model="model-4" hidden></p>
+                <a href="urun-detay.html?id=model-4">Özel Izgara modelini inceleyin</a>
+              </div>
+            </div>
           </li>
           <li>
             <svg viewBox="0 0 200 150" aria-hidden="true">
@@ -204,19 +221,28 @@
               <path d="M25 108L55 46L85 108L115 46L145 108L175 46"/>
               <g class="punta"><circle cx="25" cy="108" r="4.5"/><circle cx="55" cy="46" r="4.5"/><circle cx="85" cy="108" r="4.5"/><circle cx="115" cy="46" r="4.5"/><circle cx="145" cy="108" r="4.5"/><circle cx="175" cy="46" r="4.5"/></g>
             </svg>
-            <div><h3>Çelik konstrüksiyon</h3><p>Hafif kafes, sac profil ve bağlantı parçaları</p></div>
+            <div class="alan-metin"><h3>Çelik konstrüksiyon</h3><p>Hafif kafes, sac profil ve bağlantı parçaları</p></div>
+            <div class="alan-perde">
+              <div>
+                <p class="alan-not">Çubuk, boru ve profil uç uca birleşir. Parçayı iki dikey silindir sabitler, yatay silindir bastırır.</p>
+                <p class="alan-deger" data-model="model-3" hidden></p>
+                <a href="urun-detay.html?id=model-3">Çift Pistonlu Alın Punta modelini inceleyin</a>
+              </div>
+            </div>
           </li>
         </ul>
       </div>
     </section>
 
-    <!-- 6. ÇALIŞMA SÜRECİ -->
-    <section class="bolum koyu">
-      <div class="kap">
-        <div class="bolum-baslik belir">
-          <h2 class="cizgili">Çalışma süreci</h2>
+    <!-- 5. ÇALIŞMA SÜRECİ. Basamaklı ray: kaydırdıkça bordo çizgi dolar (js/ana-bolumler.js). JavaScript kapalıyken
+         ve "hareketi azalt" açıkken ray baştan doludur. -->
+    <section class="bolum" id="surec">
+      <div class="kap surec-duzen">
+        <div class="bolum-baslik">
+          <h2>Çalışma süreci</h2>
+          <a class="btn btn-ana" href="iletisim.html#randevu">Ücretsiz Teklif Al</a>
         </div>
-        <ol class="surec belir">
+        <ol class="ray">
           <li>
             <h3>İhtiyaç analizi</h3>
             <p>Sac cinsini, kalınlığını, parça ölçülerini ve günlük adedi konuşuruz.</p>
@@ -234,25 +260,24 @@
             <p>Makineyi teslim eder, kurulum aşamasında destek olur, operatörlerinize kullanımını gösteririz.</p>
           </li>
         </ol>
-        <a class="btn btn-ana surec-btn" href="iletisim.html#randevu">Ücretsiz Teklif Al</a>
       </div>
     </section>
 
-    <!-- 7. REFERANSLAR. Şu an GİZLİ (hidden): gerçek müşteri logoları ve yorumları gelene kadar görünmez.
+    <!-- 6. REFERANSLAR. Şu an GİZLİ (hidden): gerçek müşteri logoları ve yorumları gelene kadar görünmez.
          Göstermek için aşağıdaki section etiketinden hidden kelimesini silin ve köşeli parantezleri doldurun. -->
     <section class="bolum acik" hidden>
       <div class="kap">
-        <div class="bolum-baslik belir">
-          <h2 class="cizgili">Referanslar ve müşteri yorumları</h2>
+        <div class="bolum-baslik">
+          <h2>Referanslar ve müşteri yorumları</h2>
         </div>
-        <ul class="ref-logolar belir">
+        <ul class="ref-logolar">
           <li class="taslak">[Müşteri logosu]</li>
           <li class="taslak">[Müşteri logosu]</li>
           <li class="taslak">[Müşteri logosu]</li>
           <li class="taslak">[Müşteri logosu]</li>
           <li class="taslak">[Müşteri logosu]</li>
         </ul>
-        <div class="yorumlar belir">
+        <div class="yorumlar">
           <figure class="taslak">
             <blockquote><p>[Müşteri yorumu]</p></blockquote>
             <figcaption><strong>[Müşteri adı]</strong> [Görevi, firma adı]</figcaption>
@@ -269,35 +294,35 @@
       </div>
     </section>
 
-    <!-- 8. SIKÇA SORULAN SORULAR -->
-    <section class="bolum">
+    <!-- 7. SIKÇA SORULAN SORULAR -->
+    <section class="bolum acik">
       <div class="kap sss">
-        <div class="belir">
-          <h2 class="cizgili">Sıkça sorulan sorular</h2>
+        <div class="sss-baslik">
+          <h2>Sıkça sorulan sorular</h2>
           <p>Sorunuz burada yoksa <a href="mailto:info@profcupunta.com?subject=Punta%20kaynak%20makineleri%20hakk%C4%B1nda" data-iletisim="eposta">e-posta gönderin</a>.</p>
         </div>
-        <div class="sss-liste belir">
-          <details>
+        <div class="sss-liste">
+          <details name="sss">
             <summary><h3>Ayaklı punta makinesi hangi parçalara uygun?</h3></summary>
             <p>Makine sabit durur, operatör parçayı elektrotların arasına getirir. Bu yüzden elle tutulup makineye getirilebilen sac parçalara uygundur. Parçanızın ölçülerini yazın, kol boyunu buna göre belirleyelim.</p>
           </details>
-          <details>
+          <details name="sss">
             <summary><h3>Hangi sac kalınlıklarını kaynatabilirim?</h3></summary>
             <p>Bunu makinenin gücü, kol boyu ve elektrot kuvveti birlikte belirler. Birleşecek her sacın kalınlığını ayrı ayrı yazın, makineyi bu toplama göre önerelim.</p>
           </details>
-          <details>
+          <details name="sss">
             <summary><h3>Galvaniz ve paslanmaz sac kaynar mı?</h3></summary>
             <p>İkisi de punta kaynağıyla birleşir, ancak ayarları farklıdır. Galvaniz daha yüksek akım ister ve elektrot ucunu daha çabuk aşındırır. Paslanmazda akım düşer, elektrot kuvveti artar. Sac cinsini teklif isterken belirtin.</p>
           </details>
-          <details>
+          <details name="sss">
             <summary><h3>Makine parçamıza göre uyarlanabilir mi?</h3></summary>
             <p>Evet. Kol boyu, elektrot ve bağlama düzeni kaynatacağınız parçaya göre belirlenir. Parçanın çizimini veya fotoğrafını e-postayla gönderebilirsiniz.</p>
           </details>
-          <details>
+          <details name="sss">
             <summary><h3>Teklif için hangi bilgiler gerekiyor?</h3></summary>
             <p>Sac cinsi ve kalınlığı, parçanın ölçüleri ve günlük üretim adedi. Elektrotun ulaşması gereken mesafe kol boyunu, parça başına punta sayısı ise makinenin gücünü belirler. Bilmediğiniz alanı boş bırakabilirsiniz.</p>
           </details>
-          <details>
+          <details name="sss">
             <summary><h3>Teslimattan sonra nasıl destek veriyorsunuz?</h3></summary>
             <p>Kurulum aşamasında destek oluruz, operatörlerinize makinenin ayarını, kullanımını ve günlük bakımını gösteririz. Sonrasında bakım, arıza ve yedek parça için makineyi üreten firmaya, yani doğrudan bize ulaşırsınız.</p>
           </details>
@@ -305,38 +330,20 @@
       </div>
     </section>
 
-    <!-- 9. KAPANIŞ -->
-    <section class="bolum koyu bordo">
+    <!-- 8. KAPANIŞ -->
+    <section class="bolum koyu kapanis-bolum">
       <div class="kap kapanis">
         <div>
           <h2>Projeniz için teklif alın</h2>
           <p>Sac kalınlığını, parça ölçülerini ve günlük adedi yazın. Parçanıza uygun makineyi önerelim.</p>
         </div>
         <div class="kapanis-eylem">
-          <a class="btn btn-beyaz" href="iletisim.html#randevu">Ücretsiz Teklif Al</a>
+          <a class="btn btn-ana" href="iletisim.html#randevu">Ücretsiz Teklif Al</a>
           <p>veya arayın: <a class="kapanis-tel" href="tel:+905355205163" data-iletisim="telefon" data-yaz>0535 520 51 63</a></p>
         </div>
       </div>
     </section>
   </main>
-
-  <!-- Ürün kartı kalıbı: js/main.js öne çıkan her ürün için bir kopyasını doldurur -->
-  <template id="urun-sablon">
-    <li class="kart urun">
-      <a class="kart-gorsel" href="urunler.html" data-baglanti="detay" tabindex="-1" aria-hidden="true"><img src="" width="600" height="1000" alt="" loading="lazy" decoding="async"></a>
-      <div class="kart-ic">
-        <div>
-          <p class="urun-kategori"></p>
-          <h3 class="urun-ad"></h3>
-        </div>
-        <dl class="degerler"></dl>
-        <div class="kart-eylem">
-          <a class="btn btn-cizgi" href="urunler.html" data-baglanti="detay">Detaylı Bilgi<span class="gizli"></span></a>
-          <a class="btn btn-ana" href="iletisim.html#randevu" data-baglanti="teklif">Teklif İste<span class="gizli"></span></a>
-        </div>
-      </div>
-    </li>
-  </template>
 
   <!-- FOOTER: dört sayfada da aynıdır. Bilgiler js/main.js içindeki FIRMA bölümünden gelir -->
   <footer class="footer">

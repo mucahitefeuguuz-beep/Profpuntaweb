@@ -7,3 +7,7 @@ img/orijinal/
 .env*
 .vercel/
 konum-karti-birebir/
+# React kaynağı yayına gitmez; derlenmiş hali js/ana-vitrin.js
+vitrin-kaynak/
+assetsrefs/
+assets/refs/

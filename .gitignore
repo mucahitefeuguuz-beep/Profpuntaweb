@@ -6,3 +6,10 @@ img/orijinal/
 
 .vercel
 .env*
+
+# Ana sayfa vitrininin derleme araçları (vitrin-kaynak/ içinde "npm install" ile geri gelir)
+node_modules/
+
+# Başka firmaların sitelerinden referans ekran görüntüleri: yalnızca bu bilgisayarda kalır
+assetsrefs/
+assets/refs/

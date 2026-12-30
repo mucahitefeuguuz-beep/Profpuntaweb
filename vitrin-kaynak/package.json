@@ -1,0 +1,17 @@
+{
+  "name": "profcu-ana-vitrin",
+  "private": true,
+  "type": "module",
+  "description": "Ana sayfanın hero ve vitrin alanı (React + framer-motion). Çıktı: ../js/ana-vitrin.js ve ../index.html içindeki işaretli bölümler.",
+  "scripts": {
+    "build": "node derle.mjs"
+  },
+  "dependencies": {
+    "framer-motion": "^15.0.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
