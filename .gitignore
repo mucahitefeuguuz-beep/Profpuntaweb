@@ -4,7 +4,5 @@
 # Kullanıcının yüklediği orijinaller (img/orijinal/): sitede WebP sürümleri kullanılıyor
 img/orijinal/
 
-# Brief'in metin kopyası: asıl dosya PROFCU-PUNTA-BRIEF.md
-PROFCU-PUNTA-BRIEF.MD.txt
 .vercel
 .env*
